@@ -57,7 +57,8 @@ $route['translate_uri_dashes'] = FALSE;
 $route['admin'] = 'AdminController/index';
 $route['admin_dashboard'] = 'AdminController/index';
 $route['courses_admin'] = 'AdminController/courses';
-$route['users_admin'] = 'AdminController/users';
+$route['users_instructor_admin'] = 'AdminController/users_teacher';
+$route['users_student_admin'] = 'AdminController/users_students';
 $route['profile_manage_admin'] = 'AdminController/profile_manage_admin';
 $route['report_analytics_admin'] = 'AdminController/analytics';
 $route['site_settings'] = 'AdminController/site_settings';
@@ -66,6 +67,10 @@ $route['password_reset_admin'] = 'AdminController/password_reset';
 $route['message_admin'] = 'AdminController/password_reset';
 $route['_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
+$route['create_courses_admin'] = 'AdminController/create_courses';
+$route['edit_courses_admin'] = 'AdminController/edit_courses';
+$route['course_overview_admin'] = 'AdminController/course_overview';
+$route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
 
 
 

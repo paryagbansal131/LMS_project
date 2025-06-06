@@ -14,6 +14,9 @@
     <!-- jsvectormap css -->
     <link href="<?= base_url() ?>assets/libs/jsvectormap/css/jsvectormap.min.css" rel="stylesheet" type="text/css" />
 
+    <!-- gridjs css -->
+    <link rel="stylesheet" href="<?= base_url() ?>assets/libs/gridjs/theme/mermaid.min.css">
+
     <!--Swiper slider css-->
     <link href="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
 
@@ -27,7 +30,18 @@
     <link href="<?= base_url() ?>assets/css/app.min.css" rel="stylesheet" type="text/css" />
     <!-- custom Css-->
     <link href="<?= base_url() ?>assets/css/custom.min.css" rel="stylesheet" type="text/css" />
-
+    <style>
+        .dropzone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            min-height: 200px;
+            border: 2px dashed #ccc;
+            padding: 20px;
+        }
+    </style>
 
 </head>
 
@@ -680,12 +694,24 @@
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>users_admin" role="button"
-                                aria-expanded="false" aria-controls="sidebarusers">
-                                <i class="ri-account-circle-line"></i> <span data-key="t-layouts">Users</span>
+                        
+                         <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarUsers" data-bs-toggle="collapse"
+                                role="button" aria-expanded="false" aria-controls="sidebarUsers">
+                                 <i class="ri-account-circle-line"></i>  <span data-key="t-multi-level">Users</span>
                             </a>
-                        </li> <!-- end  Menu -->
+                            <div class="collapse menu-dropdown" id="sidebarUsers">
+                                <ul class="nav nav-sm flex-column">
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>users_instructor_admin" class="nav-link" data-key="t-level-1.1"> Instructors </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>users_student_admin" class="nav-link" data-key="t-level-1.2"> Students </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <!-- users_instructor_admin , users_student_admin -->
 
 
                         <!-- Authentication -->
@@ -719,14 +745,9 @@
                             <a class="nav-link menu-link" href="< ?= base_url() ?>">
                                 <i class="ri-honour-line"></i> <span data-key="t-widgets">ext1</span>
                             </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link menu-link" href="< ?= base_url() ?># " role="button" aria-expanded="false"
-                                aria-controls="sidebarForms">
-                                <i class="ri-file-list-3-line"></i> <span data-key="t-forms">ext2</span>
-                            </a>
                         </li> -->
+                       
+
                     </ul>
                 </div>
                 <!-- Sidebar -->

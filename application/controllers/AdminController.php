@@ -21,9 +21,23 @@ class AdminController extends CI_Controller
     public function courses(){
         $this->load->view('admin/courses',$this->data);
     }
-    public function users(){
-        $this->load->view('admin/user_manage',$this->data);
-        
+    public function create_courses(){
+        $this->load->view('admin/create_courses',$this->data);
+    }
+    public function course_overview(){
+        $this->load->view('admin/course_overview',$this->data);
+    }
+    public function edit_courses(){
+        $this->load->view('admin/course_edit',$this->data);
+    }
+    public function course_checkout_payments(){
+        $this->load->view('admin/course_checkout',$this->data);
+    }
+    public function users_teacher(){
+        $this->load->view('admin/user_manage_teacher',$this->data); 
+    }
+    public function users_students(){
+        $this->load->view('admin/user_manage_student',$this->data); 
     }
     public function profile_manage_admin(){
         $this->load->view('admin/profile_settings_admin',$this->data);
@@ -33,16 +47,13 @@ class AdminController extends CI_Controller
         $this->load->view('admin/reports_analytics',$this->data);
         
     }
-    public function site_settings(){
-        $this->load->view('admin/site_settings',$this->data);
-        
-    }
     public function live_classes(){
         $this->load->view('admin/live_classes',$this->data);
-        
+    }
+    public function site_settings(){
+        $this->load->view('admin/site_settings',$this->data);
     }
     public function password_reset(){
         $this->load->view('admin/pass_reset',$this->data);
-
     }
 }
