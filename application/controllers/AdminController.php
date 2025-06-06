@@ -65,4 +65,7 @@ class AdminController extends CI_Controller
     public function password_reset(){
         $this->load->view('admin/pass_reset',$this->data);
     }
+    // public function logout(){
+    //     $this->load->view('logout',$this->data);
+    // }
 }

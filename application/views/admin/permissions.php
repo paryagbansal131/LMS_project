@@ -30,7 +30,7 @@ include "header.php";
                             <div class="row mb-4">
                                 <div class="col-md-12">
                                     <div class="alert alert-info">
-                                        These settings control what teachers can do in the system. Admin permissions
+                                        These settings control what instructor can do in the system. Admin permissions
                                         cannot be modified.
                                     </div>
                                 </div>

@@ -53,6 +53,10 @@ $route['default_controller'] = 'AdminController';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
+$route['login'] = 'AuthController/index';
+$route['index'] = 'AuthController/index';
+$route['two_factor'] = 'AuthController/two_factor';
+$route['logout'] = 'AuthController/logout';
 
 $route['admin'] = 'AdminController/index';
 $route['admin_dashboard'] = 'AdminController/index';
@@ -61,14 +65,14 @@ $route['users_instructor_admin'] = 'AdminController/users_teacher';
 $route['users_student_admin'] = 'AdminController/users_students';
 $route['profile_manage_admin'] = 'AdminController/profile_manage_admin';
 $route['report_analytics_admin'] = 'AdminController/analytics';
-$route['site_settings'] = 'AdminController/site_settings';
 $route['live_classes_admin'] = 'AdminController/live_classes';
 $route['password_reset_admin'] = 'AdminController/password_reset';
 $route['message_admin'] = 'AdminController/password_reset';
-$route['_reset_admin'] = 'AdminController/password_reset';
+$route['pass_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
 $route['create_courses_admin'] = 'AdminController/create_courses';
 $route['edit_courses_admin'] = 'AdminController/edit_courses';
+$route['site_settings'] = 'AdminController/site_settings';
 $route['course_overview_admin'] = 'AdminController/course_overview';
 $route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
 $route['permissions_admin'] = 'AdminController/permissions';

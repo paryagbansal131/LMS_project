@@ -60,25 +60,24 @@
 <script src="<?= base_url() ?>assets/js/pages/sellers.init.js"></script>
 <!-- init js -->
 <script src="<?= base_url() ?>assets/js/pages/ecommerce-product-checkout.init.js"></script>
-
 <!--Swiper slider js-->
 <script src="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.js"></script>
-
+<!-- glightbox js -->
+<script src="<?= base_url() ?>assets/libs/glightbox/js/glightbox.min.js"></script>
+<!-- fgEmojiPicker js -->
+<script src="<?= base_url() ?>assets/libs/fg-emoji-picker/fgEmojiPicker.js"></script>
 <!-- team init js -->
 <script src="<?= base_url() ?>assets/js/pages/team.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/job-candidate-lists.init.js"></script>
 <!-- ckeditor -->
 <script src="<?= base_url() ?>assets/libs/@ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script>
-
 <!-- dropzone js -->
 <script src="<?= base_url() ?>assets/libs/dropzone/dropzone-min.js"></script>
 <!-- project-create init -->
 <script src="<?= base_url() ?>assets/js/pages/project-create.init.js"></script>
-
 <!-- Dashboard init -->
 <script src="<?= base_url() ?>assets/js/pages/dashboard-ecommerce.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/dashboard-crm.init.js"></script>
-
 <!-- App js -->
 <script src="<?= base_url() ?>assets/js/app.js"></script>
 </body>
