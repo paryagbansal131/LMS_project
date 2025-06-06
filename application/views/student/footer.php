@@ -70,6 +70,11 @@
 <!-- team init js -->
 <script src="<?= base_url() ?>assets/js/pages/team.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/dashboard-job.init.js"></script>
+<!-- titcket init js -->
+<script src="<?= base_url() ?>assets/js/pages/ticketlist.init.js"></script>
+
+<!-- Sweet Alerts js -->
+<script src="<?= base_url() ?>assets/libs/sweetalert2/sweetalert2.min.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/job-candidate-lists.init.js"></script>
 <!-- ckeditor -->
 <script src="<?= base_url() ?>assets/libs/@ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script>

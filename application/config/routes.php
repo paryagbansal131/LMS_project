@@ -104,6 +104,7 @@ $route['earnings_Instructor'] = 'InstructorController/earnings';
 $route['student'] = 'StudentController/index';
 $route['student_dashboard'] = 'StudentController/index';
 $route['courses_student'] = 'StudentController/courses';
+$route['courses2_student'] = 'StudentController/courses2';
 $route['course_overview_student'] = 'StudentController/course_overview';
 $route['course_checkout_student'] = 'StudentController/course_checkout_payments';
 $route['live_classes_student'] = 'StudentController/live_classes';

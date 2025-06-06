@@ -4,7 +4,7 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Dashboard | student  Dashboard </title>
+    <title>Dashboard | student Dashboard </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose student & Dashboard Template" name="description" />
     <meta content="Themesbrand" name="author" />
@@ -16,6 +16,8 @@
 
     <!-- gridjs css -->
     <link rel="stylesheet" href="<?= base_url() ?>assets/libs/gridjs/theme/mermaid.min.css">
+    <!-- Sweet Alert css-->
+    <link href="assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css" />
 
     <!--Swiper slider css-->
     <link href="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
@@ -683,14 +685,21 @@
                                 <i class="ri-apps-2-line"></i> <span data-key="t-apps">Courses</span>
                             </a>
                         </li>
-
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>certificates_student"  role="button"
-                                aria-expanded="false" aria-controls="sidebarCertificates">
-                                <i class="ri-account-circle-line"></i> <span data-key="t-multi-level">Certificates</span>
+                            <a class="nav-link menu-link" href="<?= base_url() ?>courses2_student" role="button"
+                                aria-expanded="false" aria-controls="sidebarCourses2">
+                                <i class="ri-apps-2-line"></i> <span data-key="t-apps">Courses 2</span>
                             </a>
                         </li>
-                         <li class="nav-item">
+
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>certificates_student" role="button"
+                                aria-expanded="false" aria-controls="sidebarCertificates">
+                                <i class="ri-account-circle-line"></i> <span
+                                    data-key="t-multi-level">Certificates</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_student" d role="button"
                                 aria-expanded="false" aria-controls="sidebarLiveClasses">
                                 <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
@@ -706,10 +715,10 @@
                                 <i class=" ri-customer-service-2-line"></i> <span data-key="t-pages">Support</span>
                             </a>
                         </li>
-                       
+
                     </ul>
                 </div>
-           
+
             </div>
             <!-- Sidebar -->
         </div>
