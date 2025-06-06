@@ -14,7 +14,7 @@ include "header.php";
                         <div class="card-header d-flex align-items-center">
                             <h4 class="card-title mb-0 flex-grow-1">Teacher Permissions</h4>
                             <div class="flex-shrink-0">
-                                <form id="permissionsForm" action="<?= base_url() ?>AdminController/save_permissions"
+                                <form id="permissionsForm" action="<?= base_url() ?>AdminController/permissions"
                                     method="post">
                                     <!-- Non-AJAX form submit button for fallback -->
                                     <input type="hidden" name="role" id="roleInput" value="teacher">

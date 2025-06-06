@@ -664,3 +664,6 @@ include "header.php";
         </div>
         <!-- container-fluid -->
     </div><!-- End Page-content -->
+    <?php
+    include "footer.php";
+    ?>

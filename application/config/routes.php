@@ -71,6 +71,9 @@ $route['create_courses_admin'] = 'AdminController/create_courses';
 $route['edit_courses_admin'] = 'AdminController/edit_courses';
 $route['course_overview_admin'] = 'AdminController/course_overview';
 $route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
+$route['permissions_admin'] = 'AdminController/permissions';
+$route['permissions_successful_admin'] = 'AdminController/permissions_successful';
+$route['message_admin'] = 'AdminController/message';
 
 
 

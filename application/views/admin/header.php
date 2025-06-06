@@ -710,35 +710,53 @@
                             </div>
                         </li>
                         <!-- users_instructor_admin , users_student_admin -->
-
-
+                        
+                        
                         <!-- Authentication -->
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>report_analytics_admin" role="button"
-                                aria-expanded="false" aria-controls="sidebarAuth">
-                                <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Reports and
+                            aria-expanded="false" aria-controls="sidebarAuth">
+                            <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Reports and
                                     Analytics</span>
                             </a>
                         </li>
 
                         <li class="menu-title"><i class="ri-more-fill"></i> <span
-                                data-key="t-components">Components</span></li>
-
-
+                        data-key="t-components">Components</span></li>
+                        
+                        
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_admin" d role="button"
                                 aria-expanded="false" aria-controls="sidebarLiveClasses">
                                 <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
                             </a>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>site_settings" role="button"
-                                aria-expanded="false" aria-controls="sidebarsitesettings">
-                                <i class="ri-pages-line"></i> <span data-key="t-pages">Site Settings</span>
+                            aria-expanded="false" aria-controls="sidebarsitesettings">
+                            <i class="ri-pages-line"></i> <span data-key="t-pages">Site Settings</span>
+                        </a>
+                        </li> -->
+                        
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarSiteSettings" data-bs-toggle="collapse" role="button"
+                                aria-expanded="false" aria-controls="sidebarSiteSettings">
+                                <i class="ri-pages-line"></i> <span data-key="t-multi-level">Site Settings</span>
                             </a>
+                            <div class="collapse menu-dropdown" id="sidebarSiteSettings">
+                                <ul class="nav nav-sm flex-column">
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>permissions_admin" class="nav-link"
+                                            data-key="t-level-1.1"> permissions </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>permissions_successful_admin" class="nav-link"
+                                            data-key="t-level-1.2"> successful </a>
+                                    </li>
+                                </ul>
+                            </div>
                         </li>
-
-
+                        
                         <!--    <li class="nav-item">
                             <a class="nav-link menu-link" href="< ?= base_url() ?>">
                                 <i class="ri-honour-line"></i> <span data-key="t-widgets">ext1</span>

@@ -53,6 +53,15 @@ class AdminController extends CI_Controller
     public function site_settings(){
         $this->load->view('admin/site_settings',$this->data);
     }
+    public function permissions(){
+        $this->load->view('admin/permissions',$this->data);
+    }
+    public function permissions_successful(){
+        $this->load->view('admin/permissions_success',$this->data);
+    }
+    public function message(){
+        $this->load->view('admin/message',$this->data);
+    }
     public function password_reset(){
         $this->load->view('admin/pass_reset',$this->data);
     }
