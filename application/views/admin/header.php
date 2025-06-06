@@ -702,19 +702,18 @@
 
 
                         <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_admin" d role="button"
+                                aria-expanded="false" aria-controls="sidebarLiveClasses">
+                                <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>site_settings" role="button"
                                 aria-expanded="false" aria-controls="sidebarsitesettings">
                                 <i class="ri-pages-line"></i> <span data-key="t-pages">Site Settings</span>
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_admin" d role="button"
-                                aria-expanded="false" aria-controls="sidebarLiveClasses">
-                                <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
-                            </a>
-
-                        </li>
 
                         <!--    <li class="nav-item">
                             <a class="nav-link menu-link" href="< ?= base_url() ?>">
