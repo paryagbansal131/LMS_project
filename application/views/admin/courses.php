@@ -29,10 +29,10 @@ include "header.php";
             <!-- Add New -->
             <div class="row g-4 mb-3">
                 <div class="col-sm-auto">
-                    <div>
-                        <a href="<?= base_url() ?>create_courses_admin" class="btn btn-success"><i
+                    <!-- <div>
+                        <a href="< ?= base_url() ?>create_courses_admin" class="btn btn-success"><i
                                 class="ri-add-line align-bottom me-1"></i> Add New</a>
-                    </div>
+                    </div> -->
                 </div>
                 <!-- Search bar -->
                 <div class="col-sm">
@@ -129,31 +129,18 @@ include "header.php";
                             </div>
 
                         </div>
-                        <!-- end card body -->
+                        <!-- footer card and yes/No -->
                         <div class="card-footer bg-transparent border-top-dashed py-2">
                             <div class="d-flex align-items-center">
                                 <div class="flex-grow-1">
-                                    <div class="avatar-group">
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Darline Williams">
-                                            <div class="avatar-xxs">
-                                                <img src="<?= base_url() ?>assets/images/users/avatar-2.jpg" alt=""
-                                                    class="rounded-circle img-fluid">
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Add Members">
-                                            <div class="avatar-xxs">
-                                                <div
-                                                    class="avatar-title fs-16 rounded-circle bg-light border-dashed border text-primary">
-                                                    +
-                                                </div>
-                                            </div>
-                                        </a>
-                                    </div>
+                                    <button type="button" class="btn btn-success custom-toggle" data-bs-toggle="button">
+                                        <span class="icon-on"><i class="ri-thumb-up-line align-bottom me-1"></i>
+                                            Yes</span>
+                                        <span class="icon-off"><i class="ri-thumb-down-line align-bottom me-1"></i>
+                                            No</span>
+                                    </button>
                                 </div>
+
                                 <div class="flex-shrink-0">
                                     <div class="text-muted">
                                         <i class="ri-calendar-event-fill me-1 align-bottom"></i> 10 Jul, 2021
@@ -217,7 +204,7 @@ include "header.php";
                                         </div>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <h5 class="mb-1 fs-16"><a href="apps-projects-overview.html"
+                                        <h5 class="mb-1 fs-16"><a href="<?= base_url() ?>course_overview_admin"
                                                 class="text-body">Redesign - Landing page</a></h5>
                                         <p class="text-muted text-truncate-two-lines mb-3">Resign a landing page
                                             design. as per abc minimal design.</p>
@@ -242,49 +229,19 @@ include "header.php";
                             </div>
 
                         </div>
-                        <!-- end card body -->
+                        <!-- footer and yes or no  -->
                         <div class="card-footer bg-transparent border-top-dashed py-2">
                             <div class="d-flex align-items-center">
                                 <div class="flex-grow-1">
-                                    <div class="avatar-group">
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Brent Gonzalez">
-                                            <div class="avatar-xxs">
-                                                <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg" alt=""
-                                                    class="rounded-circle img-fluid">
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Sylvia Wright">
-                                            <div class="avatar-xxs">
-                                                <div class="avatar-title rounded-circle bg-secondary">
-                                                    S
-                                                </div>
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Ellen Smith">
-                                            <div class="avatar-xxs">
-                                                <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg" alt=""
-                                                    class="rounded-circle img-fluid">
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Add Members">
-                                            <div class="avatar-xxs">
-                                                <div
-                                                    class="avatar-title fs-16 rounded-circle bg-light border-dashed border text-primary">
-                                                    +
-                                                </div>
-                                            </div>
-                                        </a>
-                                    </div>
+                                    <button type="button" class="btn btn-success custom-toggle" data-bs-toggle="button">
+                                        <span class="icon-on"><i class="ri-thumb-up-line align-bottom me-1"></i>
+                                            Yes</span>
+                                        <span class="icon-off"><i class="ri-thumb-down-line align-bottom me-1"></i>
+                                            No</span>
+                                    </button>
                                 </div>
                                 <div class="flex-shrink-0">
+
                                     <div class="text-muted">
                                         <i class="ri-calendar-event-fill me-1 align-bottom"></i> 18 May, 2021
                                     </div>
@@ -347,7 +304,7 @@ include "header.php";
                                         </div>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <h5 class="mb-1 fs-16"><a href="apps-projects-overview.html"
+                                        <h5 class="mb-1 fs-16"><a href="<?= base_url() ?>course_overview_admin"
                                                 class="text-body">Chat Application</a></h5>
                                         <p class="text-muted text-truncate-two-lines mb-3">Create a Chat
                                             application for business messaging needs. Collaborate efficiently
@@ -373,39 +330,16 @@ include "header.php";
                             </div>
 
                         </div>
-                        <!-- end card body -->
+                        <!-- footer card body and Yes/No -->
                         <div class="card-footer bg-transparent border-top-dashed py-2">
                             <div class="d-flex align-items-center">
                                 <div class="flex-grow-1">
-                                    <div class="avatar-group">
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Jeffrey Salazar">
-                                            <div class="avatar-xxs">
-                                                <img src="<?= base_url() ?>assets/images/users/avatar-5.jpg" alt=""
-                                                    class="rounded-circle img-fluid">
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Mark Williams">
-                                            <div class="avatar-xxs">
-                                                <div class="avatar-title rounded-circle bg-warning">
-                                                    M
-                                                </div>
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Add Members">
-                                            <div class="avatar-xxs">
-                                                <div
-                                                    class="avatar-title fs-16 rounded-circle bg-light border-dashed border text-primary">
-                                                    +
-                                                </div>
-                                            </div>
-                                        </a>
-                                    </div>
+                                    <button type="button" class="btn btn-success custom-toggle" data-bs-toggle="button">
+                                        <span class="icon-on"><i class="ri-thumb-up-line align-bottom me-1"></i>
+                                            Yes</span>
+                                        <span class="icon-off"><i class="ri-thumb-down-line align-bottom me-1"></i>
+                                            No</span>
+                                    </button>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <div class="text-muted">
@@ -470,7 +404,7 @@ include "header.php";
                                         </div>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <h5 class="mb-1 fs-16"><a href="apps-projects-overview.html"
+                                        <h5 class="mb-1 fs-16"><a href=""
                                                 class="text-body">Project App</a></h5>
                                         <p class="text-muted text-truncate-two-lines mb-3">Create a project
                                             application for a project management and task management.</p>
@@ -496,40 +430,16 @@ include "header.php";
                             </div>
 
                         </div>
-                        <!-- end card body -->
+                        <!-- footer card body and Yes/No -->
                         <div class="card-footer bg-transparent border-top-dashed py-2">
                             <div class="d-flex align-items-center">
                                 <div class="flex-grow-1">
-                                    <div class="avatar-group">
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Kristin Turpin">
-                                            <div class="avatar-xxs">
-                                                <div class="avatar-title rounded-circle bg-info">
-                                                    K
-                                                </div>
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Mary Leavitt">
-                                            <div class="avatar-xxs">
-                                                <div class="avatar-title rounded-circle bg-danger">
-                                                    M
-                                                </div>
-                                            </div>
-                                        </a>
-                                        <a href="javascript: void(0);" class="avatar-group-item"
-                                            data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top"
-                                            title="Add Members">
-                                            <div class="avatar-xxs">
-                                                <div
-                                                    class="avatar-title fs-16 rounded-circle bg-light border-dashed border text-primary">
-                                                    +
-                                                </div>
-                                            </div>
-                                        </a>
-                                    </div>
+                                    <button type="button" class="btn btn-success custom-toggle" data-bs-toggle="button">
+                                        <span class="icon-on"><i class="ri-thumb-up-line align-bottom me-1"></i>
+                                            Yes</span>
+                                        <span class="icon-off"><i class="ri-thumb-down-line align-bottom me-1"></i>
+                                            No</span>
+                                    </button>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <div class="text-muted">

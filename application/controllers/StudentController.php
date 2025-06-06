@@ -16,10 +16,13 @@ class StudentController extends CI_Controller
         $this->load->view('student/index',$data);
     }
 
-    public function courses_detail(){}
+    public function courses(){}
+    public function course_overview(){}
+    public function course_checkout_payments(){}
     public function live_classes(){}
+    public function password_reset(){}
+    public function message(){}
     public function certificates(){}
     public function support(){}
     public function profile_manage_student(){}
-    public function password_reset(){}
 }

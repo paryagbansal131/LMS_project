@@ -96,7 +96,7 @@
                                             <label for="useremail" class="form-label">Email <span
                                                     class="text-danger">*</span></label>
                                             <input type="email" name="email" class="form-control" id="useremail"
-                                                placeholder="Enter your email address" value="<?php echo "$profile->email "; ?>" required>
+                                                placeholder="Enter your email address" value="<?php echo $profile = "email" ; ?>" required>
                                         </div>
 
                                         <div class="card ribbon-box border shadow-none mb-lg-0">

@@ -4,9 +4,9 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Dashboard | Velzon - Admin & Dashboard Template</title>
+    <title>Dashboard | Instructor  Dashboard </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Premium Multipurpose Instructor & Dashboard Template" name="description" />
     <meta content="Themesbrand" name="author" />
     <!-- App favicon -->
     <link rel="shortcut icon" href="<?= base_url() ?>assets/images/favicon.ico">
@@ -19,7 +19,8 @@
 
     <!--Swiper slider css-->
     <link href="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
-
+    <!-- glightbox css -->
+    <link rel="stylesheet" href="<?= base_url() ?>assets/libs/glightbox/css/glightbox.min.css">
     <!-- Layout config Js -->
     <script src="<?= base_url() ?>assets/js/layout.js"></script>
     <!-- Bootstrap Css -->
@@ -56,7 +57,7 @@
                     <div class="d-flex">
                         <!-- LOGO -->
                         <div class="navbar-brand-box horizontal-logo">
-                            <a href="index.html" class="logo logo-dark">
+                            <a href="<?= base_url() ?>Instructor" class="logo logo-dark">
                                 <span class="logo-sm">
                                     <img src="<?= base_url() ?>assets/images/logo-sm.png" alt="" height="22">
                                 </span>
@@ -65,7 +66,7 @@
                                 </span>
                             </a>
 
-                            <a href="index.html" class="logo logo-light">
+                            <a href="<?= base_url() ?>Instructor" class="logo logo-light">
                                 <span class="logo-sm">
                                     <img src="<?= base_url() ?>assets/images/logo-sm.png" alt="" height="22">
                                 </span>
@@ -271,13 +272,6 @@
                             </div>
                         </div>
 
-                        <!-- Theme controls(dark and light-dark-mode) -->
-                        <!-- <div class="ms-1 header-item d-none d-sm-flex">
-                            <button type="button"
-                                class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle light-dark-mode">
-                                <i class='bx bx-moon fs-22'></i>
-                            </button>
-                        </div> -->
 
                         <!-- Notification box -->
                         <div class="dropdown topbar-head-dropdown ms-1 header-item" id="notificationDropdown">
@@ -619,18 +613,14 @@
                             <div class="dropdown-menu dropdown-menu-end">
                                 <!-- item-->
                                 <h6 class="dropdown-header">Welcome <? echo "$uname = Paryag"; ?></h6>
-                                <a class="dropdown-item" href="<?= base_url() ?>profile_manage_admin"><i
+                                <a class="dropdown-item" href="<?= base_url() ?>profile_manage_Instructor"><i
                                         class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span
                                         class="align-middle">Profile</span></a>
-                                <a class="dropdown-item" href="<?= base_url() ?>message_admin"><i
+                                <a class="dropdown-item" href="<?= base_url() ?>message_Instructor"><i
                                         class="mdi mdi-message-text-outline text-muted fs-16 align-middle me-1"></i>
                                     <span class="align-middle">Messages</span></a>
-
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#"><i
-                                        class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span
-                                        class="align-middle">Referal Balance : <b>Rs 5971.67</b></span></a>
-                                <a class="dropdown-item" href="<?= base_url() ?>auth_logout"><i
+                                <a class="dropdown-item" href="<?= base_url() ?>logout"><i
                                         class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span
                                         class="align-middle" data-key="t-logout">Logout</span></a>
                             </div>
@@ -680,7 +670,7 @@
                     <ul class="navbar-nav" id="navbar-nav">
                         <li class="menu-title"><span data-key="t-menu">Menu</span></li>
                         <li class="nav-item">
-                            <a class="nav-link " href="<?= base_url() ?>admin" role="button" aria-expanded="false"
+                            <a class="nav-link " href="<?= base_url() ?>Instructor" role="button" aria-expanded="false"
                                 aria-controls="sidebarDashboards">
                                 <i class="ri-dashboard-2-line"></i> <span data-key="t-dashboards">Dashboard</span>
 
@@ -688,73 +678,90 @@
                         </li> <!-- end Dashboard  -->
 
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>courses_admin" role="button"
+                            <a class="nav-link menu-link" href="<?= base_url() ?>courses_Instructor" role="button"
                                 aria-expanded="false" aria-controls="sidebarCourses">
                                 <i class="ri-apps-2-line"></i> <span data-key="t-apps">Courses</span>
                             </a>
                         </li>
 
-                        
-                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#sidebarUsers" data-bs-toggle="collapse"
-                                role="button" aria-expanded="false" aria-controls="sidebarUsers">
-                                 <i class="ri-account-circle-line"></i>  <span data-key="t-multi-level">Users</span>
+
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>users_student_Instructor"  role="button"
+                                aria-expanded="false" aria-controls="sidebarUsers">
+                                <i class="ri-account-circle-line"></i> <span data-key="t-multi-level">Users</span>
                             </a>
-                            <div class="collapse menu-dropdown" id="sidebarUsers">
+                            <!-- <div class="collapse menu-dropdown" id="sidebarUsers">
                                 <ul class="nav nav-sm flex-column">
                                     <li class="nav-item">
-                                        <a href="<?= base_url() ?>users_instructor_admin" class="nav-link" data-key="t-level-1.1"> Instructors </a>
+                                        <a href="< ?= base_url() ?>users_Instructor_Instructor" class="nav-link"
+                                            data-key="t-level-1.1"> Instructors </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="<?= base_url() ?>users_student_admin" class="nav-link" data-key="t-level-1.2"> Students </a>
+                                        <a href="< ?= base_url() ?>users_student_Instructor" class="nav-link"
+                                            data-key="t-level-1.2"> Students </a>
                                     </li>
                                 </ul>
-                            </div>
+                            </div> -->
                         </li>
-                        <!-- users_instructor_admin , users_student_admin -->
 
-
-                        <!-- Authentication -->
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>report_analytics_admin" role="button"
+                            <a class="nav-link menu-link" href="<?= base_url() ?>report_analytics_Instructor" role="button"
                                 aria-expanded="false" aria-controls="sidebarAuth">
                                 <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Reports and
                                     Analytics</span>
                             </a>
                         </li>
+                        <!-- <li class="nav-item">
+                            <a class="nav-link menu-link" href="< ?= base_url() ?>site_settings" role="button"
+                                aria-expanded="false" aria-controls="sidebarAuth">
+                                <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Site Settings</span>
+                            </a>
+                        </li> -->
 
                         <li class="menu-title"><i class="ri-more-fill"></i> <span
                                 data-key="t-components">Components</span></li>
 
+                        <!-- <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarSiteSettings" data-bs-toggle="collapse"
+                                role="button" aria-expanded="false" aria-controls="sidebarSiteSettings">
+                                <i class="ri-pages-line"></i> <span data-key="t-multi-level">Site Settings</span>
+                             </a>
+                            <div class="collapse menu-dropdown" id="sidebarSiteSettings">
+                                <ul class="nav nav-sm flex-column">
+                                   
+                                    <li class="nav-item">
+                                        <a href="< ?= base_url() ?>permissions_Instructor" class="nav-link"
+                                            data-key="t-level-1.1"> Permissions </a>
+                                    </li>
+                                    <li>
+                                        <a href="< ?= base_url() ?>permissions_successful_Instructor" class="nav-link"
+                                            data-key="t-level-1.2"> Successful </a>
+                                    </li>
+                                </ul>
+                        </li> -->
 
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_admin" d role="button"
+                            <a class="nav-link menu-link" href="<?= base_url() ?>earnings_Instructor" role="button"
+                                aria-expanded="false" aria-controls="sidebarEarnings">
+                                <i class="ri-hand-coin-line"></i> <span data-key="t-pages">Earnings</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_Instructor" d role="button"
                                 aria-expanded="false" aria-controls="sidebarLiveClasses">
                                 <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>site_settings" role="button"
-                                aria-expanded="false" aria-controls="sidebarsitesettings">
-                                <i class="ri-pages-line"></i> <span data-key="t-pages">Site Settings</span>
-                            </a>
-                        </li>
-
-
-                        <!--    <li class="nav-item">
-                            <a class="nav-link menu-link" href="< ?= base_url() ?>">
-                                <i class="ri-honour-line"></i> <span data-key="t-widgets">ext1</span>
-                            </a>
-                        </li> -->
-                       
-
                     </ul>
                 </div>
-                <!-- Sidebar -->
+           
             </div>
-
-            <div class="sidebar-background"></div>
+            <!-- Sidebar -->
         </div>
-        <!-- Left Sidebar End -->
-        <!-- Vertical Overlay-->
-        <div class="vertical-overlay"></div>
+
+        <div class="sidebar-background"></div>
+    </div>
+    <!-- Left Sidebar End -->
+    <!-- Vertical Overlay-->
+    <div class="vertical-overlay"></div>

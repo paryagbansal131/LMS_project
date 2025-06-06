@@ -4,7 +4,7 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Dashboard | Velzon - Admin & Dashboard Template</title>
+    <title>Dashboard | Admin Dashboard </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
     <meta content="Themesbrand" name="author" />
@@ -19,7 +19,7 @@
 
     <!--Swiper slider css-->
     <link href="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
-   <!-- glightbox css -->
+    <!-- glightbox css -->
     <link rel="stylesheet" href="<?= base_url() ?>assets/libs/glightbox/css/glightbox.min.css">
     <!-- Layout config Js -->
     <script src="<?= base_url() ?>assets/js/layout.js"></script>
@@ -57,7 +57,7 @@
                     <div class="d-flex">
                         <!-- LOGO -->
                         <div class="navbar-brand-box horizontal-logo">
-                            <a href="index.html" class="logo logo-dark">
+                            <a href="<?= base_url() ?>admin" class="logo logo-dark">
                                 <span class="logo-sm">
                                     <img src="<?= base_url() ?>assets/images/logo-sm.png" alt="" height="22">
                                 </span>
@@ -66,7 +66,7 @@
                                 </span>
                             </a>
 
-                            <a href="index.html" class="logo logo-light">
+                            <a href="<?= base_url() ?>admin" class="logo logo-light">
                                 <span class="logo-sm">
                                     <img src="<?= base_url() ?>assets/images/logo-sm.png" alt="" height="22">
                                 </span>
@@ -710,10 +710,7 @@
                                 </ul>
                             </div>
                         </li>
-                        <!-- users_instructor_admin , users_student_admin -->
 
-
-                        <!-- Authentication -->
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>report_analytics_admin" role="button"
                                 aria-expanded="false" aria-controls="sidebarAuth">
@@ -721,10 +718,41 @@
                                     Analytics</span>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>site_settings" role="button"
+                                aria-expanded="false" aria-controls="sidebarAuth">
+                                <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Site Settings</span>
+                            </a>
+                        </li>
 
                         <li class="menu-title"><i class="ri-more-fill"></i> <span
                                 data-key="t-components">Components</span></li>
 
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarSiteSettings" data-bs-toggle="collapse"
+                                role="button" aria-expanded="false" aria-controls="sidebarSiteSettings">
+                                <i class="ri-pages-line"></i> <span data-key="t-multi-level">More Settings</span>
+                             </a>
+                            <div class="collapse menu-dropdown" id="sidebarSiteSettings">
+                                <ul class="nav nav-sm flex-column">
+                                   
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>permissions_admin" class="nav-link"
+                                            data-key="t-level-1.1"> Permissions </a>
+                                    </li>
+                                    <li>
+                                        <a href="<?= base_url() ?>permissions_successful_admin" class="nav-link"
+                                            data-key="t-level-1.2"> Successful </a>
+                                    </li>
+                                </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>earnings_admin" role="button"
+                                aria-expanded="false" aria-controls="sidebarEarnings">
+                                <i class="ri-hand-coin-line"></i> <span data-key="t-pages">Earnings</span>
+                            </a>
+                        </li>
 
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_admin" d role="button"
@@ -732,42 +760,15 @@
                                 <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
                             </a>
                         </li>
-                        <!-- <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>site_settings" role="button"
-                            aria-expanded="false" aria-controls="sidebarsitesettings">
-                            <i class="ri-pages-line"></i> <span data-key="t-pages">Site Settings</span>
-                        </a>
-                        </li> -->
-
-                        <li class="nav-item">
-                            <a class="nav-link menu-link" href="#sidebarSiteSettings" data-bs-toggle="collapse"
-                                role="button" aria-expanded="false" aria-controls="sidebarSiteSettings">
-                                <i class="ri-pages-line"></i> <span data-key="t-multi-level">Site Settings</span>
-                            </a>
-                            <div class="collapse menu-dropdown" id="sidebarSiteSettings">
-                                <ul class="nav nav-sm flex-column">
-                                    <li class="nav-item">
-                                    <li class="nav-item">
-                                        <a href="<?= base_url() ?>site_settings" class="nav-link"
-                                            data-key="t-level-1.1"> Settings </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="<?= base_url() ?>permissions_admin" class="nav-link"
-                                            data-key="t-level-1.1"> Permissions </a>
-                                    </li>
-                                    <a href="<?= base_url() ?>permissions_successful_admin" class="nav-link"
-                                        data-key="t-level-1.2"> Successful </a>
-                        </li>
                     </ul>
                 </div>
-                </li>
-                </ul>
+           
             </div>
             <!-- Sidebar -->
         </div>
 
         <div class="sidebar-background"></div>
-        </div>
+    </div>
     <!-- Left Sidebar End -->
     <!-- Vertical Overlay-->
     <div class="vertical-overlay"></div>

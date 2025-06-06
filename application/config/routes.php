@@ -53,11 +53,14 @@ $route['default_controller'] = 'AdminController';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
+
+// Authentication Routes
 $route['login'] = 'AuthController/index';
 $route['index'] = 'AuthController/index';
 $route['two_factor'] = 'AuthController/two_factor';
 $route['logout'] = 'AuthController/logout';
 
+// Admin Routes
 $route['admin'] = 'AdminController/index';
 $route['admin_dashboard'] = 'AdminController/index';
 $route['courses_admin'] = 'AdminController/courses';
@@ -78,6 +81,36 @@ $route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
 $route['permissions_admin'] = 'AdminController/permissions';
 $route['permissions_successful_admin'] = 'AdminController/permissions_successful';
 $route['message_admin'] = 'AdminController/message';
+$route['earnings_admin'] = 'AdminController/earnings';
 
+// Instructor Routes
+$route['Instructor'] = 'InstructorController/index';
+$route['Instructor_dashboard'] = 'InstructorController/index';
+$route['courses_Instructor'] = 'InstructorController/courses';
+$route['users_student_Instructor'] = 'InstructorController/users_students';
+$route['profile_manage_Instructor'] = 'InstructorController/profile_manage_instructor';
+$route['report_analytics_Instructor'] = 'InstructorController/analytics';
+$route['live_classes_Instructor'] = 'InstructorController/live_classes';
+$route['message_Instructor'] = 'InstructorController/message';
+$route['pass_reset_Instructor'] = 'InstructorController/password_reset';
+$route['create_courses_Instructor'] = 'InstructorController/create_courses';
+$route['edit_courses_Instructor'] = 'InstructorController/edit_courses';
+$route['course_overview_Instructor'] = 'InstructorController/course_overview';
+$route['course_checkout_Instructor'] = 'InstructorController/course_checkout_payments';
+$route['message_Instructor'] = 'InstructorController/message';
+$route['earnings_Instructor'] = 'InstructorController/earnings';
+
+// Student Routes
+$route['student'] = 'StudentController/index';
+$route['student_dashboard'] = 'StudentController/index';
+$route['courses_student'] = 'StudentController/courses';
+$route['course_overview_student'] = 'StudentController/course_overview';
+$route['course_checkout_student'] = 'StudentController/course_checkout_payments';
+$route['live_classes_student'] = 'StudentController/live_classes';
+$route['pass_reset_student'] = 'StudentController/password_reset';
+$route['message_student'] = 'StudentController/message';
+$route['certificates_student'] = 'StudentController/certificates';
+$route['support_student'] = 'StudentController/support';
+$route['profile_manage_student'] = 'StudentController/profile_manage_student';
 
 

@@ -55,32 +55,39 @@
 <script src="<?= base_url() ?>assets/libs/jsvectormap/maps/world-merc.js"></script>
 <!-- gridjs js -->
 <script src="<?= base_url() ?>assets/libs/gridjs/gridjs.umd.js"></script>
+
 <script src="https://unpkg.com/gridjs/plugins/selection/dist/selection.umd.js"></script>
 <!-- sellers init js -->
 <script src="<?= base_url() ?>assets/js/pages/sellers.init.js"></script>
 <!-- init js -->
 <script src="<?= base_url() ?>assets/js/pages/ecommerce-product-checkout.init.js"></script>
-
 <!--Swiper slider js-->
 <script src="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.js"></script>
-
+<!-- glightbox js -->
+<script src="<?= base_url() ?>assets/libs/glightbox/js/glightbox.min.js"></script>
+<!-- fgEmojiPicker js -->
+<script src="<?= base_url() ?>assets/libs/fg-emoji-picker/fgEmojiPicker.js"></script>
 <!-- team init js -->
 <script src="<?= base_url() ?>assets/js/pages/team.init.js"></script>
+<script src="<?= base_url() ?>assets/js/pages/dashboard-job.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/job-candidate-lists.init.js"></script>
 <!-- ckeditor -->
 <script src="<?= base_url() ?>assets/libs/@ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script>
-
 <!-- dropzone js -->
 <script src="<?= base_url() ?>assets/libs/dropzone/dropzone-min.js"></script>
 <!-- project-create init -->
 <script src="<?= base_url() ?>assets/js/pages/project-create.init.js"></script>
-
 <!-- Dashboard init -->
 <script src="<?= base_url() ?>assets/js/pages/dashboard-ecommerce.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/dashboard-crm.init.js"></script>
-
 <!-- App js -->
 <script src="<?= base_url() ?>assets/js/app.js"></script>
+<!-- list.js min js -->
+<script src="<?= base_url() ?>assets/libs/list.js/list.min.js"></script>
+<script src="<?= base_url() ?>assets/libs/list.pagination.js/list.pagination.min.js"></script>
+<!-- Vector map-->
+<script src="<?= base_url() ?>assets/libs/jsvectormap/js/jsvectormap.min.js"></script>
+
 </body>
 
 </html>

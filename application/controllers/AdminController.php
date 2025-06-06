@@ -8,6 +8,9 @@ class AdminController extends CI_Controller
     public function __construct()
     {
         parent::__construct();
+         $this->load->library('session');
+        $this->load->helper('url');
+        $this->load->library('email');
         $this->data = array('name'=> "Paryag",
         'id' => "349"
     );
@@ -65,7 +68,7 @@ class AdminController extends CI_Controller
     public function password_reset(){
         $this->load->view('admin/pass_reset',$this->data);
     }
-    // public function logout(){
-    //     $this->load->view('logout',$this->data);
-    // }
+    public function earnings(){
+        $this->load->view('admin/earnings',$this->data);
+    }
 }
