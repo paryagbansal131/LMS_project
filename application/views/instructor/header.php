@@ -1,32 +1,35 @@
 <!doctype html>
-<html lang="en" data-layout="horizontal" data-layout-style="detached" data-sidebar="light" data-topbar="dark"
-    data-sidebar-size="lg" data-sidebar-image="none" data-preloader="disable">
+<html lang="en" data-layout="horizontal" data-layout-style="" data-layout-position="fixed" data-topbar="dark">
 
 <head>
+
     <meta charset="utf-8" />
-    <title>Dashboard | TPC - Teacher Dashboard</title>
+    <title>Dashboard | Velzon - Admin & Dashboard Template</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
     <meta content="Themesbrand" name="author" />
     <!-- App favicon -->
-    <link rel="shortcut icon" href="<?=base_url()?>assets/images/favicon.jpg">
+    <link rel="shortcut icon" href="<?= base_url() ?>assets/images/favicon.ico">
 
     <!-- jsvectormap css -->
-    <link href="<?=base_url()?>assets/libs/jsvectormap/css/jsvectormap.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?= base_url() ?>assets/libs/jsvectormap/css/jsvectormap.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- gridjs css -->
+    <link rel="stylesheet" href="<?= base_url() ?>assets/libs/gridjs/theme/mermaid.min.css">
 
     <!--Swiper slider css-->
-    <link href="<?=base_url()?>assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
 
     <!-- Layout config Js -->
-    <script src="<?=base_url()?>assets/js/layout.js"></script>
+    <script src="<?= base_url() ?>assets/js/layout.js"></script>
     <!-- Bootstrap Css -->
-    <link href="<?=base_url()?>assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?= base_url() ?>assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <!-- Icons Css -->
-    <link href="<?=base_url()?>assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?= base_url() ?>assets/css/icons.min.css" rel="stylesheet" type="text/css" />
     <!-- App Css-->
-    <link href="<?=base_url()?>assets/css/app.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?= base_url() ?>assets/css/app.min.css" rel="stylesheet" type="text/css" />
     <!-- custom Css-->
-    <link href="<?=base_url()?>assets/css/custom.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?= base_url() ?>assets/css/custom.min.css" rel="stylesheet" type="text/css" />
     <style>
         .dropzone {
             display: flex;
@@ -38,83 +41,257 @@
             border: 2px dashed #ccc;
             padding: 20px;
         }
-        .form-icon {
-            position: relative;
-        }
-        .form-control-icon {
-            padding-left: 2.5rem !important;
-        }
-        .form-icon i {
-            position: absolute;
-            left: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #878a99;
-        }
-        .form-icon textarea.form-control-icon {
-            padding-top: 1.5rem !important;
-        }
-        .form-icon i.textarea-icon {
-            top: 25px;
-        }
-        .teacher-id {
-        color: #695EEF;
-        font-weight: 500;
-    }
     </style>
+
 </head>
 
 <body>
+
     <!-- Begin page -->
     <div id="layout-wrapper">
 
-    <header id="page-topbar">
+        <header id="page-topbar">
             <div class="layout-width">
                 <div class="navbar-header">
                     <div class="d-flex">
                         <!-- LOGO -->
                         <div class="navbar-brand-box horizontal-logo">
-                            <a href="<?=base_url()?>teacher" class="logo logo-dark">
+                            <a href="index.html" class="logo logo-dark">
                                 <span class="logo-sm">
-                                    <img src="<?=base_url()?>assets/images/logo-sm.png" alt="LOGO" height="50">
+                                    <img src="<?= base_url() ?>assets/images/logo-sm.png" alt="" height="22">
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="<?= base_url() ?>assets/images/logo-dark.png" alt="" height="17">
                                 </span>
                             </a>
 
-                            <a href="<?=base_url()?>teacher" class="logo logo-light">
+                            <a href="index.html" class="logo logo-light">
                                 <span class="logo-sm">
-                                    <img src="<?=base_url()?>assets/images/logo-sm.png" alt="" height="50">
+                                    <img src="<?= base_url() ?>assets/images/logo-sm.png" alt="" height="22">
                                 </span>
                                 <span class="logo-lg">
-                                    <img src="<?=base_url()?>assets/images/favicon.jpg" alt="" height="50">
+                                    <img src="<?= base_url() ?>assets/images/logo-light.png" alt="" height="17">
                                 </span>
                             </a>
                         </div>
-                        <button type="button" class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger" id="topnav-hamburger-icon">
+
+                        <button type="button"
+                            class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger"
+                            id="topnav-hamburger-icon">
                             <span class="hamburger-icon">
                                 <span></span>
                                 <span></span>
                                 <span></span>
                             </span>
                         </button>
-                        
+
                     </div>
 
                     <div class="d-flex align-items-center">
 
-                        <div class="dropdown topbar-head-dropdown ms-1 header-item" id="notificationDropdown" data-role="<?= isset($role) ? $role : '' ?>" data-userid="<?= isset($teacher->id) ? $teacher->id : (isset($teacher_id) ? $teacher_id : '') ?>">
+                        <!-- Cart -->
+                        <div class="dropdown topbar-head-dropdown ms-1 header-item">
+                            <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle"
+                                id="page-header-cart-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                aria-haspopup="true" aria-expanded="false">
+                                <i class='bx bx-shopping-bag fs-22'></i>
+                                <span
+                                    class="position-absolute topbar-badge cartitem-badge fs-10 translate-middle badge rounded-pill bg-info">5</span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-xl dropdown-menu-end p-0 dropdown-menu-cart"
+                                aria-labelledby="page-header-cart-dropdown">
+                                <div class="p-3 border-top-0 border-start-0 border-end-0 border-dashed border">
+                                    <div class="row align-items-center">
+                                        <div class="col">
+                                            <h6 class="m-0 fs-16 fw-semibold"> My Cart</h6>
+                                        </div>
+                                        <div class="col-auto">
+                                            <span class="badge bg-warning-subtle text-warning fs-13"><span
+                                                    class="cartitem-badge">7</span>
+                                                items</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div data-simplebar style="max-height: 300px;">
+                                    <div class="p-2">
+                                        <!-- Empty cart -->
+                                        <div class="text-center empty-cart" id="empty-cart">
+                                            <div class="avatar-md mx-auto my-3">
+                                                <div class="avatar-title bg-info-subtle text-info fs-36 rounded-circle">
+                                                    <i class='bx bx-cart'></i>
+                                                </div>
+                                            </div>
+                                            <h5 class="mb-3">Your Cart is Empty!</h5>
+                                            <a href="#" class="btn btn-success w-md mb-3">Shop Now</a>
+                                        </div>
+                                        <!-- Items -->
+                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
+                                            <div class="d-flex align-items-center">
+                                                <img src="<?= base_url() ?>assets/images/products/img-1.png"
+                                                    class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mt-0 mb-1 fs-14">
+                                                        <a href="apps-ecommerce-product-details.html"
+                                                            class="text-reset">Branded
+                                                            T-Shirts</a>
+                                                    </h6>
+                                                    <p class="mb-0 fs-12 text-muted">
+                                                        Quantity: <span>10 x $32</span>
+                                                    </p>
+                                                </div>
+                                                <div class="px-2">
+                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">320</span>
+                                                    </h5>
+                                                </div>
+                                                <div class="ps-2">
+                                                    <button type="button"
+                                                        class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i
+                                                            class="ri-close-fill fs-16"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
+                                            <div class="d-flex align-items-center">
+                                                <img src="<?= base_url() ?>assets/images/products/img-2.png"
+                                                    class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mt-0 mb-1 fs-14">
+                                                        <a href="apps-ecommerce-product-details.html"
+                                                            class="text-reset">Bentwood Chair</a>
+                                                    </h6>
+                                                    <p class="mb-0 fs-12 text-muted">
+                                                        Quantity: <span>5 x $18</span>
+                                                    </p>
+                                                </div>
+                                                <div class="px-2">
+                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">89</span>
+                                                    </h5>
+                                                </div>
+                                                <div class="ps-2">
+                                                    <button type="button"
+                                                        class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i
+                                                            class="ri-close-fill fs-16"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
+                                            <div class="d-flex align-items-center">
+                                                <img src="<?= base_url() ?>assets/images/products/img-3.png"
+                                                    class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mt-0 mb-1 fs-14">
+                                                        <a href="apps-ecommerce-product-details.html"
+                                                            class="text-reset">
+                                                            Borosil Paper Cup</a>
+                                                    </h6>
+                                                    <p class="mb-0 fs-12 text-muted">
+                                                        Quantity: <span>3 x $250</span>
+                                                    </p>
+                                                </div>
+                                                <div class="px-2">
+                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">750</span>
+                                                    </h5>
+                                                </div>
+                                                <div class="ps-2">
+                                                    <button type="button"
+                                                        class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i
+                                                            class="ri-close-fill fs-16"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
+                                            <div class="d-flex align-items-center">
+                                                <img src="<?= base_url() ?>assets/images/products/img-6.png"
+                                                    class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mt-0 mb-1 fs-14">
+                                                        <a href="apps-ecommerce-product-details.html"
+                                                            class="text-reset">Gray
+                                                            Styled T-Shirt</a>
+                                                    </h6>
+                                                    <p class="mb-0 fs-12 text-muted">
+                                                        Quantity: <span>1 x $1250</span>
+                                                    </p>
+                                                </div>
+                                                <div class="px-2">
+                                                    <h5 class="m-0 fw-normal">$ <span
+                                                            class="cart-item-price">1250</span></h5>
+                                                </div>
+                                                <div class="ps-2">
+                                                    <button type="button"
+                                                        class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i
+                                                            class="ri-close-fill fs-16"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
+                                            <div class="d-flex align-items-center">
+                                                <img src="<?= base_url() ?>assets/images/products/img-5.png"
+                                                    class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mt-0 mb-1 fs-14">
+                                                        <a href="apps-ecommerce-product-details.html"
+                                                            class="text-reset">Stillbird Helmet</a>
+                                                    </h6>
+                                                    <p class="mb-0 fs-12 text-muted">
+                                                        Quantity: <span>2 x $495</span>
+                                                    </p>
+                                                </div>
+                                                <div class="px-2">
+                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">990</span>
+                                                    </h5>
+                                                </div>
+                                                <div class="ps-2">
+                                                    <button type="button"
+                                                        class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i
+                                                            class="ri-close-fill fs-16"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Total amount & checkout-->
+                                <div class="p-3 border-bottom-0 border-start-0 border-end-0 border-dashed border"
+                                    id="checkout-elem">
+                                    <div class="d-flex justify-content-between align-items-center pb-3">
+                                        <h5 class="m-0 text-muted">Total:</h5>
+                                        <div class="px-2">
+                                            <h5 class="m-0" id="cart-item-total">$1258.58</h5>
+                                        </div>
+                                    </div>
+
+                                    <a href="apps-ecommerce-checkout.html" class="btn btn-success text-center w-100">
+                                        Checkout
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Theme controls(dark and light-dark-mode) -->
+                        <!-- <div class="ms-1 header-item d-none d-sm-flex">
+                            <button type="button"
+                                class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle light-dark-mode">
+                                <i class='bx bx-moon fs-22'></i>
+                            </button>
+                        </div> -->
+
+                        <!-- Notification box -->
+                        <div class="dropdown topbar-head-dropdown ms-1 header-item" id="notificationDropdown">
                             <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle"
                                 id="page-header-notifications-dropdown" data-bs-toggle="dropdown"
                                 data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
                                 <i class='bx bx-bell fs-22'></i>
-                                <?php if (!empty($Notifications)): ?>
-                                    <span class="position-absolute topbar-badge fs-10 translate-middle badge rounded-pill bg-danger">
-                                        <?= count($Notifications) ?>
-                                        <span class="visually-hidden">Messages</span>
-                                    </span>
-                                <?php endif; ?>
+                                <span
+                                    class="position-absolute topbar-badge fs-10 translate-middle badge rounded-pill bg-danger">3<span
+                                        class="visually-hidden">unread messages</span></span>
                             </button>
                             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0"
                                 aria-labelledby="page-header-notifications-dropdown">
+
                                 <div class="dropdown-head bg-primary bg-pattern rounded-top">
                                     <div class="p-3">
                                         <div class="row align-items-center">
@@ -122,71 +299,338 @@
                                                 <h6 class="m-0 fs-16 fw-semibold text-white"> Notifications </h6>
                                             </div>
                                             <div class="col-auto dropdown-tabs">
-                                                <span class="badge bg-light-subtle text-body fs-13"><?= count($Notifications) ?> New</span>
+                                                <span class="badge bg-light-subtle text-body fs-13"> 4 New</span>
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="px-2 pt-2">
+                                        <ul class="nav nav-tabs dropdown-tabs nav-tabs-custom" data-dropdown-tabs="true"
+                                            id="notificationItemsTab" role="tablist">
+                                            <li class="nav-item waves-effect waves-light">
+                                                <a class="nav-link active" data-bs-toggle="tab" href="#all-noti-tab"
+                                                    role="tab" aria-selected="true">
+                                                    All (4)
+                                                </a>
+                                            </li>
+                                            <li class="nav-item waves-effect waves-light">
+                                                <a class="nav-link" data-bs-toggle="tab" href="#messages-tab" role="tab"
+                                                    aria-selected="false">
+                                                    Messages
+                                                </a>
+                                            </li>
+                                            <li class="nav-item waves-effect waves-light">
+                                                <a class="nav-link" data-bs-toggle="tab" href="#alerts-tab" role="tab"
+                                                    aria-selected="false">
+                                                    Alerts
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
                                 </div>
 
-                                <div class="py-2 ps-2" id="all-noti-tab" role="tabpanel">
-                                    <div data-simplebar style="max-height: 300px;" class="pe-2">
-                                        <?php if (!empty($Notifications)): ?>
-                                            <?php foreach ($Notifications as $notification): ?>
-                                                <div class="text-reset notification-item d-block dropdown-item position-relative">
-                                                    <div class="d-flex">
-                                                        <div class="avatar-xs me-3 flex-shrink-0">
-                                                            <span class="avatar-title bg-info-subtle text-info rounded-circle fs-16">
-                                                                <i class="bx bx-bell"></i>
-                                                            </span>
-                                                        </div>
-                                                        <div class="flex-grow-1">
-                                                            <h6 class="mt-0 mb-2 lh-base"><?= htmlspecialchars($notification->message) ?></h6>
-                                                            <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
-                                                                <span><i class="mdi mdi-clock-outline"></i>
-                                                                    <?= date("d M Y, h:i A", strtotime($notification->created_at)) ?>
-                                                                </span>
-                                                            </p>
+                                <div class="tab-content position-relative" id="notificationItemsTabContent">
+                                    <div class="tab-pane fade show active py-2 ps-2" id="all-noti-tab" role="tabpanel">
+                                        <div data-simplebar style="max-height: 300px;" class="pe-2">
+                                            <div
+                                                class="text-reset notification-item d-block dropdown-item position-relative">
+                                                <div class="d-flex">
+                                                    <div class="avatar-xs me-3 flex-shrink-0">
+                                                        <span
+                                                            class="avatar-title bg-info-subtle text-info rounded-circle fs-16">
+                                                            <i class="bx bx-badge-check"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-2 lh-base">Your <b>Elite</b> author
+                                                                Graphic
+                                                                Optimization <span class="text-secondary">reward</span>
+                                                                is
+                                                                ready!
+                                                            </h6>
+                                                        </a>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> Just 30 sec
+                                                                ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="all-notification-check01">
+                                                            <label class="form-check-label"
+                                                                for="all-notification-check01"></label>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            <?php endforeach; ?>
-                                        <?php else: ?>
-                                            <div class="text-center p-3">
-                                                <em>No new notifications</em>
                                             </div>
-                                        <?php endif; ?>
+
+                                            <div
+                                                class="text-reset notification-item d-block dropdown-item position-relative">
+                                                <div class="d-flex">
+                                                    <img src="<?= base_url() ?>assets/images/users/avatar-2.jpg"
+                                                        class="me-3 rounded-circle avatar-xs" alt="user-pic">
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-1 fs-13 fw-semibold">Angela Bernier</h6>
+                                                        </a>
+                                                        <div class="fs-13 text-muted">
+                                                            <p class="mb-1">Answered to your comment on the cash flow
+                                                                forecast's
+                                                                graph 🔔.</p>
+                                                        </div>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> 48 min
+                                                                ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="all-notification-check02">
+                                                            <label class="form-check-label"
+                                                                for="all-notification-check02"></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div
+                                                class="text-reset notification-item d-block dropdown-item position-relative">
+                                                <div class="d-flex">
+                                                    <div class="avatar-xs me-3">
+                                                        <span
+                                                            class="avatar-title bg-danger-subtle text-danger rounded-circle fs-16">
+                                                            <i class='bx bx-message-square-dots'></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-2 fs-13 lh-base">You have received <b
+                                                                    class="text-success">20</b> new messages in the
+                                                                conversation
+                                                            </h6>
+                                                        </a>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> 2 hrs ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="all-notification-check03">
+                                                            <label class="form-check-label"
+                                                                for="all-notification-check03"></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div
+                                                class="text-reset notification-item d-block dropdown-item position-relative">
+                                                <div class="d-flex">
+                                                    <img src="<?= base_url() ?>assets/images/users/avatar-8.jpg"
+                                                        class="me-3 rounded-circle avatar-xs" alt="user-pic">
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-1 fs-13 fw-semibold">Maureen Gibson</h6>
+                                                        </a>
+                                                        <div class="fs-13 text-muted">
+                                                            <p class="mb-1">We talked about a project on linkedin.</p>
+                                                        </div>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> 4 hrs ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="all-notification-check04">
+                                                            <label class="form-check-label"
+                                                                for="all-notification-check04"></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="my-3 text-center view-all">
+                                                <button type="button"
+                                                    class="btn btn-soft-success waves-effect waves-light">View
+                                                    All Notifications <i
+                                                        class="ri-arrow-right-line align-middle"></i></button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="tab-pane fade py-2 ps-2" id="messages-tab" role="tabpanel"
+                                        aria-labelledby="messages-tab">
+                                        <div data-simplebar style="max-height: 300px;" class="pe-2">
+                                            <div class="text-reset notification-item d-block dropdown-item">
+                                                <div class="d-flex">
+                                                    <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg"
+                                                        class="me-3 rounded-circle avatar-xs" alt="user-pic">
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-1 fs-13 fw-semibold">James Lemire</h6>
+                                                        </a>
+                                                        <div class="fs-13 text-muted">
+                                                            <p class="mb-1">We talked about a project on linkedin.</p>
+                                                        </div>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> 30 min
+                                                                ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="messages-notification-check01">
+                                                            <label class="form-check-label"
+                                                                for="messages-notification-check01"></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-reset notification-item d-block dropdown-item">
+                                                <div class="d-flex">
+                                                    <img src="<?= base_url() ?>assets/images/users/avatar-2.jpg"
+                                                        class="me-3 rounded-circle avatar-xs" alt="user-pic">
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-1 fs-13 fw-semibold">Angela Bernier</h6>
+                                                        </a>
+                                                        <div class="fs-13 text-muted">
+                                                            <p class="mb-1">Answered to your comment on the cash flow
+                                                                forecast's
+                                                                graph 🔔.</p>
+                                                        </div>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> 2 hrs ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="messages-notification-check02">
+                                                            <label class="form-check-label"
+                                                                for="messages-notification-check02"></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-reset notification-item d-block dropdown-item">
+                                                <div class="d-flex">
+                                                    <img src="<?= base_url() ?>assets/images/users/avatar-6.jpg"
+                                                        class="me-3 rounded-circle avatar-xs" alt="user-pic">
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-1 fs-13 fw-semibold">Kenneth Brown</h6>
+                                                        </a>
+                                                        <div class="fs-13 text-muted">
+                                                            <p class="mb-1">Mentionned you in his comment on 📃 invoice
+                                                                #12501.
+                                                            </p>
+                                                        </div>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> 10 hrs
+                                                                ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="messages-notification-check03">
+                                                            <label class="form-check-label"
+                                                                for="messages-notification-check03"></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-reset notification-item d-block dropdown-item">
+                                                <div class="d-flex">
+                                                    <img src="<?= base_url() ?>assets/images/users/avatar-8.jpg"
+                                                        class="me-3 rounded-circle avatar-xs" alt="user-pic">
+                                                    <div class="flex-grow-1">
+                                                        <a href="#!" class="stretched-link">
+                                                            <h6 class="mt-0 mb-1 fs-13 fw-semibold">Maureen Gibson</h6>
+                                                        </a>
+                                                        <div class="fs-13 text-muted">
+                                                            <p class="mb-1">We talked about a project on linkedin.</p>
+                                                        </div>
+                                                        <p class="mb-0 fs-11 fw-medium text-uppercase text-muted">
+                                                            <span><i class="mdi mdi-clock-outline"></i> 3 days
+                                                                ago</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="px-2 fs-15">
+                                                        <div class="form-check notification-check">
+                                                            <input class="form-check-input" type="checkbox" value=""
+                                                                id="messages-notification-check04">
+                                                            <label class="form-check-label"
+                                                                for="messages-notification-check04"></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="my-3 text-center view-all">
+                                                <button type="button"
+                                                    class="btn btn-soft-success waves-effect waves-light">View
+                                                    All Messages <i
+                                                        class="ri-arrow-right-line align-middle"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade p-4" id="alerts-tab" role="tabpanel"
+                                        aria-labelledby="alerts-tab"></div>
+
+                                    <div class="notification-actions" id="notification-actions">
+                                        <div class="d-flex text-muted justify-content-center">
+                                            Select <div id="select-content" class="text-body fw-semibold px-1">0</div>
+                                            Result <button type="button" class="btn btn-link link-danger p-0 ms-3"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#removeNotificationModal">Remove</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- user image  -->
                         <div class="dropdown ms-sm-3 header-item topbar-user">
                             <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown"
                                 aria-haspopup="true" aria-expanded="false">
                                 <span class="d-flex align-items-center">
-                                    <?php 
-                                    $profile_image = isset($teacher->profile_image) && !empty($teacher->profile_image) 
-                                        ? base_url() . $teacher->profile_image 
-                                        : base_url() . 'assets/images/users/avatar-1.jpg';
-                                    ?>
-                                    <img class="rounded-circle header-profile-user avatar-sm"
-                                        src="<?php echo $profile_image; ?>" alt="Header Avatar">
+                                    <img class="rounded-circle header-profile-user"
+                                        src="<?= base_url() ?>assets/images/users/avatar-1.jpg" alt="Header Avatar">
                                     <span class="text-start ms-xl-2">
-                                        <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text"><?php echo isset($teacher->username) ? $teacher->username : (isset($username) ? $username : 'Teacher'); ?></span>
-                                        <span class="d-none d-xl-block ms-1 fs-12 text-muted user-name-sub-text"><?php echo isset($teacher->designation) ? $teacher->designation : 'Teacher'; ?></span>
+                                        <span class="d-none d-xl-inline-block ms-1 fw-semibold user-name-text">Anna
+                                            Adame</span>
+                                        <span class="d-none d-xl-block ms-1 fs-13 user-name-sub-text">Founder</span>
                                     </span>
                                 </span>
                             </button>
                             <div class="dropdown-menu dropdown-menu-end">
                                 <!-- item-->
-                                <h6 class="dropdown-header">Welcome <?php echo isset($teacher->f_name) ? $teacher->f_name : (isset($username) ? $username : 'Teacher'); ?>!</h6>
-                                <a class="dropdown-item" href="<?=base_url()?>profile_setting_teacher"><i
+                                <h6 class="dropdown-header">Welcome <? echo "$uname = Paryag"; ?></h6>
+                                <a class="dropdown-item" href="<?= base_url() ?>profile_manage_admin"><i
                                         class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span
                                         class="align-middle">Profile</span></a>
-                                <a class="dropdown-item" href="<?=base_url()?>pass_reset_teacher"><i
-                                        class="mdi mdi-lock text-muted fs-16 align-middle me-1"></i> <span
-                                        class="align-middle">Reset Password</span></a>
-                                <a class="dropdown-item" href="<?=base_url()?>logout"><i
+                                <a class="dropdown-item" href="<?= base_url() ?>message_admin"><i
+                                        class="mdi mdi-message-text-outline text-muted fs-16 align-middle me-1"></i>
+                                    <span class="align-middle">Messages</span></a>
+
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#"><i
+                                        class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span
+                                        class="align-middle">Referal Balance : <b>Rs 5971.67</b></span></a>
+                                <a class="dropdown-item" href="<?= base_url() ?>auth_logout"><i
                                         class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span
                                         class="align-middle" data-key="t-logout">Logout</span></a>
                             </div>
@@ -197,32 +641,36 @@
         </header>
 
 
-    <!-- ========== App Menu ========== -->
+        <!-- removeNotificationModal -->
+        <div id="removeNotificationModal" class="modal fade zoomIn" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                            id="NotificationModalbtn-close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mt-2 text-center">
+                            <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop"
+                                colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                            <div class="mt-4 pt-2 fs-15 mx-4 mx-sm-5">
+                                <h4>Are you sure ?</h4>
+                                <p class="text-muted mx-4 mb-0">Are you sure you want to remove this Notification ?</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
+                            <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn w-sm btn-danger" id="delete-notification">Yes, Delete
+                                It!</button>
+                        </div>
+                    </div>
+
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+
+        <!-- ========== App Menu ========== -->
         <div class="app-menu navbar-menu">
-            <!-- LOGO -->
-            <div class="navbar-brand-box">
-                <!-- Dark Logo-->
-                <a href="<?=base_url()?>teacher" class="logo logo-dark">
-                    <span class="logo-sm">
-                        <img src="<?=base_url()?>assets/images/logo-sm.png" alt="" height="22">
-                    </span>
-                    <span class="logo-lg">
-                        <img src="<?=base_url()?>assets/images/favicon.jpg" alt="" height="17">
-                    </span>
-                </a>
-                <!-- Light Logo-->
-                    <a href="<?=base_url()?>teacher" class="logo logo-light">
-                    <span class="logo-sm">
-                        <img src="<?=base_url()?>assets/images/logo-sm.png" alt="" height="22">
-                    </span>
-                    <span class="logo-lg">
-                        <img src="<?=base_url()?>assets/images/thapar-logo.png" alt="" height="50">
-                    </span>
-                </a>
-                <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover" id="vertical-hover">
-                    <i class="ri-record-circle-line"></i>
-                </button>
-            </div>
 
             <div id="scrollbar">
                 <div class="container-fluid">
@@ -231,47 +679,74 @@
                     </div>
                     <ul class="navbar-nav" id="navbar-nav">
                         <li class="menu-title"><span data-key="t-menu">Menu</span></li>
+                        <li class="nav-item">
+                            <a class="nav-link " href="<?= base_url() ?>admin" role="button" aria-expanded="false"
+                                aria-controls="sidebarDashboards">
+                                <i class="ri-dashboard-2-line"></i> <span data-key="t-dashboards">Dashboard</span>
+
+                            </a>
+                        </li> <!-- end Dashboard  -->
 
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?=base_url()?>teacher">
-                                <i class="ri-dashboard-2-line"></i> <span data-key="t-dashboards">Dashboard</span>
+                            <a class="nav-link menu-link" href="<?= base_url() ?>courses_admin" role="button"
+                                aria-expanded="false" aria-controls="sidebarCourses">
+                                <i class="ri-apps-2-line"></i> <span data-key="t-apps">Courses</span>
                             </a>
                         </li>
+
                         
-            
+                         <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarUsers" data-bs-toggle="collapse"
+                                role="button" aria-expanded="false" aria-controls="sidebarUsers">
+                                 <i class="ri-account-circle-line"></i>  <span data-key="t-multi-level">Users</span>
+                            </a>
+                            <div class="collapse menu-dropdown" id="sidebarUsers">
+                                <ul class="nav nav-sm flex-column">
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>users_instructor_admin" class="nav-link" data-key="t-level-1.1"> Instructors </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>users_student_admin" class="nav-link" data-key="t-level-1.2"> Students </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <!-- users_instructor_admin , users_student_admin -->
+
+
+                        <!-- Authentication -->
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?=base_url()?>student_registration_teacher">
-                                <i class="ri-user-add-line"></i> <span data-key="t-stu-register">Student Registration</span>
+                            <a class="nav-link menu-link" href="<?= base_url() ?>report_analytics_admin" role="button"
+                                aria-expanded="false" aria-controls="sidebarAuth">
+                                <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Reports and
+                                    Analytics</span>
                             </a>
                         </li>
-                        
+
+                        <li class="menu-title"><i class="ri-more-fill"></i> <span
+                                data-key="t-components">Components</span></li>
+
+
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?=base_url()?>syllabus_teacher">
-                                <i class="ri-book-2-line"></i> <span data-key="t-subject">Subject</span>
+                            <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_admin" d role="button"
+                                aria-expanded="false" aria-controls="sidebarLiveClasses">
+                                <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?=base_url()?>query_feedback_show_teacher">
-                                <i class="ri-book-2-line"></i> <span data-key="t-subject">Queries and Feedback</span>
+                            <a class="nav-link menu-link" href="<?= base_url() ?>site_settings" role="button"
+                                aria-expanded="false" aria-controls="sidebarsitesettings">
+                                <i class="ri-pages-line"></i> <span data-key="t-pages">Site Settings</span>
                             </a>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle menu-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="ri-briefcase-2-line"></i> <span data-key="t-more">More</span>
+
+
+                        <!--    <li class="nav-item">
+                            <a class="nav-link menu-link" href="< ?= base_url() ?>">
+                                <i class="ri-honour-line"></i> <span data-key="t-widgets">ext1</span>
                             </a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="<?=base_url()?>time_table_teacher"><i class="ri-time-line me-2"></i>Time Table</a></li>
-                               
-                                <li><a class="dropdown-item" href="<?=base_url()?>edit_syllabus_teacher"><i class="ri-book-2-line me-2"></i>Edit Syllabus</a></li>
-                                
-                                <li><a class="dropdown-item" href="<?=base_url()?>mst_teacher"><i class="ri-file-chart-line me-2"></i>MST's</a></li>
-                     
-                                <li><a class="dropdown-item" href="<?=base_url()?>assignments_teacher"><i class="ri-task-line me-2"></i>Assignments</a></li>
+                        </li> -->
                        
-                                <li><a class="dropdown-item" href="<?=base_url()?>results_teacher"><i class="ri-medal-line me-2"></i>Results</a></li>
-                        
-                            </ul>
-                        </li>
 
                     </ul>
                 </div>
@@ -283,75 +758,3 @@
         <!-- Left Sidebar End -->
         <!-- Vertical Overlay-->
         <div class="vertical-overlay"></div>
-
-        <!-- Navbar responsive toggle for mobile view -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mb-2 mb-lg-0 d-lg-none">
-                <li class="nav-item">
-                    <a class="nav-link" href="<?=base_url()?>teacher">Dashboard</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?=base_url()?>student_registration_teacher">Student Registration</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?=base_url()?>syllabus_teacher">Syllabus</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?=base_url()?>time_table_teacher">Time Table</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?=base_url()?>results_teacher">Results</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?=base_url()?>mst_teacher">MSTs</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?=base_url()?>assignments_teacher">Assignments</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <script>
-    // Set global JS variables from PHP
-    window.currentUserRole = "<?= isset($role) ? $role : '' ?>";
-    window.currentUserId = "<?= isset($teacher->id) ? $teacher->id : (isset($teacher_id) ? $teacher_id : '') ?>";
-    var baseUrl = "<?= base_url() ?>";
-
-    document.addEventListener("DOMContentLoaded", function () {
-        const dropdown = document.getElementById("notificationDropdown");
-        const userRole = window.currentUserRole || dropdown.getAttribute('data-role');
-        const userId = window.currentUserId || dropdown.getAttribute('data-userid');
-        let lastSeenUpdated = false;
-
-        // Listen for clicks inside the dropdown only on .notification-item
-        dropdown.addEventListener("click", function (event) {
-            if (!event.target.closest(".notification-item")) return;
-
-            if (lastSeenUpdated || !userRole || !userId) return;
-
-            const xhr = new XMLHttpRequest();
-            xhr.open("POST", baseUrl + "NotificationController/update_last_seen_ajax", true);
-            xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-            xhr.onreadystatechange = function () {
-                if (xhr.readyState === 4 && xhr.status === 200) {
-                    lastSeenUpdated = true;
-
-                    // Hide red badge bubble
-                    const badge = dropdown.querySelector(".topbar-badge");
-                    if (badge) badge.style.display = "none";
-
-                    // Update "X New" badge text to 0
-                    const countBadge = dropdown.querySelector(".dropdown-tabs .badge");
-                    if (countBadge) countBadge.textContent = "0 New";
-                }
-            };
-
-            xhr.send(`role=${encodeURIComponent(userRole)}&user_id=${encodeURIComponent(userId)}`);
-        });
-    });
-</script>

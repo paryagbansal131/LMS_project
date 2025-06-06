@@ -625,11 +625,7 @@
                                 <a class="dropdown-item" href="<?= base_url() ?>message_admin"><i
                                         class="mdi mdi-message-text-outline text-muted fs-16 align-middle me-1"></i>
                                     <span class="align-middle">Messages</span></a>
-
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#"><i
-                                        class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span
-                                        class="align-middle">Referal Balance : <b>Rs 5971.67</b></span></a>
                                 <a class="dropdown-item" href="<?= base_url() ?>auth_logout"><i
                                         class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span
                                         class="align-middle" data-key="t-logout">Logout</span></a>
@@ -694,19 +690,21 @@
                             </a>
                         </li>
 
-                        
-                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#sidebarUsers" data-bs-toggle="collapse"
-                                role="button" aria-expanded="false" aria-controls="sidebarUsers">
-                                 <i class="ri-account-circle-line"></i>  <span data-key="t-multi-level">Users</span>
+
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarUsers" data-bs-toggle="collapse" role="button"
+                                aria-expanded="false" aria-controls="sidebarUsers">
+                                <i class="ri-account-circle-line"></i> <span data-key="t-multi-level">Users</span>
                             </a>
                             <div class="collapse menu-dropdown" id="sidebarUsers">
                                 <ul class="nav nav-sm flex-column">
                                     <li class="nav-item">
-                                        <a href="<?= base_url() ?>users_instructor_admin" class="nav-link" data-key="t-level-1.1"> Instructors </a>
+                                        <a href="<?= base_url() ?>users_instructor_admin" class="nav-link"
+                                            data-key="t-level-1.1"> Instructors </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="<?= base_url() ?>users_student_admin" class="nav-link" data-key="t-level-1.2"> Students </a>
+                                        <a href="<?= base_url() ?>users_student_admin" class="nav-link"
+                                            data-key="t-level-1.2"> Students </a>
                                     </li>
                                 </ul>
                             </div>
@@ -746,7 +744,7 @@
                                 <i class="ri-honour-line"></i> <span data-key="t-widgets">ext1</span>
                             </a>
                         </li> -->
-                       
+
 
                     </ul>
                 </div>

@@ -104,6 +104,122 @@ include "header.php";
                 </div><!-- end col -->
             </div><!-- end row -->
 
+            <div class="row">
+                <div class="col-xxl-4">
+                    <div class="card">
+                        <div class="card-header align-items-center d-flex">
+                            <h4 class="card-title mb-0 flex-grow-1">Completed Classes Today</h4>
+                        </div><!-- end card header -->
+                        <div class="card-body">
+                            <p class="text-muted">The classes that are done today are:-</p>
+                            <div class="live-preview">
+                                <ul class="list-group">
+                                    <li class="list-group-item"><i
+                                            class="mdi mdi-check-bold align-middle lh-1 me-2"></i> Class 1 done </li>
+                                    <li class="list-group-item"><i
+                                            class="mdi mdi-check-bold align-middle lh-1 me-2"></i> Class 1 done </li>
+                                    <li class="list-group-item"><i
+                                            class="mdi mdi-check-bold align-middle lh-1 me-2"></i> Class 1 done </li>
+                                    <li class="list-group-item"><i
+                                            class="mdi mdi-check-bold align-middle lh-1 me-2"></i> Class 1 done </li>
+                                    <li class="list-group-item"><i
+                                            class="mdi mdi-check-bold align-middle lh-1 me-2"></i> Class 1 done </li>
+                                </ul>
+                            </div>
+                        </div><!-- end card-body -->
+                    </div><!-- end card -->
+                </div>
+                <!-- end col -->
+
+                <div class="col-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title mb-0">All links</h4>
+                        </div><!-- end card header -->
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-nowrap mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col"></th>
+                                            <th scope="col" class="text-center">Links</th>
+                                            <th scope="col" class="text-center">Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-nowrap" scope="row">Category / course name</th>
+                                            <td>link</td>
+                                            <td colspan="4">time</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-nowrap" scope="row">Category / course name</th>
+                                            <td>link</td>
+                                            <td colspan="4">time</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-nowrap" scope="row">Category / course name</th>
+                                            <td>link</td>
+                                            <td colspan="4">time</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-nowrap" scope="row">Category / course name</th>
+                                            <td>link</td>
+                                            <td colspan="4">time</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-nowrap" scope="row">Category / course name</th>
+                                            <td>link</td>
+                                            <td colspan="4">time</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div> <!-- end col -->
+            </div> <!-- end row -->
+            <!-- embeded video in ui -->
+            <div class="row">
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-header align-items-center d-flex">
+                            <h4 class="card-title mb-0 flex-grow-1">Ratio Video 16:9</h4>
+                        </div><!-- end card header -->
+                        <div class="card-body">
+                            <p class="text-muted">this is the scren ratio-16x9, class to set aspect ratio 16:9. </p>
+                            <div class="live-preview">
+                                <!-- 16:9 aspect ratio -->
+                                <div class="ratio ratio-16x9">
+                                    <iframe class="rounded" src="https://www.youtube.com/embed/1y_kfWUCFDQ"
+                                        title="Meeting Screen" allowfullscreen></iframe>
+                                </div>
+                                </div>
+                        </div><!-- end card-body -->
+                    </div><!-- end card -->
+                </div>
+                <!-- end col -->
+                <div class="col-xl-6">
+                    <div class="card">
+                        <div class="card-header align-items-center d-flex">
+                            <h4 class="card-title mb-0 flex-grow-1">Ratio Video 16:9</h4>
+                        </div><!-- end card header -->
+                        <div class="card-body">
+                            <p class="text-muted">this is the scren ratio-16x9, class to set aspect ratio 16:9. </p>
+                            <div class="live-preview">
+                                <!-- 16:9 aspect ratio  2 -->
+                                
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://meet.google.com/ubu-emxv-dpw"
+                                        style="position:absolute; top:0; left:0; width:100%; height:100%;"
+                                        allow="camera; microphone; fullscreen" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        </div><!-- end card-body -->
+                    </div><!-- end card -->
+                </div>
+                <!-- end col -->
+            </div>
             <?php
             include "footer.php";
             ?>
