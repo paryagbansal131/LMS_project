@@ -32,22 +32,38 @@ include "header.php";
                 <div class="col-lg-8">
                     <div class="card">
                         <div class="card-body">
+                            <form action="<?= base_url() ?>CourseController/index"></form>
                             <div class="mb-3">
                                 <label class="form-label" for="Course-title-input">Course Title</label>
-                                <input type="text" class="form-control" id="Course-title-input"
-                                    placeholder="Enter Course title">
+                                <input type="text" class="form-control" name="title" id="Course-title-input"
+                                    placeholder="Web Development using PHP">
                             </div>
 
+                            <div>
+                                <label for="placeholderInput" class="form-label">Keywords</label>
+                                <input type="password" class="form-control" name="keywords" id="placeholderInput"
+                                    placeholder="JQuery | HTML | AJAX | JavaScript | CSS">
+                            </div>
+                            <div>
+                                <label for="placeholderInput" class="form-label">Rating</label>
+                                <input type="password" class="form-control" name="rating" id="placeholderInput"
+                                    placeholder="**** 4 star">
+                            </div>
+                            <div>
+                                <label for="placeholderInput" class="form-label">Total Lessons</label>
+                                <input type="password" class="form-control" name="total_lessons" id="placeholderInput"
+                                    placeholder="11 lessons">
+                            </div>
                             <div class="mb-3">
                                 <label class="form-label" for="Course-thumbnail-img">Thumbnail Image</label>
-                                <input class="form-control" id="Course-thumbnail-img" type="file"
+                                <input class="form-control" id="Course-thumbnail-img" type="file" name="thumbnail_img"
                                     accept="image/png, image/gif, image/jpeg">
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label">Course Description</label>
+                                <label class="form-label" for="description">What you'll learn</label>
                                 <div id="ckeditor-classic">
-                                    <p>It will be as simple as occidental in fact, it will be Occidental. To an English
+                                    <!-- <p>It will be as simple as occidental in fact, it will be Occidental. To an English
                                         person, it will seem like simplified English, as a skeptical Cambridge friend of
                                         mine told me what Occidental is. The European languages are members of the same
                                         family. Their separate existence is a myth. For science, music, sport, etc,
@@ -57,20 +73,19 @@ include "header.php";
                                         <li>Four Dashboards : Ecommerce, Analytics, Course etc.</li>
                                         <li>Create calendar, chat and email app pages.</li>
                                         <li>Add authentication pages</li>
-                                    </ul>
+                                    </ul> -->
+                                    
                                 </div>
                             </div>
+
+                            <
 
                             <div class="row">
                                 <div class="col-lg-4">
                                     <div class="mb-3 mb-lg-0">
-                                        <label for="choices-priority-input" class="form-label">Priority</label>
-                                        <select class="form-select" data-choices data-choices-search-false
-                                            id="choices-priority-input">
-                                            <option value="High" selected>High</option>
-                                            <option value="Medium">Medium</option>
-                                            <option value="Low">Low</option>
-                                        </select>
+                                        <label for="choices-priority-input" class="form-label">Referance link</label>
+                                        <input type="text" class="form-control" name="reference_link" id="placeholderInput"
+                                    placeholder="https://www.youtube.com/watch?v=m70d24MiCPA">
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
@@ -79,13 +94,13 @@ include "header.php";
                                         <select class="form-select" data-choices data-choices-search-false
                                             id="choices-status-input">
                                             <option value="New" selected>New</option>
-                                            <option value="Inprogress">Inprogress</option>
+                                            <option value="Inprogress">Inprogress - Upgrading</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-lg-4">
                                     <div>
-                                        <label for="datepicker-deadline-input" class="form-label">Deadline</label>
+                                        <label for="datepicker-deadline-input" class="form-label">Starting Date</label>
                                         <input type="text" class="form-control" id="datepicker-deadline-input"
                                             placeholder="Enter due date" data-provider="flatpickr">
                                     </div>
@@ -147,41 +162,39 @@ include "header.php";
                         </div>
                     </div>
                     <!-- end card -->
-                    <div class="text-end mb-4">
-                        <button type="reset" class="btn btn-danger w-sm">Delete</button>
-                        <!-- <button type="submit" class="btn btn-secondary w-sm">Draft</button> -->
-                        <button type="submit" class="btn btn-success w-sm">Create</button>
-                    </div>
+                   
                 </div>
                 <!-- end col -->
                 <div class="col-lg-4">
-                    <div class="card">
+                   <div class="card">
                         <div class="card-header">
-                            <h5 class="card-title mb-0">Privacy</h5>
+                            <h5 class="card-title mb-0">Pricing</h5>
                         </div>
                         <div class="card-body">
                             <div>
-                                <label for="choices-privacy-status-input" class="form-label">Status</label>
-                                <select class="form-select" data-choices data-choices-search-false
-                                    id="choices-privacy-status-input">
-                                    <option value="Private" selected>Private</option>
-                                    <option value="Team">Team</option>
-                                    <option value="Public">Public</option>
-                                </select>
+                                <label for="choices-text-input" class="form-label">Selling</label>
+                                <input class="form-control" id="choices-text-input"  name="selling_price"
+                                    data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
+                                    value="RS 2500" />
+                            </div>
+                            
+                            <div>
+                                <label for="choices-text-input" class="form-label">Cost</label>
+                                <input class="form-control" id="choices-text-input"  name="cost"
+                                    data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
+                                    value="RS 5339" />
                             </div>
                         </div>
                         <!-- end card body -->
                     </div>
-                    <!-- end card -->
-
                     <div class="card">
                         <div class="card-header">
-                            <h5 class="card-title mb-0">Tags</h5>
+                            <h5 class="card-title mb-0">Key Elements</h5>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
                                 <label for="choices-categories-input" class="form-label">Categories</label>
-                                <select class="form-select" data-choices data-choices-search-false
+                                <select class="form-select" name="category" data-choices data-choices-search-false
                                     id="choices-categories-input">
                                     <option value="Designing" selected>Designing</option>
                                     <option value="Development">Development</option>
@@ -189,10 +202,10 @@ include "header.php";
                             </div>
 
                             <div>
-                                <label for="choices-text-input" class="form-label">Skills</label>
-                                <input class="form-control" id="choices-text-input" data-choices
+                                <label for="choices-text-input" class="form-label">Key Features</label>
+                                <input class="form-control" name="key_features_side" id="choices-text-input" data-choices
                                     data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
-                                    value="UI/UX, Figma, HTML, CSS, Javascript, C#, Nodejs" />
+                                    value="54.5 hours on-demand video, 3 articles, 249 downloadable resources, Access on mobile and TV" />
                             </div>
                         </div>
                         <!-- end card body -->
@@ -206,7 +219,7 @@ include "header.php";
                         <div class="card-body">
                             <div class="mb-3">
                                 <label for="choices-lead-input" class="form-label">Team Lead</label>
-                                <select class="form-select" data-choices data-choices-search-false
+                                <select class="form-select" name="instructors" data-choices data-choices-search-false
                                     id="choices-lead-input">
                                     <option value="Brent Gonzalez" selected>Brent Gonzalez</option>
                                     <option value="Darline Williams">Darline Williams</option>
@@ -258,6 +271,11 @@ include "header.php";
                         <!-- end card body -->
                     </div>
                     <!-- end card -->
+                      <div class="text-end mb-4">
+                        <button type="reset" class="btn btn-secondary w-sm">Reset</button>
+
+                        <button type="submit" name="add_course" class="btn btn-success btn-label waves-effect waves-light"><i class="ri-check-double-line label-icon align-middle fs-16 me-2"></i> Create Course</button>
+                    </div>
                 </div>
                 <!-- end col -->
             </div>

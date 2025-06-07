@@ -611,15 +611,14 @@
                                     <img class="rounded-circle header-profile-user"
                                         src="<?= base_url() ?>assets/images/users/avatar-1.jpg" alt="Header Avatar">
                                     <span class="text-start ms-xl-2">
-                                        <span class="d-none d-xl-inline-block ms-1 fw-semibold user-name-text">Anna
-                                            Adame</span>
-                                        <span class="d-none d-xl-block ms-1 fs-13 user-name-sub-text">Founder</span>
+                                        <span class="d-none d-xl-inline-block ms-1 fw-semibold user-name-text"><?php echo isset($admin->username) ? $admin->username : (isset($username) ? $username : 'Admin'); ?></span>
+                                        <span class="d-none d-xl-block ms-1 fs-13 user-name-sub-text"><?php echo $role;?></span>
                                     </span>
                                 </span>
                             </button>
                             <div class="dropdown-menu dropdown-menu-end">
                                 <!-- item-->
-                                <h6 class="dropdown-header">Welcome <? echo "$uname = Paryag"; ?></h6>
+                                <h6 class="dropdown-header">Welcome <?php echo $f_name; ?></h6>
                                 <a class="dropdown-item" href="<?= base_url() ?>profile_manage_admin"><i
                                         class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span
                                         class="align-middle">Profile</span></a>

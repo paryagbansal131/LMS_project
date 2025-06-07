@@ -58,9 +58,46 @@ $route['translate_uri_dashes'] = FALSE;
 $route['login'] = 'AuthController/index';
 $route['index'] = 'AuthController/index';
 $route['two_factor'] = 'AuthController/two_factor';
+
 $route['logout'] = 'AuthController/logout';
 
-// Admin Routes
+$route['Super_auth'] = 'Super_admin_authController/index';
+$route['Admin_auth'] = 'Admin_authController/index';
+$route['Teacher_auth'] = 'Teacher_authController/index';
+$route['Student_auth'] = 'Student_authController/index';
+
+$route['create_course_a'] = 'CourseController/index';
+$route['Student_auth'] = 'Student_authController/index';
+
+
+
+
+
+// Super Admin Routes
+$route['super_admin'] = 'Super_adminController/index';
+$route['super_admin_dashboard'] = 'Super_adminController/index';
+$route['courses_super_admin'] = 'Super_adminController/courses';
+$route['users_instructor_super_admin'] = 'Super_adminController/users_teacher';
+$route['users_student_super_admin'] = 'Super_adminController/users_students';
+$route['profile_manage_super_admin'] = 'Super_adminController/profile_manage_super_admin';
+$route['report_analytics_super_admin'] = 'Super_adminController/analytics';
+$route['live_classes_super_admin'] = 'Super_adminController/live_classes';
+$route['manage_admin'] = 'Super_adminController/Manage_admins';
+$route['password_reset_super_admin'] = 'Super_adminController/password_reset';
+$route['message_super_admin'] = 'Super_adminController/password_reset';
+$route['pass_reset_super_admin'] = 'Super_adminController/password_reset';
+$route['password_reset_super_admin'] = 'Super_adminController/password_reset';
+$route['create_courses_super_admin'] = 'Super_adminController/create_courses';
+$route['edit_courses_super_admin'] = 'Super_adminController/edit_courses';
+$route['site_settings_super_admin'] = 'Super_adminController/site_settings';
+$route['course_overview_super_admin'] = 'Super_adminController/course_overview';
+$route['course_checkout_super_admin'] = 'Super_adminController/course_checkout_payments';
+$route['permissions_super_admin'] = 'Super_adminController/permissions';
+$route['permissions_successful_super_admin'] = 'Super_adminController/permissions_successful';
+$route['message_super_admin'] = 'Super_adminController/message';
+$route['earnings_super_admin'] = 'Super_adminController/earnings';
+
+// Admin
 $route['admin'] = 'AdminController/index';
 $route['admin_dashboard'] = 'AdminController/index';
 $route['courses_admin'] = 'AdminController/courses';
@@ -74,6 +111,7 @@ $route['message_admin'] = 'AdminController/password_reset';
 $route['pass_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
 $route['create_courses_admin'] = 'AdminController/create_courses';
+// $route['create_courses2_admin'] = 'AdminController/create_courses2';
 $route['edit_courses_admin'] = 'AdminController/edit_courses';
 $route['site_settings'] = 'AdminController/site_settings';
 $route['course_overview_admin'] = 'AdminController/course_overview';
@@ -94,6 +132,7 @@ $route['live_classes_Instructor'] = 'InstructorController/live_classes';
 $route['message_Instructor'] = 'InstructorController/message';
 $route['pass_reset_Instructor'] = 'InstructorController/password_reset';
 $route['create_courses_Instructor'] = 'InstructorController/create_courses';
+// $route['create_courses2_Instructor'] = 'InstructorController/create_courses2';
 $route['edit_courses_Instructor'] = 'InstructorController/edit_courses';
 $route['course_overview_Instructor'] = 'InstructorController/course_overview';
 $route['course_checkout_Instructor'] = 'InstructorController/course_checkout_payments';
