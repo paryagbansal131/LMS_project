@@ -149,9 +149,9 @@ include "header.php";
                             </div>
 
                             <div class="col-xxl-2 col-sm-4">
-                                <button type="submit" class="btn btn-primary w-100">
+                                <!-- <button type="submit" class="btn btn-primary w-100">
                                     <i class="ri-search-line me-1"></i> Search
-                                </button>
+                                </button> -->
                             </div>
 
                             <div class="col-xxl-4 col-sm-8">
@@ -176,7 +176,7 @@ include "header.php";
                                                 <i class="ri-delete-bin-line me-2"></i>Bulk Delete</a></li>
                                         </ul>
                                     </div>
-                                    <a href="<?= base_url('AdminController/teacher_registration') ?>" 
+                                    <a href="<?= base_url() ?>add_teacher_admin" 
                                         class="btn btn-success">
                                         <i class="ri-add-fill me-1 align-bottom"></i> Add Teacher
                                     </a>
