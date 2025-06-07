@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="<?= base_url() ?>assets/libs/glightbox/css/glightbox.min.css">
     <!-- Layout config Js -->
     <script src="<?= base_url() ?>assets/js/layout.js"></script>
+
+    <link rel="stylesheet" href="<?= base_url() ?>assets/css/summernote/dist/summernote.css" />
     <!-- Bootstrap Css -->
     <link href="<?= base_url() ?>assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <!-- Icons Css -->
@@ -41,6 +43,27 @@
             min-height: 200px;
             border: 2px dashed #ccc;
             padding: 20px;
+        }
+
+        .form-check-input {
+            width: 1.2em;
+            height: 1.2em;
+            margin-top: 0.2em;
+        }
+
+        .form-check-label {
+            font-size: 1rem;
+            /* Slightly larger than default */
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+        }
+
+        .form-check-label i {
+            font-size: 1.15rem;
+            /* Between 1rem and 1.3rem */
+            line-height: 1;
         }
     </style>
 
@@ -611,8 +634,10 @@
                                     <img class="rounded-circle header-profile-user"
                                         src="<?= base_url() ?>assets/images/users/avatar-1.jpg" alt="Header Avatar">
                                     <span class="text-start ms-xl-2">
-                                        <span class="d-none d-xl-inline-block ms-1 fw-semibold user-name-text"><?php echo isset($admin->username) ? $admin->username : (isset($username) ? $username : 'Admin'); ?></span>
-                                        <span class="d-none d-xl-block ms-1 fs-13 user-name-sub-text"><?php echo $role;?></span>
+                                        <span
+                                            class="d-none d-xl-inline-block ms-1 fw-semibold user-name-text"><?php echo isset($admin->username) ? $admin->username : (isset($username) ? $username : 'Admin'); ?></span>
+                                        <span
+                                            class="d-none d-xl-block ms-1 fs-13 user-name-sub-text"><?php echo isset($admin->role) ? $admin->role : (isset($role) ? $role : 'Admin'); ?></span>
                                     </span>
                                 </span>
                             </button>
@@ -720,7 +745,8 @@
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>site_settings" role="button"
                                 aria-expanded="false" aria-controls="sidebarAuth">
-                                <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Site Settings</span>
+                                <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Site
+                                    Settings</span>
                             </a>
                         </li>
 
@@ -731,10 +757,10 @@
                             <a class="nav-link menu-link" href="#sidebarSiteSettings" data-bs-toggle="collapse"
                                 role="button" aria-expanded="false" aria-controls="sidebarSiteSettings">
                                 <i class="ri-pages-line"></i> <span data-key="t-multi-level">More Settings</span>
-                             </a>
+                            </a>
                             <div class="collapse menu-dropdown" id="sidebarSiteSettings">
                                 <ul class="nav nav-sm flex-column">
-                                   
+
                                     <li class="nav-item">
                                         <a href="<?= base_url() ?>permissions_admin" class="nav-link"
                                             data-key="t-level-1.1"> Permissions </a>
@@ -761,7 +787,7 @@
                         </li>
                     </ul>
                 </div>
-           
+
             </div>
             <!-- Sidebar -->
         </div>

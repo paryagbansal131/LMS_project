@@ -67,6 +67,7 @@ $route['Teacher_auth'] = 'Teacher_authController/index';
 $route['Student_auth'] = 'Student_authController/index';
 
 $route['create_course_a'] = 'CourseController/index';
+$route['courses_admin'] = 'CourseController/list_all';
 $route['Student_auth'] = 'Student_authController/index';
 
 
@@ -100,8 +101,9 @@ $route['earnings_super_admin'] = 'Super_adminController/earnings';
 // Admin
 $route['admin'] = 'AdminController/index';
 $route['admin_dashboard'] = 'AdminController/index';
-$route['courses_admin'] = 'AdminController/courses';
+$route['see_courses_admin'] = 'AdminController/courses';
 $route['users_instructor_admin'] = 'AdminController/users_teacher';
+$route['add_teacher_admin'] = 'AdminController/profile_teacher';
 $route['users_student_admin'] = 'AdminController/users_students';
 $route['profile_manage_admin'] = 'AdminController/profile_manage_admin';
 $route['report_analytics_admin'] = 'AdminController/analytics';

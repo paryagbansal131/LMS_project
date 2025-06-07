@@ -46,23 +46,11 @@ class AdminModel extends CI_Model
     }
 
 
-    // this is for instructor registration page 
-    public function getTeachers()
-    {
-        return $this->db->get('teachers')->result();
-    }
-
-    public function getTeachersById($id)
-    {
-        return $this->db->where('id', $id)->get('teachers')->row();
-    }
-
-    public function addTeacher($data)
-    {
-        // Insert the data directly
+   
+    // CREATE - Add new teacher
+    public function addTeacher($data) {
         $this->db->insert('teachers', $data);
-
-        // Check if insertion was successful
+        
         if ($this->db->affected_rows() > 0) {
             return $this->db->insert_id();
         } else {
@@ -70,64 +58,355 @@ class AdminModel extends CI_Model
         }
     }
 
-    public function updateTeacher($id, $data)
-    {
-        // Clean up data to match database schema
-        $teacher_data = [];
-
-        if (isset($data['f_name']))
-            $teacher_data['f_name'] = $data['f_name'];
-        if (isset($data['l_name']))
-            $teacher_data['l_name'] = $data['l_name'];
-        if (isset($data['teacher_id']))
-            $teacher_data['teacher_id'] = $data['teacher_id'];
-        if (isset($data['username']))
-            $teacher_data['username'] = $data['username'];
-        if (isset($data['password']) && !empty($data['password']))
-            $teacher_data['password'] = $data['password']; // Should be hashed
-        if (isset($data['phone']))
-            $teacher_data['phone'] = $data['phone'];
-        if (isset($data['mobile_no']))
-            $teacher_data['phone'] = $data['mobile_no'];
-        if (isset($data['email']))
-            $teacher_data['email'] = $data['email'];
-        if (isset($data['specialization']))
-            $teacher_data['subject_specialization'] = $data['specialization'];
-        if (isset($data['subject_specialization']))
-            $teacher_data['subject_specialization'] = $data['subject_specialization'];
-        if (isset($data['state']))
-            $teacher_data['state'] = $data['state'];
-        if (isset($data['description']))
-            $teacher_data['Description'] = $data['description'];
-        if (isset($data['Description']))
-            $teacher_data['Description'] = $data['Description'];
-        if (isset($data['dob']) && !empty($data['dob']))
-            $teacher_data['dob'] = $data['dob'];
-        if (isset($data['date_join']) && !empty($data['date_join']))
-            $teacher_data['date_of_joining'] = $data['date_join'];
-        if (isset($data['marital_status']))
-            $teacher_data['marital_status'] = $data['marital_status'];
-        if (isset($data['role']))
-            $teacher_data['role'] = $data['role'];
-        if (isset($data['profile_image']))
-            $teacher_data['profile_image'] = $data['profile_image'];
-
-        if (empty($teacher_data)) {
-            return FALSE; // No data to update
+    // READ - Get all teachers with optional filters and pagination
+    public function getTeachers($filters = array(), $limit = null, $offset = null) {
+        $this->db->select('*');
+        $this->db->from('teachers');
+        
+        // Apply search filter
+        if (isset($filters['search']) && !empty($filters['search'])) {
+            $search = $filters['search'];
+            $this->db->group_start();
+            $this->db->like('f_name', $search);
+            $this->db->or_like('l_name', $search);
+            $this->db->or_like('teacher_id', $search);
+            $this->db->or_like('email', $search);
+            $this->db->or_like('phone', $search);
+            $this->db->or_like('username', $search);
+            $this->db->or_like('subject_specialization', $search);
+            $this->db->or_like('designation', $search);
+            $this->db->group_end();
         }
+        
+        // Apply status filter
+        if (isset($filters['status']) && !empty($filters['status'])) {
+            $this->db->where('status', $filters['status']);
+        }
+        
+        // Apply ordering
+        $this->db->order_by('created_at', 'DESC');
+        
+        // Apply pagination
+        if ($limit !== null) {
+            $this->db->limit($limit, $offset);
+        }
+        
+        $query = $this->db->get();
+        return $query->result();
+    }
 
+    // READ - Get all teachers without pagination (for export)
+    public function getAllTeachers() {
+        $this->db->select('*');
+        $this->db->from('teachers');
+        $this->db->order_by('created_at', 'DESC');
+        
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    // READ - Get teacher by ID
+    public function getTeacherById($id) {
         $this->db->where('id', $id);
-        $this->db->update('teachers', $teacher_data);
+        $query = $this->db->get('teachers');
+        return $query->row();
+    }
+
+    // READ - Get teacher by teacher_id
+    public function getTeacherByTeacherId($teacher_id) {
+        $this->db->where('teacher_id', $teacher_id);
+        $query = $this->db->get('teachers');
+        return $query->row();
+    }
+
+    // COUNT - Count total teachers with filters
+    public function countTeachers($filters = array()) {
+        $this->db->from('teachers');
+        
+        // Apply search filter
+        if (isset($filters['search']) && !empty($filters['search'])) {
+            $search = $filters['search'];
+            $this->db->group_start();
+            $this->db->like('f_name', $search);
+            $this->db->or_like('l_name', $search);
+            $this->db->or_like('teacher_id', $search);
+            $this->db->or_like('email', $search);
+            $this->db->or_like('phone', $search);
+            $this->db->or_like('username', $search);
+            $this->db->or_like('subject_specialization', $search);
+            $this->db->or_like('designation', $search);
+            $this->db->group_end();
+        }
+        
+        // Apply status filter
+        if (isset($filters['status']) && !empty($filters['status'])) {
+            $this->db->where('status', $filters['status']);
+        }
+        
+        return $this->db->count_all_results();
+    }
+
+    // UPDATE - Update teacher information
+    public function updateTeacher($id, $data) {
+        $this->db->where('id', $id);
+        $this->db->update('teachers', $data);
+        
         return ($this->db->affected_rows() > 0);
     }
 
-    public function deleteTeacher($id)
-    {
+    // DELETE - Delete teacher
+    public function deleteTeacher($id) {
         $this->db->where('id', $id);
         $this->db->delete('teachers');
+        
         return ($this->db->affected_rows() > 0);
     }
 
+    // VALIDATION HELPERS
+
+    // Check if teacher_id exists (for uniqueness validation)
+    public function checkTeacherIdExists($teacher_id, $exclude_id = null) {
+        $this->db->where('teacher_id', $teacher_id);
+        
+        if ($exclude_id !== null) {
+            $this->db->where('id !=', $exclude_id);
+        }
+        
+        $query = $this->db->get('teachers');
+        return ($query->num_rows() > 0);
+    }
+
+    // Check if email exists (for uniqueness validation)
+    public function checkUniqueEmail($email, $exclude_id = null) {
+        $this->db->where('email', $email);
+        
+        if ($exclude_id !== null) {
+            $this->db->where('id !=', $exclude_id);
+        }
+        
+        $query = $this->db->get('teachers');
+        return ($query->num_rows() > 0);
+    }
+
+    // Check if username exists (for uniqueness validation)
+    public function checkUniqueUsername($username, $exclude_id = null) {
+        $this->db->where('username', $username);
+        
+        if ($exclude_id !== null) {
+            $this->db->where('id !=', $exclude_id);
+        }
+        
+        $query = $this->db->get('teachers');
+        return ($query->num_rows() > 0);
+    }
+
+    // STATISTICS AND REPORTING
+
+    // Get teacher statistics
+    public function getTeacherStats() {
+        $stats = array();
+        
+        // Total teachers
+        $stats['total'] = $this->db->count_all('teachers');
+        
+        // Active teachers
+        $this->db->where('status', 'active');
+        $stats['active'] = $this->db->count_all_results('teachers');
+        
+        // Inactive teachers
+        $this->db->where('status', 'inactive');
+        $stats['inactive'] = $this->db->count_all_results('teachers');
+        
+        // Suspended teachers
+        $this->db->where('status', 'suspended');
+        $stats['suspended'] = $this->db->count_all_results('teachers');
+        
+        // Blocked teachers
+        $this->db->where('status', 'block');
+        $stats['blocked'] = $this->db->count_all_results('teachers');
+        
+        // Recently added (last 30 days)
+        $this->db->where('created_at >=', date('Y-m-d H:i:s', strtotime('-30 days')));
+        $stats['recent'] = $this->db->count_all_results('teachers');
+        
+        return $stats;
+    }
+
+    // Get teachers by status
+    public function getTeachersByStatus($status) {
+        $this->db->where('status', $status);
+        $this->db->order_by('created_at', 'DESC');
+        $query = $this->db->get('teachers');
+        return $query->result();
+    }
+
+    // Get teachers by subject specialization
+    public function getTeachersBySubject($subject) {
+        $this->db->where('subject_specialization', $subject);
+        $this->db->where('status', 'active');
+        $this->db->order_by('f_name', 'ASC');
+        $query = $this->db->get('teachers');
+        return $query->result();
+    }
+
+    // Get recently added teachers
+    public function getRecentTeachers($limit = 5) {
+        $this->db->select('id, f_name, l_name, teacher_id, email, status, created_at');
+        $this->db->from('teachers');
+        $this->db->order_by('created_at', 'DESC');
+        $this->db->limit($limit);
+        
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    // ADVANCED QUERIES
+
+    // Get teachers with experience filter
+    public function getTeachersByExperience($min_experience = null, $max_experience = null) {
+        if ($min_experience !== null) {
+            $this->db->where('experience >=', $min_experience);
+        }
+        
+        if ($max_experience !== null) {
+            $this->db->where('experience <=', $max_experience);
+        }
+        
+        $this->db->where('status', 'active');
+        $this->db->order_by('experience', 'DESC');
+        
+        $query = $this->db->get('teachers');
+        return $query->result();
+    }
+
+    // Get teachers with rating filter
+    public function getTeachersByRating($min_rating = null) {
+        if ($min_rating !== null) {
+            $this->db->where('rating >=', $min_rating);
+        }
+        
+        $this->db->where('status', 'active');
+        $this->db->order_by('rating', 'DESC');
+        
+        $query = $this->db->get('teachers');
+        return $query->result();
+    }
+
+    // Get subject specializations list
+    public function getSubjectSpecializations() {
+        $this->db->select('subject_specialization');
+        $this->db->distinct();
+        $this->db->from('teachers');
+        $this->db->where('subject_specialization IS NOT NULL');
+        $this->db->where('subject_specialization !=', '');
+        $this->db->order_by('subject_specialization', 'ASC');
+        
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    // Get designations list
+    public function getDesignations() {
+        $this->db->select('designation');
+        $this->db->distinct();
+        $this->db->from('teachers');
+        $this->db->where('designation IS NOT NULL');
+        $this->db->where('designation !=', '');
+        $this->db->order_by('designation', 'ASC');
+        
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    // BULK OPERATIONS
+
+    // Bulk update teacher status
+    public function bulkUpdateStatus($teacher_ids, $status) {
+        if (empty($teacher_ids)) {
+            return FALSE;
+        }
+        
+        $update_data = array(
+            'status' => $status,
+            'updated_at' => date('Y-m-d H:i:s')
+        );
+        
+        $this->db->where_in('id', $teacher_ids);
+        $this->db->update('teachers', $update_data);
+        
+        return ($this->db->affected_rows() > 0);
+    }
+
+    // Bulk delete teachers
+    public function bulkDeleteTeachers($teacher_ids) {
+        if (empty($teacher_ids)) {
+            return FALSE;
+        }
+        
+        $this->db->where_in('id', $teacher_ids);
+        $this->db->delete('teachers');
+        
+        return ($this->db->affected_rows() > 0);
+    }
+
+    // AUTHENTICATION RELATED
+
+    // Get teacher by email and password (for login)
+    public function getTeacherByEmailPassword($email, $password) {
+        $this->db->where('email', $email);
+        $this->db->where('status', 'active');
+        $query = $this->db->get('teachers');
+        
+        if ($query->num_rows() == 1) {
+            $teacher = $query->row();
+            if (password_verify($password, $teacher->password)) {
+                return $teacher;
+            }
+        }
+        
+        return FALSE;
+    }
+
+    // Get teacher by username and password (for login)
+    public function getTeacherByUsernamePassword($username, $password) {
+        $this->db->where('username', $username);
+        $this->db->where('status', 'active');
+        $query = $this->db->get('teachers');
+        
+        if ($query->num_rows() == 1) {
+            $teacher = $query->row();
+            if (password_verify($password, $teacher->password)) {
+                return $teacher;
+            }
+        }
+        
+        return FALSE;
+    }
+
+    // Update teacher password
+    public function updateTeacherPassword($id, $new_password) {
+        $update_data = array(
+            'password' => password_hash($new_password, PASSWORD_DEFAULT),
+            'updated_at' => date('Y-m-d H:i:s')
+        );
+        
+        $this->db->where('id', $id);
+        $this->db->update('teachers', $update_data);
+        
+        return ($this->db->affected_rows() > 0);
+    }
+
+    // Update teacher last login
+    public function updateLastLogin($id) {
+        $update_data = array(
+            'last_login' => date('Y-m-d H:i:s')
+        );
+        
+        $this->db->where('id', $id);
+        $this->db->update('teachers', $update_data);
+        
+        return ($this->db->affected_rows() > 0);
+    }
 
     // this is for student registration page
     public function getStudents()

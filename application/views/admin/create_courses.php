@@ -1,6 +1,4 @@
-<?php
-include "header.php";
-?>
+<?php include "header.php"; ?>
 
 <!-- ============================================================== -->
 <!-- Start right Content here -->
@@ -9,7 +7,17 @@ include "header.php";
 
     <div class="page-content">
         <div class="container-fluid">
+            <?php if ($this->session->flashdata('success')): ?>
+                <div class="alert alert-success" role="alert">
+                    <?= $this->session->flashdata('success') ?>
+                </div>
+            <?php endif; ?>
 
+            <?php if ($this->session->flashdata('error')): ?>
+                <div class="alert alert-danger" role="alert">
+                    <?= $this->session->flashdata('error') ?>
+                </div>
+            <?php endif; ?>
             <!-- start page title -->
             <div class="row">
                 <div class="col-12">
@@ -28,259 +36,314 @@ include "header.php";
             </div>
             <!-- end page title -->
 
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="card">
-                        <div class="card-body">
-                            <form action="<?= base_url() ?>CourseController/index"></form>
-                            <div class="mb-3">
-                                <label class="form-label" for="Course-title-input">Course Title</label>
-                                <input type="text" class="form-control" name="title" id="Course-title-input"
-                                    placeholder="Web Development using PHP">
-                            </div>
+            <form action="<?= base_url() ?>CourseController/index" method="POST" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label" for="Course-title-input">Course Title</label>
+                                    <input type="text" class="form-control" name="title" id="Course-title-input"
+                                        placeholder="Web Development using PHP" required>
+                                </div>
 
-                            <div>
-                                <label for="placeholderInput" class="form-label">Keywords</label>
-                                <input type="password" class="form-control" name="keywords" id="placeholderInput"
-                                    placeholder="JQuery | HTML | AJAX | JavaScript | CSS">
-                            </div>
-                            <div>
-                                <label for="placeholderInput" class="form-label">Rating</label>
-                                <input type="password" class="form-control" name="rating" id="placeholderInput"
-                                    placeholder="**** 4 star">
-                            </div>
-                            <div>
-                                <label for="placeholderInput" class="form-label">Total Lessons</label>
-                                <input type="password" class="form-control" name="total_lessons" id="placeholderInput"
+                                <div>
+                                    <label for="keyword" class="form-label">Keywords</label>
+                                    <input type="text" class="form-control" name="keywords" id="keyword"
+                                        placeholder="JQuery | HTML | AJAX | JavaScript | CSS" required>
+                                </div>
+                                <div class="mb-2 mt-1">
+                                    <label for="course_rating" class="form-label">Rating</label>
+                                    <input type="hidden" name="course_rating" id="course_rating" />
+                                    <div dir="ltr" class="h-25 border border-2 border-opacity-10">
+                                        <div id="rater-onhover" class="align-middle "></div>
+                                        <span class="ratingnum badge bg-info align-middle ms-2"></span>
+                                    </div>
+                                </div>
+                                <!-- <div>
+                                <label for="total_lessons" class="form-label">Total Lessons</label>
+                                <input type="password" class="form-control" name="total_lessons" id="total_lessons"
                                     placeholder="11 lessons">
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label" for="Course-thumbnail-img">Thumbnail Image</label>
-                                <input class="form-control" id="Course-thumbnail-img" type="file" name="thumbnail_img"
-                                    accept="image/png, image/gif, image/jpeg">
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label" for="description">What you'll learn</label>
-                                <div id="ckeditor-classic">
-                                    <!-- <p>It will be as simple as occidental in fact, it will be Occidental. To an English
-                                        person, it will seem like simplified English, as a skeptical Cambridge friend of
-                                        mine told me what Occidental is. The European languages are members of the same
-                                        family. Their separate existence is a myth. For science, music, sport, etc,
-                                        Europe uses the same vocabulary.</p>
-                                    <ul>
-                                        <li>Structure, Figma (Software), Prototype</li>
-                                        <li>Four Dashboards : Ecommerce, Analytics, Course etc.</li>
-                                        <li>Create calendar, chat and email app pages.</li>
-                                        <li>Add authentication pages</li>
-                                    </ul> -->
-                                    
+                            </div> -->
+                                <div class="mb-3">
+                                    <label class="form-label" for="Course-thumbnail-img">Thumbnail Image</label>
+                                    <input class="form-control" id="Course-thumbnail-img" type="file"
+                                        name="thumbnail_img" accept="image/png, image/gif, image/jpeg">
                                 </div>
-                            </div>
 
-                            <
 
-                            <div class="row">
-                                <div class="col-lg-4">
-                                    <div class="mb-3 mb-lg-0">
-                                        <label for="choices-priority-input" class="form-label">Referance link</label>
-                                        <input type="text" class="form-control" name="reference_link" id="placeholderInput"
-                                    placeholder="https://www.youtube.com/watch?v=m70d24MiCPA">
-                                    </div>
+                                <!-- What You'll Learn -->
+                                <div class="mb-3">
+                                    <label class="form-label" for="what_youll_learn">What you'll learn</label>
+                                    <textarea name="what_youll_learn" id="what_youll_learn" class="ckeditor" required>
+        <ul>
+            <li>Structure, Figma (Software), Prototype</li>
+            <li>Four Dashboards: Ecommerce, Analytics, Course etc.</li>
+            <li>Create calendar, chat and email app pages.</li>
+            <li>Add authentication pages</li>
+        </ul>
+    </textarea>
                                 </div>
-                                <div class="col-lg-4">
-                                    <div class="mb-3 mb-lg-0">
-                                        <label for="choices-status-input" class="form-label">Status</label>
-                                        <select class="form-select" data-choices data-choices-search-false
-                                            id="choices-status-input">
-                                            <option value="New" selected>New</option>
-                                            <option value="Inprogress">Inprogress - Upgrading</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4">
-                                    <div>
-                                        <label for="datepicker-deadline-input" class="form-label">Starting Date</label>
-                                        <input type="text" class="form-control" id="datepicker-deadline-input"
-                                            placeholder="Enter due date" data-provider="flatpickr">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- end card body -->
-                    </div>
-                    <!-- end card -->
 
-                    <div class="card">
-                        <div class="card-header">
-                            <h5 class="card-title mb-0">Attached files</h5>
-                        </div>
-                        <div class="card-body">
-                            <div>
-                                <p class="text-muted">Add Attached files here.</p>
+                                <!-- About this Course -->
+                                <div class="mb-3">
+                                    <label class="form-label" for="about_course">About this Course</label>
+                                    <textarea name="about_course" id="about_course" class="ckeditor" required>
+        Hello there,
+        <p>The toolbar can be customized and it also supports callbacks like <code>oninit</code>, <code>onfocus</code>.</p>
+    </textarea>
+                                </div>
 
-                                <div class="dropzone">
-                                    <div class="fallback">
-                                        <input name="file" type="file" multiple="multiple">
-                                    </div>
-                                    <div class="dz-message needsclick">
-                                        <div class="mb-3">
-                                            <i class="display-4 text-muted ri-upload-cloud-2-fill"></i>
+
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <div class="mb-3 mb-lg-0">
+                                            <label for="reference_video_link" class="form-label">Referance
+                                                link</label>
+                                            <input type="text" class="form-control" name="reference_video_link"
+                                                id="reference_video_link" required
+                                                placeholder="https://www.youtube.com/watch?v=m70d24MiCPA">
                                         </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="mb-3 mb-lg-0">
+                                            <label for="choices-status-input" class="form-label">Status</label>
+                                            <select class="form-select" name="status" data-choices required
+                                                data-choices-search-false id="choices-status-input">
+                                                <option value="New" selected>New</option>
+                                                <option value="Inprogress">In Progress - Upgrading</option>
+                                                <option value="Published">Published</option>
+                                                <option value="Draft">Draft</option>
+                                                <option value="PendingApproval">Pending Approval</option>
+                                                <option value="Rejected">Rejected</option>
+                                                <option value="Archived">Archived</option>
+                                                <option value="Completed">Completed</option>
+                                                <option value="Suspended">Suspended</option>
+                                                <option value="Discontinued">Discontinued</option>
+                                            </select>
 
-                                        <h5>Drop files here or click to upload.</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div>
+                                            <label for="datepicker-deadline-input" class="form-label">Ending
+                                                Date</label>
+                                            <input type="text" class="form-control" id="datepicker-deadline-input" required
+                                                name="ending_date" placeholder="Enter due date"
+                                                data-provider="flatpickr">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                    <!-- end col -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Pricing</h5>
+                            </div>
+                            <div class="card-body">
+                                <div>
+                                    <label for="choices-text-input" class="form-label">Selling</label>
+                                    <input class="form-control" id="choices-text-input" name="selling_price" required
+                                        data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
+                                        value="RS 2500" />
+                                </div>
+
+                                <div>
+                                    <label for="choices-text-input" class="form-label">Cost</label>
+                                    <input class="form-control" id="choices-text-input" name="cost" required
+                                        data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
+                                        value="RS 5339" />
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Key Elements</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="choices-categories-input" class="form-label">Categories</label>
+                                    <select class="form-select" name="category" data-choices data-choices-search-false required
+                                        id="choices-categories-input">
+                                        <option value="Designing" selected>Designing</option>
+                                        <option value="Development">Development</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Photography">Photography</option>
+                                        <option value="Finance & Accounting">Finance & Accounting</option>
+                                        <option value="IT & Software">IT & Software</option>
+                                        <option value="Personal Development">Personal Development</option>
+                                        <option value="Health & Fitness">Health & Fitness</option>
+                                        <option value="Teaching & Academics">Teaching & Academics</option>
+                                        <option value="Music">Music</option>
+                                        <option value="Language Learning">Language Learning</option>
+                                        <option value="Lifestyle">Lifestyle</option>
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Science">Science</option>
+                                    </select>
+
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Key Features</label>
+
+                                    <div class="form-check form-check-primary mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureVideo"
+                                            name="key_features[]" value="54.5 hours on-demand video" checked>
+                                        <label class="form-check-label" for="featureVideo">
+                                            <i class="ri-video-line me-1 text-primary"></i> 54.5 hours on-demand
+                                            video
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-success mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureArticles"
+                                            name="key_features[]" value="3 articles" checked>
+                                        <label class="form-check-label" for="featureArticles">
+                                            <i class="ri-article-line me-1 text-success"></i> 3 articles
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-info mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureResources"
+                                            name="key_features[]" value="249 downloadable resources" checked>
+                                        <label class="form-check-label" for="featureResources">
+                                            <i class="ri-download-line me-1 text-info"></i> 249 downloadable
+                                            resources
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-warning mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureAccess"
+                                            name="key_features[]" value="Access on mobile and TV" checked>
+                                        <label class="form-check-label" for="featureAccess">
+                                            <i class="ri-smartphone-line me-1 text-warning"></i> Access on mobile
+                                            and TV
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-secondary mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureLifetime"
+                                            name="key_features[]" value="Lifetime access">
+                                        <label class="form-check-label" for="featureLifetime">
+                                            <i class="ri-infinity-line me-1 text-secondary"></i> Lifetime access
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-danger mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureCertificate"
+                                            name="key_features[]" value="Certificate of completion">
+                                        <label class="form-check-label" for="featureCertificate">
+                                            <i class="ri-medal-line me-1 text-danger"></i> Certificate of completion
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-dark mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureAssignments"
+                                            name="key_features[]" value="Quizzes and Assignments">
+                                        <label class="form-check-label" for="featureAssignments">
+                                            <i class="ri-questionnaire-line me-1 text-dark"></i> Quizzes and
+                                            Assignments
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-info mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureSupport"
+                                            name="key_features[]" value="Instructor Q&A Support">
+                                        <label class="form-check-label" for="featureSupport">
+                                            <i class="ri-customer-service-line me-1 text-info"></i> Instructor Q&A
+                                            Support
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-success mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureCommunity"
+                                            name="key_features[]" value="Student community access">
+                                        <label class="form-check-label" for="featureCommunity">
+                                            <i class="ri-group-line me-1 text-success"></i> Student community access
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-warning mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featurePreview"
+                                            name="key_features[]" value="Free preview available">
+                                        <label class="form-check-label" for="featurePreview">
+                                            <i class="ri-eye-line me-1 text-warning"></i> Free preview available
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-outline form-check-primary mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featurePromo"
+                                            name="key_features[]" value="Discount offers available">
+                                        <label class="form-check-label" for="featurePromo">
+                                            <i class="ri-price-tag-3-line me-1 text-primary"></i> Discount offers
+                                            available
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-outline form-check-danger mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureMoneyBack"
+                                            name="key_features[]" value="30-day money-back guarantee">
+                                        <label class="form-check-label" for="featureMoneyBack">
+                                            <i class="ri-refund-2-line me-1 text-danger"></i> 30-day money-back
+                                            guarantee
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-outline form-check-secondary mb-2">
+                                        <input class="form-check-input" type="checkbox" id="featureMultilingual"
+                                            name="key_features[]" value="Multilingual subtitles">
+                                        <label class="form-check-label" for="featureMultilingual">
+                                            <i class="ri-translate-2 me-1 text-secondary"></i> Multilingual
+                                            subtitles
+                                        </label>
                                     </div>
                                 </div>
 
-                                <ul class="list-unstyled mb-0" id="dropzone-preview">
-                                    <li class="mt-2" id="dropzone-preview-list">
-                                        <!-- This is used as the file preview template -->
-                                        <div class="border rounded">
-                                            <div class="d-flex p-2">
-                                                <div class="flex-shrink-0 me-3">
-                                                    <div class="avatar-sm bg-light rounded">
-                                                        <img src="#" alt="Course-Image" data-dz-thumbnail
-                                                            class="img-fluid rounded d-block" />
-                                                    </div>
-                                                </div>
-                                                <div class="flex-grow-1">
-                                                    <div class="pt-1">
-                                                        <h5 class="fs-14 mb-1" data-dz-name>&nbsp;</h5>
-                                                        <p class="fs-13 text-muted mb-0" data-dz-size></p>
-                                                        <strong class="error text-danger" data-dz-errormessage></strong>
-                                                    </div>
-                                                </div>
-                                                <div class="flex-shrink-0 ms-3">
-                                                    <button data-dz-remove class="btn btn-sm btn-danger">Delete</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
-                                <!-- end dropzon-preview -->
                             </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card -->
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Members</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="choices-lead-input" class="form-label">Team Lead</label>
+                                    <select class="form-select" name="instructors" data-choices required
+                                        data-choices-search-false id="choices-lead-input">
+                                        <option value="Brent Gonzalez" selected>Brent Gonzalez</option>
+                                        <option value="Darline Williams">Darline Williams</option>
+                                        <option value="Sylvia Wright">Sylvia Wright</option>
+                                        <option value="Ellen Smith">Ellen Smith</option>
+                                        <option value="Jeffrey Salazar">Jeffrey Salazar</option>
+                                        <option value="Mark Williams">Mark Williams</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card -->
+                        <div class="text-end mb-4">
+                            <button type="reset" class="btn btn-primary w-sm">Reset</button>
+                            <button type="submit" name="add_course" value="1"
+                                class="btn btn-success btn-label waves-effect waves-light"><i
+                                    class="ri-check-double-line label-icon align-middle fs-16 me-2"></i> Create
+                                Course</button>
                         </div>
                     </div>
-                    <!-- end card -->
-                   
+                    <!-- end col -->
+                    <!-- end row -->
                 </div>
-                <!-- end col -->
-                <div class="col-lg-4">
-                   <div class="card">
-                        <div class="card-header">
-                            <h5 class="card-title mb-0">Pricing</h5>
-                        </div>
-                        <div class="card-body">
-                            <div>
-                                <label for="choices-text-input" class="form-label">Selling</label>
-                                <input class="form-control" id="choices-text-input"  name="selling_price"
-                                    data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
-                                    value="RS 2500" />
-                            </div>
-                            
-                            <div>
-                                <label for="choices-text-input" class="form-label">Cost</label>
-                                <input class="form-control" id="choices-text-input"  name="cost"
-                                    data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
-                                    value="RS 5339" />
-                            </div>
-                        </div>
-                        <!-- end card body -->
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h5 class="card-title mb-0">Key Elements</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <label for="choices-categories-input" class="form-label">Categories</label>
-                                <select class="form-select" name="category" data-choices data-choices-search-false
-                                    id="choices-categories-input">
-                                    <option value="Designing" selected>Designing</option>
-                                    <option value="Development">Development</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label for="choices-text-input" class="form-label">Key Features</label>
-                                <input class="form-control" name="key_features_side" id="choices-text-input" data-choices
-                                    data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
-                                    value="54.5 hours on-demand video, 3 articles, 249 downloadable resources, Access on mobile and TV" />
-                            </div>
-                        </div>
-                        <!-- end card body -->
-                    </div>
-                    <!-- end card -->
-
-                    <div class="card">
-                        <div class="card-header">
-                            <h5 class="card-title mb-0">Members</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <label for="choices-lead-input" class="form-label">Team Lead</label>
-                                <select class="form-select" name="instructors" data-choices data-choices-search-false
-                                    id="choices-lead-input">
-                                    <option value="Brent Gonzalez" selected>Brent Gonzalez</option>
-                                    <option value="Darline Williams">Darline Williams</option>
-                                    <option value="Sylvia Wright">Sylvia Wright</option>
-                                    <option value="Ellen Smith">Ellen Smith</option>
-                                    <option value="Jeffrey Salazar">Jeffrey Salazar</option>
-                                    <option value="Mark Williams">Mark Williams</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="form-label">Team Members</label>
-                                <div class="avatar-group">
-                                    <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
-                                        data-bs-trigger="hover" data-bs-placement="top" title="Brent Gonzalez">
-                                        <div class="avatar-xs">
-                                            <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg" alt=""
-                                                class="rounded-circle img-fluid">
-                                        </div>
-                                    </a>
-                                    <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
-                                        data-bs-trigger="hover" data-bs-placement="top" title="Sylvia Wright">
-                                        <div class="avatar-xs">
-                                            <div class="avatar-title rounded-circle bg-secondary">
-                                                S
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
-                                        data-bs-trigger="hover" data-bs-placement="top" title="Ellen Smith">
-                                        <div class="avatar-xs">
-                                            <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg" alt=""
-                                                class="rounded-circle img-fluid">
-                                        </div>
-                                    </a>
-                                    <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
-                                        data-bs-trigger="hover" data-bs-placement="top" title="Add Members">
-                                        <div class="avatar-xs" data-bs-toggle="modal"
-                                            data-bs-target="#inviteMembersModal">
-                                            <div
-                                                class="avatar-title fs-16 rounded-circle bg-light border-dashed border text-primary">
-                                                +
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- end card body -->
-                    </div>
-                    <!-- end card -->
-                      <div class="text-end mb-4">
-                        <button type="reset" class="btn btn-secondary w-sm">Reset</button>
-
-                        <button type="submit" name="add_course" class="btn btn-success btn-label waves-effect waves-light"><i class="ri-check-double-line label-icon align-middle fs-16 me-2"></i> Create Course</button>
-                    </div>
-                </div>
-                <!-- end col -->
-            </div>
-            <!-- end row -->
-
+            </form>
         </div>
         <!-- container-fluid -->
     </div>
@@ -300,7 +363,7 @@ include "header.php";
                 <div class="modal-body p-4">
                     <div class="search-box mb-3">
                         <input type="text" class="form-control bg-light border-light" placeholder="Search here...">
-                        <i class="ri-search-line search-icon"></i>
+                        <i cla"ri-search-line search-icon"></i>
                     </div>
 
                     <div class="mb-4 d-flex align-items-center">
@@ -340,7 +403,8 @@ include "header.php";
                                         class="img-fluid rounded-circle">
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Nancy Martino</a></h5>
+                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Nancy Martino</a>
+                                    </h5>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <button type="button" class="btn btn-light btn-sm">Add</button>
@@ -354,7 +418,8 @@ include "header.php";
                                     </div>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Henry Baird</a></h5>
+                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Henry Baird</a>
+                                    </h5>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <button type="button" class="btn btn-light btn-sm">Add</button>
@@ -395,7 +460,8 @@ include "header.php";
                                     </div>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Alexis Clarke</a></h5>
+                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Alexis Clarke</a>
+                                    </h5>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <button type="button" class="btn btn-light btn-sm">Add</button>
@@ -408,7 +474,8 @@ include "header.php";
                                         class="img-fluid rounded-circle">
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Joseph Parker</a></h5>
+                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Joseph Parker</a>
+                                    </h5>
                                 </div>
                                 <div class="flex-shrink-0">
                                     <button type="button" class="btn btn-light btn-sm">Add</button>
@@ -434,3 +501,14 @@ include "header.php";
     <?php
     include "footer.php"
         ?>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll('.ckeditor').forEach(editorEl => {
+                ClassicEditor
+                    .create(editorEl)
+                    .catch(error => {
+                        console.error(error);
+                    });
+            });
+        });
+    </script>
