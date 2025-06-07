@@ -547,4 +547,5 @@ document.addEventListener('DOMContentLoaded', function() {
 // function loadTeacherDetails(teacherId) {
 //     // Make AJAX call to get teacher details
 //     fetch('< ?= base_url("AdminController/get_teacher_data/")
+
 </script>
