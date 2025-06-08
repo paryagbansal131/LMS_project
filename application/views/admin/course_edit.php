@@ -55,6 +55,7 @@ if (!empty($course->key_features)) {
                                         value="<?php echo htmlspecialchars($course->keywords ?? ''); ?>"
                                         placeholder="Enter keywords (comma separated)">
                                 </div>
+                                
 
                                 <div>
                                     <label>About Course</label>
@@ -161,7 +162,7 @@ if (!empty($course->key_features)) {
                                                         <span class="input-group-text" id="selling-price-addon">$</span>
                                                         <input type="number" class="form-control"
                                                             id="selling-price-input" name="selling_price"
-                                                            value="<?php echo htmlspecialchars($course->selling_price ?? ''); ?>"
+                                                            value="<?= $course->selling_price ?>"
                                                             placeholder="Enter selling price" aria-label="Price"
                                                             aria-describedby="selling-price-addon" required>
                                                         <div class="invalid-feedback">Please Enter selling price.</div>
@@ -176,7 +177,7 @@ if (!empty($course->key_features)) {
                                                         <span class="input-group-text" id="actual-price-addon">$</span>
                                                         <input type="number" class="form-control"
                                                             id="actual-price-input" name="cost"
-                                                            value="<?php echo htmlspecialchars($course->actual_price ?? ''); ?>"
+                                                            value="<?= $course->actual_price ?>"
                                                             placeholder="Enter actual price" aria-label="cost"
                                                             aria-describedby="actual-price-addon">
                                                     </div>

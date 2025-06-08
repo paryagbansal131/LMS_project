@@ -23,7 +23,6 @@
     <link rel="stylesheet" href="<?= base_url() ?>assets/libs/glightbox/css/glightbox.min.css">
     <!-- Layout config Js -->
     <script src="<?= base_url() ?>assets/js/layout.js"></script>
-
     <!-- Bootstrap Css -->
     <link href="<?= base_url() ?>assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <!-- Icons Css -->

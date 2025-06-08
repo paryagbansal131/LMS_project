@@ -52,6 +52,7 @@
                                     <input type="text" class="form-control" name="keywords" id="keyword"
                                         placeholder="JQuery | HTML | AJAX | JavaScript | CSS" required>
                                 </div>
+                                
                                 <div class="mb-2 mt-1">
                                     <label for="course_rating" class="form-label">Rating</label>
                                     <input type="hidden" name="course_rating" id="course_rating" />

@@ -42,23 +42,18 @@ include "header.php";
                         <!--end col-->
                         <div class="col-sm-auto ms-auto">
                             <div class="list-grid-nav hstack gap-1">
-                                <button type="button" id="grid-view-button"
-                                    class="btn btn-soft-info nav-link btn-icon fs-14 active filter-button"><i
-                                        class="ri-grid-fill"></i></button>
-                                <button type="button" id="list-view-button"
-                                    class="btn btn-soft-info nav-link  btn-icon fs-14 filter-button"><i
-                                        class="ri-list-unordered"></i></button>
-                                <button type="button" id="dropdownMenuLink1" data-bs-toggle="dropdown"
-                                    aria-expanded="false" class="btn btn-soft-info btn-icon fs-14"><i
-                                        class="ri-more-2-fill"></i></button>
+
                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink1">
                                     <li><a class="dropdown-item" href="#">All</a></li>
                                     <li><a class="dropdown-item" href="#">Last Week</a></li>
                                     <li><a class="dropdown-item" href="#">Last Month</a></li>
                                     <li><a class="dropdown-item" href="#">Last Year</a></li>
                                 </ul>
-                                <button class="btn btn-success addMembers-modal" data-bs-toggle="modal"
-                                    data-bs-target="#addmemberModal"><i class="ri-add-fill me-1 align-bottom"></i><a href="<?= base_url() ?>add_teacher_admin">Admin</a></button>
+                                <!-- <button class="btn btn-success addMembers-modal" data-bs-toggle="modal"
+                                    data-bs-target="#addmemberModal"><i class="ri-add-fill me-1 align-bottom"></i><a
+                                        href="< ?= base_url() ?>add_teacher_admin">Admin</a></button> -->
+                                <a href="<?= base_url() ?>add_teacher_admin"
+                                    class="btn btn-success w-100"><i class="ri-user-3-fill align-bottom mx-1"></i>Add Teacher</a>
                             </div>
                         </div>
                         <!--end col-->
@@ -86,8 +81,8 @@ include "header.php";
                                                         <div class="mx-auto avatar-md mb-3">
 
                                                             <?php if (!empty($teacher->profile_pic) && file_exists('./uploads/thumbnails/' . $teacher->profile_pic)): ?>
-                                                                <img src="<?= base_url( $teacher->profile_pic) ?>"
-                                                                    alt="" class="img-fluid rounded-circle">
+                                                                <img src="<?= base_url($teacher->profile_pic) ?>" alt=""
+                                                                    class="img-fluid rounded-circle">
                                                             <?php else: ?>
                                                                 <img src="<?= base_url('assets/images/users/avatar-8.jpg') ?>"
                                                                     alt="Default image" class="img-fluid rounded"
@@ -95,28 +90,48 @@ include "header.php";
                                                             <?php endif; ?>
                                                         </div>
                                                         <h5 class="card-title mb-1">
-                                                            <?= $teacher->username ? $teacher->username : $username ?></h5>
+                                                            <?= $teacher->username ? $teacher->username : $username ?>
+                                                        </h5>
                                                         <p class="text-muted mb-0">
-                                                            <?= $teacher->designation ? $teacher->designation : 'Teacher' ?></p>
+                                                            <?= $teacher->designation ? $teacher->designation : 'Teacher' ?>
+                                                        </p>
                                                     </div>
                                                     <div class="card-footer text-center">
+
                                                         <ul class="list-inline mb-0">
                                                             <li class="list-inline-item">
                                                                 <a href="<?= $teacher->x_link ? $teacher->x_link : 'https://x.com/' ?>"
-                                                                    class="lh-1 align-middle link-secondary"><i
+                                                                    class="lh-lg align-middle link-secondary"><i
                                                                         class="ri-twitter-fill"></i></a>
                                                             </li>
                                                             <li class="list-inline-item">
                                                                 <a href="<?= $teacher->phone ? $teacher->phone : 'Phone Number Not given' ?>"
-                                                                    class="lh-1 align-middle link-success"><i
+                                                                    class="lh-lg align-middle link-success"><i
                                                                         class="ri-whatsapp-line"></i></a>
                                                             </li>
                                                             <li class="list-inline-item">
                                                                 <a href="<?= $teacher->linked_in_link ? $teacher->linked_in_lik : 'https://www.linkedin.com/' ?>"
-                                                                    class="lh-1 align-middle link-primary"><i
+                                                                    class="lh-lg align-middle link-primary"><i
                                                                         class="ri-linkedin-fill"></i></a>
                                                             </li>
                                                         </ul>
+                                                        <!--end offcanvas-body-->
+                                                        <div
+                                                            class="offcanvas-foorter border p-3 hstack gap-3 text-center position-relative">
+                                                            <?php if (!empty($teacher->rating)): ?>
+                                                                <div class="col-6">
+                                                                    <h6 class="mb-1 text-warning">
+                                                                        <?= number_format($teacher->rating, 1) ?>
+                                                                        <i class="ri-star-fill fs-12"></i>
+                                                                    </h6>
+                                                                    <p class="text-muted mb-0 fs-13">Rating</p>
+                                                                </div>
+                                                            <?php endif; ?>
+                                                            <a href="<?= base_url() ?>view_instructor_admin/<?= $teacher->id ?>"
+                                                                class="btn btn-primary w-100"><i
+                                                                    class="ri-user-3-fill align-bottom ms-1"></i> View
+                                                                Profile</a>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div><!-- end col -->

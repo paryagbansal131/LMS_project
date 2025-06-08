@@ -14,6 +14,9 @@ class AdminController extends CI_Controller
         $this->load->model('Super_adminModel');
         $this->load->model('AdminModel');
         $this->load->model('TeacherModel');
+        $this->load->model('ExperienceModel');
+        $this->load->model('SkillModel');
+        $this->load->model('QualificationModel');
         $this->load->library('upload');
 
 
@@ -61,7 +64,7 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/create_courses', $this->data);
     }
-    
+
     public function profile_teacher()
     {
         $data = $this->data;
@@ -163,12 +166,13 @@ class AdminController extends CI_Controller
         $this->load->view('admin/user_manage_teacher', $data);
     }
 
-      public function users_teacher()
+    public function users_teacher()
     {
         $this->load->view('admin/user_manage_teacher', $this->data);
     }
+
     // READ - View Single Teacher
-    public function view_teacher($id)
+    public function instructor_overwiew($id)
     {
         $data = $this->data;
         $teacher = $this->AdminModel->getTeacherById($id);
@@ -179,7 +183,20 @@ class AdminController extends CI_Controller
         }
 
         $data['teacher'] = $teacher;
-        $this->load->view('admin/teacher_detail', $data);
+        $this->load->view('admin/instructor_overwiew', $data);
+    }
+    public function instructor_experience($id = 2)
+    {
+        $data = $this->data;
+        $teacher = $this->AdminModel->getTeacherById($id);
+
+        if (!$teacher) {
+            $this->session->set_flashdata('error', 'Teacher not found.');
+            redirect('AdminController/view_teachers');
+        }
+
+        $data['teacher'] = $teacher;
+        $this->load->view('admin/instructor_experience_edit', $data);
     }
 
     // UPDATE - Edit Teacher
@@ -452,7 +469,7 @@ class AdminController extends CI_Controller
         }
     }
 
-    
+
     // Custom validation callbacks
     public function check_email_unique($email, $teacher_id)
     {
@@ -583,7 +600,7 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/course_checkout', $this->data);
     }
-  
+
     public function users_students()
     {
         $this->load->view('admin/user_manage_student', $this->data);
@@ -624,5 +641,734 @@ class AdminController extends CI_Controller
     public function earnings()
     {
         $this->load->view('admin/earnings', $this->data);
+    }
+
+
+    // experience controls
+
+  /**
+     * Create new teacher experience
+     */
+    public function create_teacher_experience()
+    {
+        try {
+            // Set validation rules
+            $this->form_validation->set_rules('teacher_id', 'Teacher ID', 'required|numeric');
+            $this->form_validation->set_rules('position', 'Position', 'required|max_length[255]');
+            $this->form_validation->set_rules('job_title', 'Job Title', 'max_length[255]');
+            $this->form_validation->set_rules('company', 'Company', 'max_length[255]');
+            $this->form_validation->set_rules('employment_type', 'Employment Type', 'max_length[255]');
+            $this->form_validation->set_rules('location', 'Location', 'max_length[255]');
+
+            if ($this->form_validation->run() == FALSE) {
+                $this->session->set_flashdata('error', 'Validation failed: ' . validation_errors());
+                redirect(base_url('admin/create'));
+            } else {
+                // Check if teacher_id already exists
+                if ($this->ExperienceModel->exists($this->input->post('teacher_id'))) {
+                    $this->session->set_flashdata('error', 'Teacher ID already exists');
+                    redirect(base_url('admin/create'));
+                } else {
+                    // Prepare data for insertion
+                    $data = [
+                        'teacher_id' => $this->input->post('teacher_id'),
+                        'position' => $this->input->post('position'),
+                        'career_break' => $this->input->post('career_break'),
+                        'break_location' => $this->input->post('break_location'),
+                        'break_start_date' => $this->input->post('break_start_date'),
+                        'break_end_date' => $this->input->post('break_end_date'),
+                        'break_description' => $this->input->post('break_description'),
+                        'job_title' => $this->input->post('job_title'),
+                        'employment_type' => $this->input->post('employment_type'),
+                        'company' => $this->input->post('company'),
+                        'job_start_date' => $this->input->post('job_start_date'),
+                        'job_end_date' => $this->input->post('job_end_date'),
+                        'location' => $this->input->post('location'),
+                        'location_type' => $this->input->post('location_type'),
+                        'description' => $this->input->post('description'),
+                        'profile_header' => $this->input->post('profile_header'),
+                        'how_find' => $this->input->post('how_find')
+                    ];
+
+                    $insert_id = $this->ExperienceModel->create($data);
+
+                    if ($insert_id) {
+                        $this->session->set_flashdata('success', 'Teacher experience created successfully');
+                        redirect(base_url('admin/view/' . $insert_id));
+                    } else {
+                        $this->session->set_flashdata('error', 'Failed to create teacher experience: ' . $this->ExperienceModel->get_error());
+                        redirect(base_url('admin/create'));
+                    }
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/create'));
+        }
+    }
+
+    /**
+     * Read single teacher experience by ID
+     */
+    public function read_teacher_experience($id = null)
+    {
+        try {
+            if (empty($id) || !is_numeric($id)) {
+                $this->session->set_flashdata('error', 'Valid ID is required');
+                redirect(base_url('admin/list'));
+            } else {
+                $teacher = $this->ExperienceModel->read($id);
+
+                if ($teacher) {
+                    return $teacher; // Return array for view
+                } else {
+                    $this->session->set_flashdata('error', 'Teacher experience not found');
+                    redirect(base_url('admin/list'));
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/list'));
+        }
+    }
+
+    /**
+     * Read teacher experience by teacher_id
+     */
+    public function read_teacher_experience_by_teacher_id($teacher_id = null)
+    {
+        try {
+            if (empty($teacher_id)) {
+                $this->session->set_flashdata('error', 'Teacher ID is required');
+                redirect(base_url('admin/list'));
+            } else {
+                $teacher = $this->ExperienceModel->read_by_teacher_id($teacher_id);
+
+                if ($teacher) {
+                    return $teacher; // Return array for view
+                } else {
+                    $this->session->set_flashdata('error', 'Teacher experience not found');
+                    redirect(base_url('admin/list'));
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/list'));
+        }
+    }
+
+    /**
+     * Read all teacher experiences with filters and pagination
+     */
+    public function read_all_teacher_experiences()
+    {
+        try {
+            // Get filters from GET parameters
+            $filters = [
+                'position' => $this->input->get('position'),
+                'employment_type' => $this->input->get('employment_type'),
+                'company' => $this->input->get('company'),
+                'location' => $this->input->get('location'),
+                'career_break' => $this->input->get('career_break'),
+                'break_location' => $this->input->get('break_location'),
+                'job_title' => $this->input->get('job_title'),
+                'location_type' => $this->input->get('location_type'),
+                'how_find' => $this->input->get('how_find')
+            ];
+
+            // Get pagination parameters
+            $limit = $this->input->get('limit') ? (int) $this->input->get('limit') : 10;
+            $offset = $this->input->get('offset') ? (int) $this->input->get('offset') : 0;
+
+            // Get data
+            $teachers = $this->ExperienceModel->read_all($filters, $limit, $offset);
+            $total_count = $this->ExperienceModel->count_records($filters);
+
+            $result = (object) [
+                'teachers' => $teachers,
+                'pagination' => (object) [
+                    'total' => $total_count,
+                    'limit' => $limit,
+                    'offset' => $offset,
+                    'has_more' => ($offset + $limit) < $total_count
+                ]
+            ];
+
+            return $result; // Return object for view
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/list'));
+        }
+    }
+
+    /**
+     * Update teacher experience by ID
+     */
+    public function update_teacher_experience($id = null)
+    {
+        try {
+            if (empty($id) || !is_numeric($id)) {
+                $this->session->set_flashdata('error', 'Valid ID is required');
+                redirect(base_url('admin/list'));
+            } else {
+                // Check if record exists
+                $existing = $this->ExperienceModel->read($id);
+                if (!$existing) {
+                    $this->session->set_flashdata('error', 'Teacher experience not found');
+                    redirect(base_url('admin/list'));
+                } else {
+                    // Prepare update data
+                    $data = [
+                        'position' => $this->input->post('position'),
+                        'career_break' => $this->input->post('career_break'),
+                        'break_location' => $this->input->post('break_location'),
+                        'break_start_date' => $this->input->post('break_start_date'),
+                        'break_end_date' => $this->input->post('break_end_date'),
+                        'break_description' => $this->input->post('break_description'),
+                        'job_title' => $this->input->post('job_title'),
+                        'employment_type' => $this->input->post('employment_type'),
+                        'company' => $this->input->post('company'),
+                        'job_start_date' => $this->input->post('job_start_date'),
+                        'job_end_date' => $this->input->post('job_end_date'),
+                        'location' => $this->input->post('location'),
+                        'location_type' => $this->input->post('location_type'),
+                        'description' => $this->input->post('description'),
+                        'profile_header' => $this->input->post('profile_header'),
+                        'how_find' => $this->input->post('how_find')
+                    ];
+
+                    // Remove empty values to avoid overwriting with nulls
+                    $data = array_filter($data, function ($value) {
+                        return $value !== null && $value !== '';
+                    });
+
+                    if ($this->ExperienceModel->update($id, $data)) {
+                        $this->session->set_flashdata('success', 'Teacher experience updated successfully');
+                        redirect(base_url('admin/view/' . $id));
+                    } else {
+                        $this->session->set_flashdata('error', 'Failed to update teacher experience: ' . $this->ExperienceModel->get_error());
+                        redirect(base_url('admin/edit/' . $id));
+                    }
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/edit/' . $id));
+        }
+    }
+
+    /**
+     * Update teacher experience by teacher_id
+     */
+    public function update_teacher_experience_by_teacher_id($teacher_id = null)
+    {
+        try {
+            if (empty($teacher_id)) {
+                $this->session->set_flashdata('error', 'Teacher ID is required');
+                redirect(base_url('admin/list'));
+            } else {
+                // Check if record exists
+                // $existing = $this->ExperienceModel->read_by_teacher_id($teacher_id);
+                if (0) {
+                    $this->session->set_flashdata('error', 'Teacher experience not found');
+                    redirect(base_url('admin/list'));
+                } else {
+                    // Prepare update data
+                    $data = [
+                        'position' => $this->input->post('position'),
+                        'career_break' => $this->input->post('career_break'),
+
+                        'break_location' => $this->input->post('break_location'),
+
+                        'break_start_date' => $this->input->post('break_start_date'),
+                        
+                        'break_end_date' => $this->input->post('break_end_date'),
+                        
+                        'break_description' => $this->input->post('break_description'),
+                        
+                        'job_title' => $this->input->post('job_title'),
+                        
+                        'employment_type' => $this->input->post('employment_type'),
+                        
+                        'company' => $this->input->post('company'),
+                        
+                        'job_start_date' => $this->input->post('job_start_date'),
+                        
+                        'job_end_date' => $this->input->post('job_end_date'),
+                        
+                        'location' => $this->input->post('location'),
+                        
+                        'location_type' => $this->input->post('location_type'),
+                        
+                        'description' => $this->input->post('description'),
+                        
+                        'profile_header' => $this->input->post('profile_header'),
+                        
+                        'how_find' => $this->input->post('how_find')
+                    ];
+
+                    // Remove empty values to avoid overwriting with nulls
+                    $data = array_filter($data, function ($value) {
+                        return $value !== null && $value !== '';
+                    });
+
+                    if ($this->ExperienceModel->update_by_teacher_id($teacher_id, $data)) {
+                        $this->session->set_flashdata('success', 'Teacher experience updated successfully');
+                        redirect(base_url('admin/view_instructor_admin/' . $teacher_id));
+                    } else {
+                        $this->session->set_flashdata('error', 'Failed to update teacher experience: ' . $this->ExperienceModel->get_error());
+                        redirect(base_url('admin/instructor_experience_admin/' . $teacher_id));
+                    }
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/instructor_experience_admin/' . $teacher_id));
+        }
+    }
+
+    /**
+     * Delete teacher experience by ID
+     */
+    public function delete_teacher_experience($id = null)
+    {
+        try {
+            if (empty($id) || !is_numeric($id)) {
+                $this->session->set_flashdata('error', 'Valid ID is required');
+                redirect(base_url('admin/list'));
+            } else {
+                // Check if record exists
+                $existing = $this->ExperienceModel->read($id);
+                if (!$existing) {
+                    $this->session->set_flashdata('error', 'Teacher experience not found');
+                    redirect(base_url('admin/list'));
+                } else {
+                    if ($this->ExperienceModel->delete($id)) {
+                        $this->session->set_flashdata('success', 'Teacher experience deleted successfully');
+                        redirect(base_url('admin/list'));
+                    } else {
+                        $this->session->set_flashdata('error', 'Failed to delete teacher experience: ' . $this->ExperienceModel->get_error());
+                        redirect(base_url('admin/view/' . $id));
+                    }
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/view/' . $id));
+        }
+    }
+
+    /**
+     * Delete teacher experience by teacher_id
+     */
+    public function delete_teacher_experience_by_teacher_id($teacher_id = null)
+    {
+        try {
+            if (empty($teacher_id)) {
+                $this->session->set_flashdata('error', 'Teacher ID is required');
+                redirect(base_url('admin/list'));
+            } else {
+                // Check if record exists
+                $existing = $this->ExperienceModel->read_by_teacher_id($teacher_id);
+                if (!$existing) {
+                    $this->session->set_flashdata('error', 'Teacher experience not found');
+                    redirect(base_url('admin/list'));
+                } else {
+                    if ($this->ExperienceModel->delete_by_teacher_id($teacher_id)) {
+                        $this->session->set_flashdata('success', 'Teacher experience deleted successfully');
+                        redirect(base_url('admin/list'));
+                    } else {
+                        $this->session->set_flashdata('error', 'Failed to delete teacher experience: ' . $this->ExperienceModel->get_error());
+                        redirect(base_url('admin/view_by_teacher/' . $teacher_id));
+                    }
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/view_by_teacher/' . $teacher_id));
+        }
+    }
+
+    /**
+     * Search teacher experiences
+     */
+    public function search_teacher_experiences()
+    {
+        try {
+            $keyword = $this->input->get('keyword');
+
+            if (empty($keyword)) {
+                $this->session->set_flashdata('error', 'Search keyword is required');
+                redirect(base_url('admin/list'));
+            } else {
+                $results = $this->ExperienceModel->search($keyword);
+
+                $search_result = (object) [
+                    'results' => $results,
+                    'count' => count($results),
+                    'keyword' => $keyword
+                ];
+
+                return $search_result; // Return object for view
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/list'));
+        }
+    }
+
+    /**
+     * Batch create multiple teacher experiences
+     */
+    public function batch_create_teacher_experiences()
+    {
+        try {
+            $batch_data = $this->input->post('batch_data'); // Expects array of teacher records
+
+            if (empty($batch_data) || !is_array($batch_data)) {
+                $this->session->set_flashdata('error', 'Valid batch data is required');
+                redirect(base_url('admin/batch_create'));
+            } else {
+                if ($this->ExperienceModel->batch_create($batch_data)) {
+                    $this->session->set_flashdata('success', 'Teacher experiences created successfully in batch');
+                    redirect(base_url('admin/list'));
+                } else {
+                    $this->session->set_flashdata('error', 'Failed to create teacher experiences: ' . $this->ExperienceModel->get_error());
+                    redirect(base_url('admin/batch_create'));
+                }
+            }
+
+        } catch (Exception $e) {
+            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
+            redirect(base_url('admin/batch_create'));
+        }
+    }
+
+    /**
+     * Check if teacher_id exists (for AJAX validation)
+     */
+    public function check_teacher_id_exists($teacher_id = null, $exclude_id = null)
+    {
+        try {
+            if (empty($teacher_id)) {
+                return false;
+            }
+
+            $exists = $this->ExperienceModel->exists($teacher_id, $exclude_id);
+            return $exists;
+
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Get count of records with filters
+     */
+    public function get_records_count()
+    {
+        try {
+            // Get filters from GET parameters
+            $filters = [
+                'position' => $this->input->get('position'),
+                'employment_type' => $this->input->get('employment_type'),
+                'company' => $this->input->get('company'),
+                'location' => $this->input->get('location'),
+                'career_break' => $this->input->get('career_break'),
+                'break_location' => $this->input->get('break_location'),
+                'job_title' => $this->input->get('job_title'),
+                'location_type' => $this->input->get('location_type'),
+                'how_find' => $this->input->get('how_find')
+            ];
+
+            $count = $this->ExperienceModel->count_records($filters);
+            return $count;
+
+        } catch (Exception $e) {
+            return 0;
+        }
+    }
+
+    /**
+     * Display view methods for frontend
+     */
+    
+    // View single teacher experience
+    public function view_teacher_experience($id = null)
+    {
+        $data['teacher_experience'] = $this->read_teacher_experience($id);
+        $this->load->view('admin/view', $data);
+    }
+
+    // View teacher experience by teacher_id
+    public function view_teacher_experience_by_teacher_id($teacher_id = null)
+    {
+        $data['teacher_experience'] = $this->read_teacher_experience_by_teacher_id($teacher_id);
+        $this->load->view('admin/view', $data);
+    }
+
+    // List all teacher experiences
+    public function list_teacher_experiences()
+    {
+        $data['result'] = $this->read_all_teacher_experiences();
+        $this->load->view('admin/list', $data);
+    }
+
+    // Search results view
+    public function search_results()
+    {
+        $data['search_result'] = $this->search_teacher_experiences();
+        $this->load->view('admin/search_results', $data);
+    }
+
+    // Show create form
+    public function create_form()
+    {
+        $this->load->view('admin/create');
+    }
+
+    // Show edit form
+    public function edit_form($id = null)
+    {
+        $data['teacher_experience'] = $this->read_teacher_experience($id);
+        $this->load->view('admin/edit', $data);
+    }
+
+    // Show edit form by teacher_id
+    public function edit_form_by_teacher_id($teacher_id = null)
+    {
+        $data['teacher_experience'] = $this->read_teacher_experience_by_teacher_id($teacher_id);
+        $this->load->view('admin/edit', $data);
+    }
+
+    // Show batch create form
+    public function batch_create_form()
+    {
+        $this->load->view('admin/batch_create');
+    }
+
+
+    // Skills  
+
+     // Read all skills
+    public function read_all_skills() {
+        $data['skills'] = $this->SkillModel->get_all_skills();
+        $data['title'] = 'All Skills';
+        
+        $this->load->view('admin/index', $data);
+    }
+
+    // Read skill by ID
+    public function read_skill_by_id($id) {
+        $data['skill'] = $this->SkillModel->get_skill_by_id($id);
+        
+        if (empty($data['skill'])) {
+            show_404();
+        }
+        
+        $data['title'] = 'Skill Details';
+        $this->load->view('admin/show', $data);
+    }
+
+    // Create skill
+    public function create_skill() {
+        // Set validation rules
+        $this->form_validation->set_rules('teacher_id', 'Teacher ID', 'required|numeric');
+        $this->form_validation->set_rules('skill', 'Skill', 'required|trim');
+
+        if ($this->form_validation->run() === FALSE) {
+            $data['title'] = 'Add New Skill';
+            $this->load->view('admin/instructor_overview', $data);
+        } else {
+            $data = array(
+                'teacher_id' => $this->input->post('teacher_id'),
+                'skill' => $this->input->post('skill')
+            );
+
+            if ($this->SkillModel->insert_skill($data)) {
+                $this->session->set_flashdata('success', 'Skill added successfully!');
+                redirect('admin/read_all_skills');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to add skill!');
+                $data['title'] = 'Add New Skill';
+                $this->load->view('admin/create', $data);
+            }
+        }
+    }
+
+    // Update skill
+    public function update_skill($id) {
+        // Check if skill exists
+        if (!$this->SkillModel->skill_exists($id)) {
+            show_404();
+        }
+
+        // Set validation rules
+        $this->form_validation->set_rules('teacher_id', 'Teacher ID', 'required|numeric');
+        $this->form_validation->set_rules('skill', 'Skill', 'required|trim');
+
+        if ($this->form_validation->run() === FALSE) {
+            $data['skill'] = $this->SkillModel->get_skill_by_id($id);
+            $data['title'] = 'Edit Skill';
+            $this->load->view('admin/edit', $data);
+        } else {
+            $data = array(
+                'teacher_id' => $this->input->post('teacher_id'),
+                'skill' => $this->input->post('skill')
+            );
+
+            if ($this->SkillModel->update_skill($id, $data)) {
+                $this->session->set_flashdata('success', 'Skill updated successfully!');
+                redirect('admin/read_all_skills');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to update skill!');
+                $data['skill'] = $this->SkillModel->get_skill_by_id($id);
+                $data['title'] = 'Edit Skill';
+                $this->load->view('admin/edit', $data);
+            }
+        }
+    }
+
+    // Delete skill
+    public function delete_skill($id) {
+        if (!$this->SkillModel->skill_exists($id)) {
+            show_404();
+        }
+
+        if ($this->SkillModel->delete_skill($id)) {
+            $this->session->set_flashdata('success', 'Skill deleted successfully!');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to delete skill!');
+        }
+        
+        redirect('admin/read_all_skills');
+    }
+
+
+    // Qualifucation Controls
+
+  // Create new qualification
+    public function create_qualification_teacher() {
+        if ($this->input->method() == 'post' && isset($_POST['add_qualification'])) {
+            // Set validation rules
+           $data = array(
+                    'teacher_id' => $this->input->post('teacher_id'),
+                    'school' => $this->input->post('school'),
+                    'degree' => $this->input->post('degree'),
+                    'field_of_study' => $this->input->post('field_of_study'),
+                    'start_date' => $this->input->post('start_date'),
+                    'end_date' => $this->input->post('end_date'),
+                    'grade' => $this->input->post('grade'),
+                    'description' => $this->input->post('description')
+                );
+
+                if ($this->QualificationModel->create_qualification($data)) {
+                    $this->session->set_flashdata('success', 'Qualification created successfully');
+                    redirect('admin/view_qualification_teacher');
+                } else {
+                    $this->session->set_flashdata('error', 'Failed to create qualification');
+                }
+            }
+        
+        $this->load->view('admin/create');
+    }
+
+    // View all qualifications
+    public function view_qualification_teacher() {
+        $data['qualifications'] = $this->QualificationModel->get_all_qualifications();
+        $this->load->view('admin/view', $data);
+    }
+
+    // View single qualification
+    public function show_qualification_teacher($id) {
+        if (!$this->QualificationModel->qualification_exists($id)) {
+            show_404();
+        }
+
+        $data['qualification'] = $this->QualificationModel->get_qualification_by_id($id);
+        $this->load->view('admin/show', $data);
+    }
+
+    // Edit qualification
+    public function edit_qualification_teacher($id = null) {
+        if (!$id || !$this->QualificationModel->qualification_exists($id)) {
+            show_404();
+        }
+
+        if ($this->input->method() == 'post') {
+            // Set validation rules
+            $this->form_validation->set_rules('teacher_id', 'Teacher ID', 'required|numeric');
+            $this->form_validation->set_rules('school', 'School', 'required|max_length[255]');
+            $this->form_validation->set_rules('degree', 'Degree', 'required|max_length[255]');
+            $this->form_validation->set_rules('field_of_study', 'Field of Study', 'required|max_length[255]');
+            $this->form_validation->set_rules('start_date', 'Start Date', 'required');
+            $this->form_validation->set_rules('end_date', 'End Date', 'required');
+            $this->form_validation->set_rules('grade', 'Grade', 'max_length[255]');
+
+            if ($this->form_validation->run() == TRUE) {
+                $data = array(
+                    'teacher_id' => $this->input->post('teacher_id'),
+                    'school' => $this->input->post('school'),
+                    'degree' => $this->input->post('degree'),
+                    'field_of_study' => $this->input->post('field_of_study'),
+                    'start_date' => $this->input->post('start_date'),
+                    'end_date' => $this->input->post('end_date'),
+                    'grade' => $this->input->post('grade'),
+                    'description' => $this->input->post('description')
+                );
+
+                if ($this->QualificationModel->update_qualification($id, $data)) {
+                    $this->session->set_flashdata('success', 'Qualification updated successfully');
+                    redirect('admin/view_qualification_teacher');
+                } else {
+                    $this->session->set_flashdata('error', 'Failed to update qualification');
+                }
+            }
+        }
+
+        $data['qualification'] = $this->QualificationModel->get_qualification_by_id($id);
+        $this->load->view('admin/edit', $data);
+    }
+
+    // Delete qualification
+    public function delete_qualification_teacher($id = null) {
+        if (!$id || !$this->QualificationModel->qualification_exists($id)) {
+            show_404();
+        }
+
+        if ($this->QualificationModel->delete_qualification($id)) {
+            $this->session->set_flashdata('success', 'Qualification deleted successfully');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to delete qualification');
+        }
+
+        redirect('admin/view_qualification_teacher');
+    }
+
+    // Get qualifications by teacher ID
+    public function get_teacher_qualifications($teacher_id) {
+        if (!$teacher_id) {
+            $this->session->set_flashdata('error', 'Teacher ID is required');
+            redirect('admin/view_qualification_teacher');
+            return;
+        }
+
+        $data['qualifications'] = $this->QualificationModel->get_qualifications_by_teacher($teacher_id);
+        $data['teacher_id'] = $teacher_id;
+        
+        if (empty($data['qualifications'])) {
+            $this->session->set_flashdata('info', 'No qualifications found for this teacher');
+        }
+        
+        $this->load->view('admin/teacher_qualifications', $data);
     }
 }

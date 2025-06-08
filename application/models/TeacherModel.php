@@ -10,98 +10,34 @@ class TeacherModel extends CI_Model
         $this->load->database('mcb');
     }
 
-    /**
-     * Check if the user is a teacher
-     * 
-     * @return boolean Returns true if the user is a teacher
-     */
-    public function is_teacher()
-    {
-        // In a real implementation, you would check session data
-        // For now, we'll just return true to allow access to all pages
-        return true;
-    }
-
-    /**
-     * Get all teachers from the database
-     * 
-     * @return array Array of teacher objects
-     */
+    
     public function getAllTeachers()
     {
         return $this->db->get('teachers')->result();
     }
 
-    public function getAllQueries()
-    {
-        return $this->db->get('queries')->result();
-
-    }
-    public function delete_queries($ids)
-    {
-        $this->db->where_in('id', $ids);
-        $this->db->delete('queries');
-    }
-    public function getAllFeedback()
-    {
-        return $this->db->get('feedback')->result();
-    }
-    public function delete_feedbacks($ids)
-    {
-        $this->db->where_in('id', $ids);
-        $this->db->delete('feedback');
-    }
-
-    /**
-     * Get teacher by ID
-     * 
-     * @param int $id Teacher ID
-     * @return object Teacher object
-     */
     public function getTeacherById($id)
     {
         return $this->db->where('id', $id)->get('teachers')->row();
     }
 
-    /**
-     * Get teacher by teacher ID
-     * 
-     * @param string $teacher_id Teacher ID string
-     * @return object Teacher object
-     */
+
     public function getTeacherByTeacherId($teacher_id)
     {
         return $this->db->where('teacher_id', $teacher_id)->get('teachers')->row();
     }
 
-    /**
-     * Get teacher by username
-     * 
-     * @param string $username Teacher username
-     * @return object Teacher object
-     */
     public function getTeacherByUsername($username)
     {
         return $this->db->where('username', $username)->get('teachers')->row();
     }
 
-    /**
-     * Get teacher by email
-     * 
-     * @param string $email Teacher email
-     * @return object Teacher object
-     */
+  
     public function getTeacherByEmail($email)
     {
         return $this->db->where('email', $email)->get('teachers')->row();
     }
 
-    /**
-     * Add a new teacher
-     * 
-     * @param array $data Teacher data
-     * @return int|bool ID of the inserted teacher or FALSE on failure
-     */
     public function addTeacher($data)
     {
         // Validate required fields
@@ -156,13 +92,6 @@ class TeacherModel extends CI_Model
         return FALSE;
     }
 
-    /**
-     * Update teacher information
-     * 
-     * @param int $id Teacher ID
-     * @param array $data Updated teacher data
-     * @return boolean True on success, false on failure
-     */
     public function updateTeacher($id, $data)
     {
         // Clean up data to match database schema
@@ -224,12 +153,6 @@ class TeacherModel extends CI_Model
         return TRUE;
     }
 
-    /**
-     * Delete a teacher
-     * 
-     * @param int $id Teacher ID
-     * @return boolean True on success, false on failure
-     */
     public function deleteTeacher($id)
     {
         $this->db->where('id', $id);
@@ -237,28 +160,12 @@ class TeacherModel extends CI_Model
         return ($this->db->affected_rows() > 0);
     }
 
-    /**
-     * Get teachers by specialization
-     * 
-     * @param string $specialization Teacher specialization
-     * @return array Array of teacher objects
-     */
     public function getTeachersBySpecialization($specialization)
     {
-        $this->db->like('subject_specialization', $specialization);
+        $this->db->like('specialization', $specialization);
         return $this->db->get('teachers')->result();
     }
-    public function promoteStudents()
-    {
-        // Promote students from semester 1 to 5
-        $this->db->query("UPDATE students SET semester = semester + 1 WHERE semester >= 1 AND semester < 6");
-
-        // Mark students in semester 6 as 'Passout'
-        $this->db->query("UPDATE students SET semester = 'Passout' WHERE semester = '6'");
-
-        return ($this->db->affected_rows() > 0);
-    }
-
+   
     public function updateTeacherPassword($teacher_id, $old_password, $new_password)
     {
         // First get the teacher to verify the old password
@@ -278,4 +185,5 @@ class TeacherModel extends CI_Model
 
         return ($this->db->affected_rows() > 0);
     }
+
 }
