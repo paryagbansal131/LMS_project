@@ -81,7 +81,8 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <!-- team init js -->
-<script src="<?= base_url() ?>assets/js/pages/team.init.js"></script>
+<!-- <script src="<?= base_url() ?>assets/js/pages/team.init.js"></script> -->
+
 <script src="<?= base_url() ?>assets/js/pages/job-candidate-lists.init.js"></script>
 
 <!-- ckeditor -->
@@ -90,6 +91,7 @@
 
 <!-- dropzone js -->
 <script src="<?= base_url() ?>assets/libs/dropzone/dropzone-min.js"></script>
+<!-- <script src="< ?= base_url() ?> assets/libs/masonry-layout/masonry.pkgd.min.js"></script> -->
 <!-- project-create init -->
 <script src="<?= base_url() ?>assets/js/pages/project-create.init.js"></script>
 <!-- Dashboard init -->

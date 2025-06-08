@@ -61,7 +61,7 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/create_courses', $this->data);
     }
-
+    
     public function profile_teacher()
     {
         $data = $this->data;
@@ -69,7 +69,6 @@ class AdminController extends CI_Controller
 
         // Check if form is submitted
         if (isset($_POST['teacher_add'])) {
-
             // Prepare teacher data
             $teacher_data = array(
                 'f_name' => $this->input->post('f_name'),
@@ -105,7 +104,7 @@ class AdminController extends CI_Controller
 
             // Handle profile image upload
             if (!empty($_FILES['profile_pic']['name'])) {
-                $profile_pic = $this->uploadProfileImage($_FILES['profile_pic'], $teacher_data['teacher_id']);
+                $profile_pic = $this->uploadProfileImage($teacher_data['teacher_id']);
                 if ($profile_pic) {
                     $teacher_data['profile_pic'] = $profile_pic;
                 }
@@ -113,7 +112,7 @@ class AdminController extends CI_Controller
 
             // Handle resume upload
             if (!empty($_FILES['uploaded_resume']['name'])) {
-                $resume = $this->uploadResume($_FILES['uploaded_resume'], $teacher_data['teacher_id']);
+                $resume = $this->uploadResume($teacher_data['teacher_id']);
                 if ($resume) {
                     $teacher_data['uploaded_resume'] = $resume;
                 }
@@ -161,9 +160,13 @@ class AdminController extends CI_Controller
         $data['search'] = $search;
         $data['status_filter'] = $status;
 
-        $this->load->view('admin/teachers_list', $data);
+        $this->load->view('admin/user_manage_teacher', $data);
     }
 
+      public function users_teacher()
+    {
+        $this->load->view('admin/user_manage_teacher', $this->data);
+    }
     // READ - View Single Teacher
     public function view_teacher($id)
     {
@@ -263,7 +266,7 @@ class AdminController extends CI_Controller
                         unlink('./' . $teacher->profile_pic);
                     }
 
-                    $profile_pic = $this->uploadProfileImage($_FILES['profile_pic'], $teacher->teacher_id);
+                    $profile_pic = $this->uploadProfileImage($teacher->teacher_id);
                     if ($profile_pic) {
                         $update_data['profile_pic'] = $profile_pic;
                     }
@@ -276,7 +279,7 @@ class AdminController extends CI_Controller
                         unlink('./' . $teacher->uploaded_resume);
                     }
 
-                    $resume = $this->uploadResume($_FILES['uploaded_resume'], $teacher->teacher_id);
+                    $resume = $this->uploadResume($teacher->teacher_id);
                     if ($resume) {
                         $update_data['uploaded_resume'] = $resume;
                     }
@@ -400,10 +403,9 @@ class AdminController extends CI_Controller
         redirect('AdminController/view_teachers');
     }
 
-    // UTILITY FUNCTIONS
 
     // Upload Profile Image
-    private function uploadProfileImage($file, $teacher_id)
+    private function uploadProfileImage($teacher_id)
     {
         if (!is_dir('./uploads/profile/')) {
             mkdir('./uploads/profile/', 0777, true);
@@ -427,7 +429,7 @@ class AdminController extends CI_Controller
     }
 
     // Upload Resume
-    private function uploadResume($file, $teacher_id)
+    private function uploadResume($teacher_id)
     {
         if (!is_dir('./uploads/resumes/')) {
             mkdir('./uploads/resumes/', 0777, true);
@@ -450,6 +452,7 @@ class AdminController extends CI_Controller
         }
     }
 
+    
     // Custom validation callbacks
     public function check_email_unique($email, $teacher_id)
     {
@@ -580,10 +583,7 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/course_checkout', $this->data);
     }
-    public function users_teacher()
-    {
-        $this->load->view('admin/user_manage_teacher', $this->data);
-    }
+  
     public function users_students()
     {
         $this->load->view('admin/user_manage_student', $this->data);

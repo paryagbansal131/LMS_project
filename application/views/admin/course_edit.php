@@ -147,31 +147,12 @@ if (!empty($course->key_features)) {
                                                         placeholder="Enter instructor names">
                                                 </div>
                                             </div>
-                                            <div class="col-lg-6">
-                                                <div class="mb-3">
-                                                    <label class="form-label" for="course-rating-input">Course
-                                                        Rating</label>
-                                                    <input type="number" class="form-control" id="course-rating-input"
-                                                        name="course_rating"
-                                                        value="<?php echo htmlspecialchars($course->rating ?? ''); ?>"
-                                                        placeholder="Enter rating (0-5)" min="0" max="5" step="0.1">
-                                                </div>
-                                            </div>
+                                           
                                         </div>
                                         <!-- end row -->
 
                                         <div class="row">
-                                            <div class="col-lg-3 col-sm-6">
-                                                <div class="mb-3">
-                                                    <label class="form-label" for="total-lessons-input">Total
-                                                        Lessons</label>
-                                                    <input type="number" class="form-control" id="total-lessons-input"
-                                                        name="total_lessons"
-                                                        value="<?php echo htmlspecialchars($course->total_lessons ?? ''); ?>"
-                                                        placeholder="Total lessons" required>
-                                                    <div class="invalid-feedback">Please Enter total lessons.</div>
-                                                </div>
-                                            </div>
+                                          
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="mb-3">
                                                     <label class="form-label" for="selling-price-input">Selling

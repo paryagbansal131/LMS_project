@@ -248,7 +248,7 @@ class CourseController extends CI_Controller
             redirect('create_courses_admin');
         }
 
-        $this->load->view('admin/courses');
+        $this->load->view('admin/create_courses');
     }
 
     // READ - Only show active courses

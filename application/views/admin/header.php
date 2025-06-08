@@ -24,7 +24,6 @@
     <!-- Layout config Js -->
     <script src="<?= base_url() ?>assets/js/layout.js"></script>
 
-    <link rel="stylesheet" href="<?= base_url() ?>assets/css/summernote/dist/summernote.css" />
     <!-- Bootstrap Css -->
     <link href="<?= base_url() ?>assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <!-- Icons Css -->
@@ -65,6 +64,7 @@
             /* Between 1rem and 1.3rem */
             line-height: 1;
         }
+       
     </style>
 
 </head>
