@@ -34,25 +34,14 @@ class ExperienceModel extends CI_Model {
      * @return array|null
      */
     public function read($id) {
-        return $this->db->get_where($this->table, ['id' => $id])->row_array();
+        return $this->db->get_where($this->table, ['id' => $id])->row();
     }
 
-    /**
-     * Read teacher by teacher_id
-     * @param int $teacher_id
-     * @return array|null
-     */
     public function read_by_teacher_id($teacher_id) {
-        return $this->db->get_where($this->table, ['teacher_id' => $teacher_id])->row_array();
+        return $this->db->get_where($this->table, ['teacher_id' => $teacher_id])->result();
     }
 
-    /**
-     * Read all teachers with optional filters and pagination
-     * @param array $filters
-     * @param int $limit
-     * @param int $offset
-     * @return array
-     */
+
     public function read_all($filters = [], $limit = null, $offset = null) {
         $this->db->from($this->table);
         
@@ -77,15 +66,10 @@ class ExperienceModel extends CI_Model {
         }
         
         $this->db->order_by('id', 'DESC');
-        return $this->db->get()->result_array();
+        return $this->db->get()->result();
     }
 
-    /**
-     * Update teacher record by ID
-     * @param int $id
-     * @param array $data
-     * @return bool
-     */
+
     public function update($id, $data) {
         if (empty($id) || !is_numeric($id)) {
             return false;
@@ -176,7 +160,7 @@ class ExperienceModel extends CI_Model {
         $this->db->group_end();
         $this->db->order_by('id', 'DESC');
         
-        return $this->db->get()->result_array();
+        return $this->db->get()->result();
     }
 
     /**

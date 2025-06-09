@@ -15,6 +15,7 @@ class AdminController extends CI_Controller
         $this->load->model('AdminModel');
         $this->load->model('TeacherModel');
         $this->load->model('ExperienceModel');
+        $this->load->model('CourseModel');
         $this->load->model('SkillModel');
         $this->load->model('QualificationModel');
         $this->load->library('upload');
@@ -184,21 +185,55 @@ class AdminController extends CI_Controller
         }
 
         $data['skills'] = $this->SkillModel->get_skills_by_teacher($teacher->teacher_id);
-      
+
         $data['teacher'] = $teacher;
         $this->load->view('admin/instructor_overwiew', $data);
     }
     public function instructor_experience($id = 2)
     {
-        $data = $this->data;
-        $teacher = $this->AdminModel->getTeacherById($id);
 
-        if (!$teacher) {
-            $this->session->set_flashdata('error', 'Teacher not found.');
-            redirect('AdminController/view_teachers');
+        $data = $this->data;
+
+        // Get teacher basic info
+        $id_teacher = $this->AdminModel->getTeacherById($id);
+
+        // Check if teacher exists
+        if (!$id_teacher) {
+            show_404(); // or handle error appropriately
+            return;
         }
 
-        $data['teacher'] = $teacher;
+        $this->table_teacher_id = $id_teacher->id;
+
+        // Get all experiences for this teacher
+        $all_experiences = $this->ExperienceModel->read_by_teacher_id($id_teacher->teacher_id);
+
+        // Initialize arrays for different experience types
+        $job_experiences = [];
+        $career_breaks = [];
+
+        // Separate experiences by type based on career_break field
+        if (!empty($all_experiences) && is_array($all_experiences)) {
+            foreach ($all_experiences as $experience) {
+                // Ensure experience is an object and has the career_break property
+                if (is_object($experience)) {
+                    // Check if career_break field is 1 (career break)
+                    if (isset($experience->career_break) && $experience->career_break == 1) {
+                        $career_breaks[] = $experience;
+                    } else {
+                        // All other records go to job experiences (career_break is 0, NULL, or empty)
+                        $job_experiences[] = $experience;
+                    }
+                }
+            }
+        }
+
+
+        $data['teacher'] = $id_teacher;
+        $data['job_experiences'] = $job_experiences;
+        $data['career_breaks'] = $career_breaks;
+        $data['all_experiences'] = $all_experiences;
+
         $this->load->view('admin/instructor_experience_edit', $data);
     }
 
@@ -591,10 +626,106 @@ class AdminController extends CI_Controller
 
         fclose($output);
     }
-    public function course_overview()
+
+    public function course_overview($course_id = null)
     {
-        $this->load->view('admin/course_overview', $this->data);
+        // // Validate course ID
+        // if (empty($course_id) || !is_numeric($course_id)) {
+        //     show_404();
+        //     return;
+        // }
+
+        // // Get course data
+        // $data['course_data'] = $this->Course_model->get_course_by_id($course_id);
+
+        // if (empty($data['course_data'])) {
+        //     show_404();
+        //     return;
+        // }
+
+        // // Get additional course statistics
+        // $data['enrollment_count'] = $this->Course_model->get_enrollment_count($course_id);
+        // $data['total_reviews'] = $this->Course_model->get_review_count($course_id);
+
+        // // Get course reviews (limit to recent 10)
+        // $data['course_reviews'] = $this->Review_model->get_course_reviews($course_id, 10);
+
+        // // Get additional course images if any
+        // $data['course_images'] = $this->Course_model->get_course_images($course_id);
+
+        // // Page title and breadcrumb
+        // $data['page_title'] = 'Course Overview - ' . $data['course_data']->title;
+        // $data['breadcrumb'] = [
+        //     'Courses' => base_url('admin/courses'),
+        //     'Course Overview' => ''
+        // ];
+
+        // // Load view
+        // $this->load->view('admin/header', $data);
+
+        // Get course data
+
+
+        // Validate course ID
+        if (empty($course_id) || !is_numeric($course_id)) {
+            show_error('Invalid course ID provided', 404);
+            return;
+        }
+
+        // Load the course model
+        $this->load->model('CourseModel');
+
+        // Get course data
+        $course_data = $this->CourseModel->get_course_by_id($course_id);
+
+        if (empty($course_data)) {
+            show_error('Course not found', 404);
+            return;
+        }
+
+        // Prepare data for the view
+        $data = array(
+            'course_data' => $course_data,
+            'enrollment_count' => 0, // Set default or get from database
+            'course_reviews' => array(), // Set default or get from database
+            'total_reviews' => 0,
+            'course_images' => array(), // Additional course images
+            'page_title' => 'Course Overview - ' . $course_data->title
+        );
+
+        $this->load->view('admin/course_overview', $data);
     }
+
+
+
+    private function get_course_images($course_id)
+    {
+        try {
+            // Check if you have a course_images table
+            if ($this->db->table_exists('course_images')) {
+                $this->db->select('image_path');
+                $this->db->from('course_images');
+                $this->db->where('course_id', $course_id);
+                $this->db->where('status', 'active');
+                $this->db->order_by('sort_order', 'ASC');
+                $query = $this->db->get();
+
+                $images = array();
+                foreach ($query->result() as $row) {
+                    $images[] = $row->image_path;
+                }
+                return $images;
+            }
+            return array();
+        } catch (Exception $e) {
+            log_message('error', 'Error getting course images: ' . $e->getMessage());
+            return array();
+        }
+    }
+
+
+
+
     public function edit_courses()
     {
         $this->load->view('admin/course_edit', $this->data);
@@ -655,50 +786,46 @@ class AdminController extends CI_Controller
     public function create_teacher_experience()
     {
         try {
-            // Check if teacher_id already exists
-            if ($this->ExperienceModel->exists($this->input->post('teacher_id'))) {
-                $this->session->set_flashdata('error', 'Teacher ID already exists');
-                redirect(base_url('admin/create'));
+
+            // $teacher_id = $this->input->post('teacher_id');
+            // $this->teacher_id = $teacher_id;
+            // Prepare data for insertion
+            $data = [
+                'teacher_id' => $this->input->post('teacher_id'),
+                'position' => $this->input->post('position'),
+                'career_break' => $this->input->post('career_break'),
+                'break_location' => $this->input->post('break_location'),
+                'break_start_date' => $this->input->post('break_start_date'),
+                'break_end_date' => $this->input->post('break_end_date'),
+                'break_description' => $this->input->post('break_description'),
+                'job_title' => $this->input->post('job_title'),
+                'employment_type' => $this->input->post('employment_type'),
+                'company' => $this->input->post('company'),
+                'job_start_date' => $this->input->post('job_start_date'),
+                'job_end_date' => $this->input->post('job_end_date'),
+                'location' => $this->input->post('location'),
+                'location_type' => $this->input->post('location_type'),
+                'description' => $this->input->post('description'),
+                'profile_header' => $this->input->post('profile_header'),
+                'how_find' => $this->input->post('how_find')
+            ];
+            $data['added_on'] = date('Y-m-d');
+
+            $insert_id = $this->ExperienceModel->create($data);
+
+            if ($insert_id) {
+                $this->session->set_flashdata('success', 'Teacher experience created successfully and insert id is: ' . $insert_id);
+                redirect(('instructor_experience_admin/' . $this->table_teacher_id));
             } else {
-                $teacher_id = $this->input->post('teacher_id');
-                $this->teacher_id = $teacher_id;
-                // Prepare data for insertion
-                $data = [
-                    'teacher_id' => $this->input->post('teacher_id'),
-                    'position' => $this->input->post('position'),
-                    'career_break' => $this->input->post('career_break'),
-                    'break_location' => $this->input->post('break_location'),
-                    'break_start_date' => $this->input->post('break_start_date'),
-                    'break_end_date' => $this->input->post('break_end_date'),
-                    'break_description' => $this->input->post('break_description'),
-                    'job_title' => $this->input->post('job_title'),
-                    'employment_type' => $this->input->post('employment_type'),
-                    'company' => $this->input->post('company'),
-                    'job_start_date' => $this->input->post('job_start_date'),
-                    'job_end_date' => $this->input->post('job_end_date'),
-                    'location' => $this->input->post('location'),
-                    'location_type' => $this->input->post('location_type'),
-                    'description' => $this->input->post('description'),
-                    'profile_header' => $this->input->post('profile_header'),
-                    'how_find' => $this->input->post('how_find')
-                ];
-                $data['added_on'] = date();
-
-                $insert_id = $this->ExperienceModel->create($data);
-
-                if ($insert_id) {
-                    $this->session->set_flashdata('success', 'Teacher experience created successfully and insert id is: ' . $insert_id);
-                    redirect(base_url('admin/instructor_experience_admin/' . $teacher_id));
-                } else {
-                    $this->session->set_flashdata('error', 'Failed to create teacher experience: ' . $this->ExperienceModel->get_error());
-                    redirect(base_url('admin/instructor_experience_admin/' . $teacher_id));
-                }
+                $this->session->set_flashdata('error', 'Failed to create teacher experience: ' . $this->ExperienceModel->get_error());
+                redirect(('instructor_experience_admin/' . $this->table_teacher_id));
             }
+
 
 
         } catch (Exception $e) {
             $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
-            redirect(base_url('admin/instructor_experience_admin/' . $this->teacher_id));
+            redirect(('instructor_experience_admin/' . $this->table_teacher_id));
         }
     }
 
@@ -806,48 +933,43 @@ class AdminController extends CI_Controller
     {
         try {
             if (empty($id) || !is_numeric($id)) {
-                $this->session->set_flashdata('error', 'Valid ID is required');
-                redirect(base_url('admin/list'));
+                $this->session->set_flashdata('error', 'Some error occured');
+                redirect(base_url('view_teachers'));
             } else {
-                // Check if record exists
-                $existing = $this->ExperienceModel->read($id);
-                if (!$existing) {
-                    $this->session->set_flashdata('error', 'Teacher experience not found');
-                    redirect(base_url('admin/list'));
+
+                // Prepare update data
+                $data = [
+                    'position' => $this->input->post('position'),
+                    'career_break' => $this->input->post('career_break'),
+                    'break_location' => $this->input->post('break_location'),
+                    'break_start_date' => $this->input->post('break_start_date'),
+                    'break_end_date' => $this->input->post('break_end_date'),
+                    'break_description' => $this->input->post('break_description'),
+                    'job_title' => $this->input->post('job_title'),
+                    'employment_type' => $this->input->post('employment_type'),
+                    'company' => $this->input->post('company'),
+                    'job_start_date' => $this->input->post('job_start_date'),
+                    'job_end_date' => $this->input->post('job_end_date'),
+                    'location' => $this->input->post('location'),
+                    'location_type' => $this->input->post('location_type'),
+                    'description' => $this->input->post('description'),
+                    'profile_header' => $this->input->post('profile_header'),
+                    'how_find' => $this->input->post('how_find')
+                ];
+
+                // Remove empty values to avoid overwriting with nulls
+                $data = array_filter($data, function ($value) {
+                    return $value !== null && $value !== '';
+                });
+
+                if ($this->ExperienceModel->update($id, $data)) {
+                    $this->session->set_flashdata('success', 'Teacher experience updated successfully');
+                    redirect(base_url('instructor_experience_admin/' . $this->table_teacher_id));
                 } else {
-                    // Prepare update data
-                    $data = [
-                        'position' => $this->input->post('position'),
-                        'career_break' => $this->input->post('career_break'),
-                        'break_location' => $this->input->post('break_location'),
-                        'break_start_date' => $this->input->post('break_start_date'),
-                        'break_end_date' => $this->input->post('break_end_date'),
-                        'break_description' => $this->input->post('break_description'),
-                        'job_title' => $this->input->post('job_title'),
-                        'employment_type' => $this->input->post('employment_type'),
-                        'company' => $this->input->post('company'),
-                        'job_start_date' => $this->input->post('job_start_date'),
-                        'job_end_date' => $this->input->post('job_end_date'),
-                        'location' => $this->input->post('location'),
-                        'location_type' => $this->input->post('location_type'),
-                        'description' => $this->input->post('description'),
-                        'profile_header' => $this->input->post('profile_header'),
-                        'how_find' => $this->input->post('how_find')
-                    ];
-
-                    // Remove empty values to avoid overwriting with nulls
-                    $data = array_filter($data, function ($value) {
-                        return $value !== null && $value !== '';
-                    });
-
-                    if ($this->ExperienceModel->update($id, $data)) {
-                        $this->session->set_flashdata('success', 'Teacher experience updated successfully');
-                        redirect(base_url('admin/view/' . $id));
-                    } else {
-                        $this->session->set_flashdata('error', 'Failed to update teacher experience: ' . $this->ExperienceModel->get_error());
-                        redirect(base_url('admin/edit/' . $id));
-                    }
+                    $this->session->set_flashdata('error', 'Failed to update teacher experience: ' . $this->ExperienceModel->get_error());
+                    redirect(base_url('admin/edit/' . $id));
                 }
+
             }
 
         } catch (Exception $e) {
@@ -1187,7 +1309,7 @@ class AdminController extends CI_Controller
         $done_at = $this->input->post('done_at');
 
         $success_count = 0;
-        $skill_count= count($skills_array);
+        $skill_count = count($skills_array);
         foreach ($skills_array as $skill) {
             $skill = trim($skill);
             if (!empty($skill)) {
@@ -1205,11 +1327,11 @@ class AdminController extends CI_Controller
 
         if (($success_count > 0) == $skill_count) {
             $this->session->set_flashdata('success', $success_count . ' skill(s) added successfully!');
-            redirect(base_url('view_instructor_admin/'. $table_teacher_id));
+            redirect(base_url('view_instructor_admin/' . $table_teacher_id));
         } else {
             $this->session->set_flashdata('error', 'Failed to add skill!');
             $data['title'] = 'Add New Skill';
-           redirect(base_url('view_instructor_admin/'. $table_teacher_id));
+            redirect(base_url('view_instructor_admin/' . $table_teacher_id));
         }
 
     }

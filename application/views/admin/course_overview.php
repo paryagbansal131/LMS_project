@@ -28,6 +28,8 @@ include "header.php";
             </div>
             <!-- end page title -->
 
+
+
             <div class="row">
                 <div class="col-lg-12">
                     <div class="card">
@@ -37,28 +39,30 @@ include "header.php";
                                     <div class="product-img-slider sticky-side-div">
                                         <div class="swiper product-thumbnail-slider p-2 rounded bg-light">
                                             <div class="swiper-wrapper">
-                                                <div class="swiper-slide">
-                                                    <img src="<?= base_url() ?>assets/images/products/img-8.png" alt=""
-                                                        class="img-fluid d-block" />
-                                                </div>
-                                                <div class="swiper-slide">
-                                                    <img src="<?= base_url() ?>assets/images/products/img-6.png" alt=""
-                                                        class="img-fluid d-block" />
-                                                </div>
-                                                <div class="swiper-slide">
-                                                    <img src="<?= base_url() ?>assets/images/products/img-1.png" alt=""
-                                                        class="img-fluid d-block" />
-                                                </div>
-                                                <div class="swiper-slide">
-                                                    <img src="<?= base_url() ?>assets/images/products/img-8.png" alt=""
-                                                        class="img-fluid d-block" />
-                                                </div>
+                                                <?php if (!empty($course_data->thumbnail_img)): ?>
+                                                    <div class="swiper-slide">
+                                                        <img src="<?= base_url('uploads/thumbnails/' . $course_data->thumbnail_img) ?>"
+                                                            alt="<?= htmlspecialchars($course_data->title) ?>"
+                                                            class="img-fluid d-block" />
+                                                    </div>
+                                                <?php else: ?>
+                                                    <div class="swiper-slide">
+                                                        <img src="<?= base_url() ?>assets/images/courses/default-course.png"
+                                                            alt="Default Course Image" class="img-fluid d-block" />
+                                                    </div>
+                                                <?php endif; ?>
+
+                                                <!-- Additional course images if available -->
+                                                <?php if (!empty($course_images)): ?>
+                                                    <?php foreach ($course_images as $image): ?>
+                                                        <div class="swiper-slide">
+                                                            <img src="<?= base_url('uploads/courses/' . $image) ?>"
+                                                                alt="Course Image" class="img-fluid d-block" />
+                                                        </div>
+                                                    <?php endforeach; ?>
+                                                <?php endif; ?>
                                             </div>
-                                            <!-- <div class="swiper-button-next"></div>
-                                            <div class="swiper-button-prev"></div> -->
                                         </div>
-                                        <!-- end swiper thumbnail slide -->
-                                        
                                     </div>
                                 </div>
                                 <!-- end col -->
@@ -67,38 +71,78 @@ include "header.php";
                                     <div class="mt-xl-0 mt-5">
                                         <div class="d-flex">
                                             <div class="flex-grow-1">
-                                                <h4>Full Sleeve Sweatshirt for Men (Pink)</h4>
+                                                <h4><?= htmlspecialchars($course_data->title) ?></h4>
                                                 <div class="hstack gap-3 flex-wrap">
-                                                    <div><a href="#" class="text-primary d-block">Tommy Hilfiger</a>
+                                                    <div>
+                                                        <span class="text-primary fw-medium">
+                                                            <?= !empty($course_data->by_instructor) ? htmlspecialchars($course_data->by_instructor) : 'N/A' ?>
+                                                        </span>
                                                     </div>
                                                     <div class="vr"></div>
-                                                    <div class="text-muted">Seller : <span
-                                                            class="text-body fw-medium">Zoetic Fashion</span></div>
+                                                    <div class="text-muted">
+                                                        Category: <span class="text-body fw-medium">
+                                                            <?= !empty($course_data->in_category) ? htmlspecialchars($course_data->in_category) : 'General' ?>
+                                                        </span>
+                                                    </div>
                                                     <div class="vr"></div>
-                                                    <div class="text-muted">Published : <span
-                                                            class="text-body fw-medium">26 Mar, 2021</span></div>
+                                                    <div class="text-muted">
+                                                        Created: <span class="text-body fw-medium">
+                                                            <?= !empty($course_data->created_at) ? date('d M, Y', strtotime($course_data->created_at)) : 'N/A' ?>
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="flex-shrink-0">
                                                 <div>
-                                                    <a href="<?= base_url() ?>edit_courses_admin" class="btn btn-light"
-                                                        data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i
-                                                            class="ri-pencil-fill align-bottom"></i></a>
+                                                    <a href="<?= base_url('CourseController/edit/' . $course_data->id) ?>"
+                                                        class="btn btn-light" data-bs-toggle="tooltip"
+                                                        data-bs-placement="top" title="Edit Course">
+                                                        <i class="ri-pencil-fill align-bottom"></i>
+                                                    </a>
+                                                    <a href="<?= base_url('add_topic_admin/'.$course_data->id) ?>"
+                                                        class="btn btn-light" data-bs-toggle="tooltip"
+                                                        data-bs-placement="top" title="Add learning Material">
+                                                        <i class=" ri-attachment-line align-bottom"></i>
+                                                    </a>
+                                                    <!-- <a href="< ?= base_url('CourseController/add_material/' . $course_data->id) ?>"
+                                                        class="btn btn-light" data-bs-toggle="tooltip"
+                                                        data-bs-placement="top" title="Add learning Material">
+                                                        <i class=" ri-attachment-line align-bottom"></i>
+                                                    </a> -->
                                                 </div>
                                             </div>
                                         </div>
 
+                                        <!-- Rating Section -->
                                         <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
                                             <div class="text-muted fs-16">
-                                                <span class="mdi mdi-star text-warning"></span>
-                                                <span class="mdi mdi-star text-warning"></span>
-                                                <span class="mdi mdi-star text-warning"></span>
-                                                <span class="mdi mdi-star text-warning"></span>
-                                                <span class="mdi mdi-star text-warning"></span>
+                                                <?php
+                                                $rating = !empty($course_data->rating) ? floatval($course_data->rating) : 0;
+                                                $full_stars = floor($rating);
+                                                $half_star = ($rating - $full_stars) >= 0.5 ? 1 : 0;
+                                                $empty_stars = 5 - $full_stars - $half_star;
+
+                                                // Display full stars
+                                                for ($i = 0; $i < $full_stars; $i++): ?>
+                                                    <span class="mdi mdi-star text-warning"></span>
+                                                <?php endfor; ?>
+
+                                                <?php if ($half_star): ?>
+                                                    <span class="mdi mdi-star-half text-warning"></span>
+                                                <?php endif; ?>
+
+                                                <?php for ($i = 0; $i < $empty_stars; $i++): ?>
+                                                    <span class="mdi mdi-star-outline text-muted"></span>
+                                                <?php endfor; ?>
                                             </div>
-                                            <div class="text-muted">( 5.50k Customer Review )</div>
+                                            <div class="text-muted">
+                                                (<?= number_format($rating, 1) ?> -
+                                                <?= !empty($total_reviews) ? number_format($total_reviews) : '0' ?>
+                                                Reviews)
+                                            </div>
                                         </div>
 
+                                        <!-- Course Statistics -->
                                         <div class="row mt-4">
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="p-2 border border-dashed rounded">
@@ -110,59 +154,87 @@ include "header.php";
                                                             </div>
                                                         </div>
                                                         <div class="flex-grow-1">
-                                                            <p class="text-muted mb-1">Price :</p>
-                                                            <h5 class="mb-0">$120.40</h5>
+                                                            <p class="text-muted mb-1">Price:</p>
+                                                            <h5 class="mb-0">
+                                                                <?php
+                                                                $selling_price = !empty($course_data->selling_price) ? floatval($course_data->selling_price) : 0;
+                                                                $actual_price = !empty($course_data->actual_price) ? floatval($course_data->actual_price) : 0;
+                                                                ?>
+                                                                <?php if ($selling_price > 0): ?>
+                                                                    $<?= number_format($selling_price, 2) ?>
+                                                                    <?php if ($actual_price > 0 && $actual_price != $selling_price): ?>
+                                                                        <small
+                                                                            class="text-muted text-decoration-line-through ms-1">
+                                                                            $<?= number_format($actual_price, 2) ?>
+                                                                        </small>
+                                                                    <?php endif; ?>
+                                                                <?php else: ?>
+                                                                    <span class="text-success">Free</span>
+                                                                <?php endif; ?>
+                                                            </h5>
                                                         </div>
+                                                        <!-- this is from claud from 12:06 am 10-6-25 and rb38__ email id -->
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- end col -->
+
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="p-2 border border-dashed rounded">
                                                     <div class="d-flex align-items-center">
                                                         <div class="avatar-sm me-2">
                                                             <div
                                                                 class="avatar-title rounded bg-transparent text-info fs-24">
-                                                                <i class="ri-file-copy-2-fill"></i>
+                                                                <i class="ri-user-line"></i>
                                                             </div>
                                                         </div>
                                                         <div class="flex-grow-1">
-                                                            <p class="text-muted mb-1">No. of Orders :</p>
-                                                            <h5 class="mb-0">2,234</h5>
+                                                            <p class="text-muted mb-1">Enrollments:</p>
+                                                            <h5 class="mb-0">
+                                                                <h5 class="mb-0">
+                                                                    <?= number_format(intval($enrollment_count ?? 0)) ?>
+                                                                </h5>
+                                                            </h5>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- end col -->
+
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="p-2 border border-dashed rounded">
                                                     <div class="d-flex align-items-center">
                                                         <div class="avatar-sm me-2">
                                                             <div
                                                                 class="avatar-title rounded bg-transparent text-info fs-24">
-                                                                <i class="ri-stack-fill"></i>
+                                                                <i class="ri-play-circle-line"></i>
                                                             </div>
                                                         </div>
                                                         <div class="flex-grow-1">
-                                                            <p class="text-muted mb-1">Available Stocks :</p>
-                                                            <h5 class="mb-0">1,230</h5>
+                                                            <p class="text-muted mb-1">Total Lessons:</p>
+                                                            <h5 class="mb-0">
+                                                                <?= !empty($course_data->total_lessons) ? $course_data->total_lessons : '0' ?>
+                                                            </h5>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- end col -->
+
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="p-2 border border-dashed rounded">
                                                     <div class="d-flex align-items-center">
                                                         <div class="avatar-sm me-2">
                                                             <div
                                                                 class="avatar-title rounded bg-transparent text-info fs-24">
-                                                                <i class="ri-inbox-archive-fill"></i>
+                                                                <i class="ri-calendar-line"></i>
                                                             </div>
                                                         </div>
                                                         <div class="flex-grow-1">
-                                                            <p class="text-muted mb-1">Total Revenue :</p>
-                                                            <h5 class="mb-0">$60,645</h5>
+                                                            <p class="text-muted mb-1">Last Updated:</p>
+                                                            <h5 class="mb-0 fs-13">
+                                                                <?= !empty($course_data->last_updated) ? date('M d, Y', strtotime($course_data->last_updated)) : 'N/A' ?>
+                                                            </h5>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -170,113 +242,62 @@ include "header.php";
                                             <!-- end col -->
                                         </div>
 
+                                        <!-- Course Status and Details -->
                                         <div class="row">
                                             <div class="col-xl-6">
-                                                <div class=" mt-4">
-                                                    <h5 class="fs-14">Sizes :</h5>
-                                                    <div class="d-flex flex-wrap gap-2">
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="Out of Stock">
-                                                            <input type="radio" class="btn-check"
-                                                                name="productsize-radio" id="productsize-radio1"
-                                                                disabled>
-                                                            <label
-                                                                class="btn btn-soft-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                                                for="productsize-radio1">S</label>
-                                                        </div>
+                                                <div class="mt-4">
+                                                    <h5 class="fs-14">Course Status:</h5>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <?php
+                                                        $status = !empty($course_data->status) ? $course_data->status : 'inactive';
+                                                        $status_class = '';
+                                                        $status_text = '';
 
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="04 Items Available">
-                                                            <input type="radio" class="btn-check"
-                                                                name="productsize-radio" id="productsize-radio2">
-                                                            <label
-                                                                class="btn btn-soft-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                                                for="productsize-radio2">M</label>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="06 Items Available">
-                                                            <input type="radio" class="btn-check"
-                                                                name="productsize-radio" id="productsize-radio3">
-                                                            <label
-                                                                class="btn btn-soft-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                                                for="productsize-radio3">L</label>
-                                                        </div>
-
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="Out of Stock">
-                                                            <input type="radio" class="btn-check"
-                                                                name="productsize-radio" id="productsize-radio4"
-                                                                disabled>
-                                                            <label
-                                                                class="btn btn-soft-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-                                                                for="productsize-radio4">XL</label>
-                                                        </div>
+                                                        switch (strtolower($status)) {
+                                                            case 'active':
+                                                                $status_class = 'bg-success';
+                                                                $status_text = 'Active';
+                                                                break;
+                                                            case 'inactive':
+                                                                $status_class = 'bg-warning';
+                                                                $status_text = 'Inactive';
+                                                                break;
+                                                            case 'draft':
+                                                                $status_class = 'bg-secondary';
+                                                                $status_text = 'Draft';
+                                                                break;
+                                                            default:
+                                                                $status_class = 'bg-secondary';
+                                                                $status_text = ucfirst($status);
+                                                        }
+                                                        ?>
+                                                        <span
+                                                            class="badge <?= $status_class ?>"><?= $status_text ?></span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <!-- end col -->
 
                                             <div class="col-xl-6">
-                                                <div class=" mt-4">
-                                                    <h5 class="fs-14">Colors :</h5>
-                                                    <div class="d-flex flex-wrap gap-2">
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="Out of Stock">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-primary"
-                                                                disabled>
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="03 Items Available">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-secondary">
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="03 Items Available">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-success">
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="02 Items Available">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-info">
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="01 Items Available">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-warning">
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="04 Items Available">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-danger">
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="03 Items Available">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-light">
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div data-bs-toggle="tooltip" data-bs-trigger="hover"
-                                                            data-bs-placement="top" title="04 Items Available">
-                                                            <button type="button"
-                                                                class="btn avatar-xs p-0 d-flex align-items-center justify-content-center border rounded-circle fs-20 text-body">
-                                                                <i class="ri-checkbox-blank-circle-fill"></i>
-                                                            </button>
-                                                        </div>
+                                                <div class="mt-4">
+                                                    <h5 class="fs-14">Keywords:</h5>
+                                                    <div class="d-flex flex-wrap gap-1">
+                                                        <?php if (!empty($course_data->keywords)): ?>
+                                                            <?php
+                                                            $keywords = explode(',', $course_data->keywords);
+                                                            foreach ($keywords as $keyword):
+                                                                $keyword = trim($keyword);
+                                                                if (!empty($keyword)):
+                                                                    ?>
+                                                                    <span
+                                                                        class="badge bg-light text-dark"><?= htmlspecialchars($keyword) ?></span>
+                                                                    <?php
+                                                                endif;
+                                                            endforeach;
+                                                            ?>
+                                                        <?php else: ?>
+                                                            <span class="text-muted">No keywords specified</span>
+                                                        <?php endif; ?>
                                                     </div>
                                                 </div>
                                             </div>
@@ -284,438 +305,241 @@ include "header.php";
                                         </div>
                                         <!-- end row -->
 
+                                        <!-- Course Description -->
                                         <div class="mt-4 text-muted">
-                                            <h5 class="fs-14">Description :</h5>
-                                            <p>Tommy Hilfiger men striped pink sweatshirt. Crafted with cotton. Material
-                                                composition is 100% organic cotton. This is one of the world’s leading
-                                                designer lifestyle brands and is internationally recognized for
-                                                celebrating the essence of classic American cool style, featuring preppy
-                                                with a twist designs.</p>
+                                            <h5 class="fs-14">Description:</h5>
+                                            <p><?= !empty($course_data->about_course) ? nl2br(htmlspecialchars($course_data->about_course)) : 'No description available.' ?>
+                                            </p>
                                         </div>
 
+                                        <!-- Course Features -->
                                         <div class="row">
                                             <div class="col-sm-6">
                                                 <div class="mt-3">
-                                                    <h5 class="fs-14">Features :</h5>
-                                                    <ul class="list-unstyled">
-                                                        <li class="py-1"><i
-                                                                class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                            Full Sleeve</li>
-                                                        <li class="py-1"><i
-                                                                class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                            Cotton</li>
-                                                        <li class="py-1"><i
-                                                                class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                            All Sizes available</li>
-                                                        <li class="py-1"><i
-                                                                class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                            4 Different Color</li>
-                                                    </ul>
+                                                    <h5 class="fs-14">What You'll Learn:</h5>
+                                                    <div class="learnings-content">
+                                                        <?php if (!empty($course_data->learnings)): ?>
+                                                            <?php
+                                                            $learnings = explode("\n", $course_data->learnings);
+                                                            echo '<ul class="list-unstyled">';
+                                                            foreach ($learnings as $learning):
+                                                                $learning = trim($learning);
+                                                                if (!empty($learning)):
+                                                                    ?>
+                                                                    <li class="py-1">
+                                                                        <i
+                                                                            class="mdi mdi-check-circle me-1 text-success align-middle"></i>
+                                                                        <?= htmlspecialchars($learning) ?>
+                                                                    </li>
+                                                                    <?php
+                                                                endif;
+                                                            endforeach;
+                                                            echo '</ul>';
+                                                            ?>
+                                                        <?php else: ?>
+                                                            <p class="text-muted">Learning outcomes not specified.</p>
+                                                        <?php endif; ?>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-sm-6">
                                                 <div class="mt-3">
-                                                    <h5 class="fs-14">Services :</h5>
-                                                    <ul class="list-unstyled product-desc-list">
-                                                        <li class="py-1">10 Days Replacement</li>
-                                                        <li class="py-1">Cash on Delivery available</li>
-                                                    </ul>
+                                                    <h5 class="fs-14">Requirements:</h5>
+                                                    <div class="requirements-content">
+                                                        <?php if (!empty($course_data->requirements)): ?>
+                                                            <?php
+                                                            $requirements = explode("\n", $course_data->requirements);
+                                                            echo '<ul class="list-unstyled">';
+                                                            foreach ($requirements as $requirement):
+                                                                $requirement = trim($requirement);
+                                                                if (!empty($requirement)):
+                                                                    ?>
+                                                                    <li class="py-1">
+                                                                        <i
+                                                                            class="mdi mdi-arrow-right me-1 text-primary align-middle"></i>
+                                                                        <?= htmlspecialchars($requirement) ?>
+                                                                    </li>
+                                                                    <?php
+                                                                endif;
+                                                            endforeach;
+                                                            echo '</ul>';
+                                                            ?>
+                                                        <?php else: ?>
+                                                            <p class="text-muted">No specific requirements.</p>
+                                                        <?php endif; ?>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
 
-
+                                        <!-- Course Content Tabs -->
                                         <div class="product-content mt-5">
-                                            <h5 class="fs-14 mb-3">Product Description :</h5>
+                                            <h5 class="fs-14 mb-3">Course Details:</h5>
                                             <nav>
                                                 <ul class="nav nav-tabs nav-tabs-custom nav-success" id="nav-tab"
                                                     role="tablist">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active" id="nav-speci-tab"
-                                                            data-bs-toggle="tab" href="#nav-speci" role="tab"
-                                                            aria-controls="nav-speci"
-                                                            aria-selected="true">Specification</a>
+                                                        <a class="nav-link active" id="nav-content-tab"
+                                                            data-bs-toggle="tab" href="#nav-content" role="tab"
+                                                            aria-controls="nav-content" aria-selected="true">Content</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link" id="nav-detail-tab" data-bs-toggle="tab"
-                                                            href="#nav-detail" role="tab" aria-controls="nav-detail"
-                                                            aria-selected="false">Details</a>
+                                                        <a class="nav-link" id="nav-highlights-tab" data-bs-toggle="tab"
+                                                            href="#nav-highlights" role="tab"
+                                                            aria-controls="nav-highlights"
+                                                            aria-selected="false">Highlights</a>
                                                     </li>
+                                                    <?php if (!empty($course_data->course_trailer)): ?>
+                                                        <li class="nav-item">
+                                                            <a class="nav-link" id="nav-trailer-tab" data-bs-toggle="tab"
+                                                                href="#nav-trailer" role="tab" aria-controls="nav-trailer"
+                                                                aria-selected="false">Trailer</a>
+                                                        </li>
+                                                    <?php endif; ?>
                                                 </ul>
                                             </nav>
                                             <div class="tab-content border border-top-0 p-4" id="nav-tabContent">
-                                                <div class="tab-pane fade show active" id="nav-speci" role="tabpanel"
-                                                    aria-labelledby="nav-speci-tab">
-                                                    <div class="table-responsive">
-                                                        <table class="table mb-0">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <th scope="row" style="width: 200px;">Category</th>
-                                                                    <td>T-Shirt</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th scope="row">Brand</th>
-                                                                    <td>Tommy Hilfiger</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th scope="row">Color</th>
-                                                                    <td>Blue</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th scope="row">Material</th>
-                                                                    <td>Cotton</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th scope="row">Weight</th>
-                                                                    <td>140 Gram</td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
+                                                <div class="tab-pane fade show active" id="nav-content" role="tabpanel"
+                                                    aria-labelledby="nav-content-tab">
+                                                    <div class="course-content">
+                                                        <?php if (!empty($course_data->content)): ?>
+                                                            <?= nl2br(htmlspecialchars($course_data->content)) ?>
+                                                        <?php else: ?>
+                                                            <p class="text-muted">Course content details not available.</p>
+                                                        <?php endif; ?>
                                                     </div>
                                                 </div>
-                                                <div class="tab-pane fade" id="nav-detail" role="tabpanel"
-                                                    aria-labelledby="nav-detail-tab">
-                                                    <div>
-                                                        <h5 class="font-size-16 mb-3">Tommy Hilfiger Sweatshirt for Men
-                                                            (Pink)</h5>
-                                                        <p>Tommy Hilfiger men striped pink sweatshirt. Crafted with
-                                                            cotton. Material composition is 100% organic cotton. This is
-                                                            one of the world’s leading designer lifestyle brands and is
-                                                            internationally recognized for celebrating the essence of
-                                                            classic American cool style, featuring preppy with a twist
-                                                            designs.</p>
-                                                        <div>
-                                                            <p class="mb-2"><i
-                                                                    class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                                Machine Wash</p>
-                                                            <p class="mb-2"><i
-                                                                    class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                                Fit Type: Regular</p>
-                                                            <p class="mb-2"><i
-                                                                    class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                                100% Cotton</p>
-                                                            <p class="mb-0"><i
-                                                                    class="mdi mdi-circle-medium me-1 text-muted align-middle"></i>
-                                                                Long sleeve</p>
+                                                <div class="tab-pane fade" id="nav-highlights" role="tabpanel"
+                                                    aria-labelledby="nav-highlights-tab">
+                                                    <div class="course-highlights">
+                                                        <?php if (!empty($course_data->key_highlights)): ?>
+                                                            <?= nl2br(htmlspecialchars($course_data->key_highlights)) ?>
+                                                        <?php else: ?>
+                                                            <p class="text-muted">Course highlights not available.</p>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                                <?php if (!empty($course_data->course_trailer)): ?>
+                                                    <div class="tab-pane fade" id="nav-trailer" role="tabpanel"
+                                                        aria-labelledby="nav-trailer-tab">
+                                                        <div class="course-trailer">
+                                                            <div class="ratio ratio-16x9">
+                                                                <?php if (filter_var($course_data->course_trailer, FILTER_VALIDATE_URL)): ?>
+                                                                    <iframe
+                                                                        src="<?= htmlspecialchars($course_data->course_trailer) ?>"
+                                                                        allowfullscreen></iframe>
+                                                                <?php else: ?>
+                                                                    <video controls class="w-100">
+                                                                        <source
+                                                                            src="<?= base_url('uploads/trailers/' . $course_data->course_trailer) ?>"
+                                                                            type="video/mp4">
+                                                                        Your browser does not support the video tag.
+                                                                    </video>
+                                                                <?php endif; ?>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <!-- product-content -->
 
-                                        <div class="mt-5">
-                                            <div>
-                                                <h5 class="fs-14 mb-3">Ratings & Reviews</h5>
-                                            </div>
-                                            <div class="row gy-4 gx-0">
-                                                <div class="col-lg-4">
-                                                    <div>
-                                                        <div class="pb-3">
-                                                            <div class="bg-light px-3 py-2 rounded-2 mb-2">
-                                                                <div class="d-flex align-items-center">
-                                                                    <div class="flex-grow-1">
-                                                                        <div class="fs-16 align-middle text-warning">
-                                                                            <i class="ri-star-fill"></i>
-                                                                            <i class="ri-star-fill"></i>
-                                                                            <i class="ri-star-fill"></i>
-                                                                            <i class="ri-star-fill"></i>
-                                                                            <i class="ri-star-half-fill"></i>
+                                        <!-- Reviews Section -->
+                                        <?php if (!empty($course_reviews) && is_array($course_reviews)): ?>
+                                            <div class="mt-5">
+                                                <div>
+                                                    <h5 class="fs-14 mb-3">Ratings & Reviews</h5>
+                                                </div>
+                                                <div class="row gy-4 gx-0">
+                                                    <div class="col-lg-4">
+                                                        <div>
+                                                            <div class="pb-3">
+                                                                <div class="bg-light px-3 py-2 rounded-2 mb-2">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <div class="flex-grow-1">
+                                                                            <div class="fs-16 align-middle text-warning">
+                                                                                <?php for ($i = 0; $i < floor($rating); $i++): ?>
+                                                                                    <i class="ri-star-fill"></i>
+                                                                                <?php endfor; ?>
+                                                                                <?php if ($rating - floor($rating) >= 0.5): ?>
+                                                                                    <i class="ri-star-half-fill"></i>
+                                                                                <?php endif; ?>
+                                                                                <?php for ($i = 0; $i < (5 - ceil($rating)); $i++): ?>
+                                                                                    <i class="ri-star-line"></i>
+                                                                                <?php endfor; ?>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="flex-shrink-0">
-                                                                        <h6 class="mb-0">4.5 out of 5</h6>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="text-center">
-                                                                <div class="text-muted">Total <span
-                                                                        class="fw-medium">5.50k</span> reviews
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="mt-3">
-                                                            <div class="row align-items-center g-2">
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0">5 star</h6>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col">
-                                                                    <div class="p-2">
-                                                                        <div
-                                                                            class="progress animated-progress progress-sm">
-                                                                            <div class="progress-bar bg-success"
-                                                                                role="progressbar" style="width: 50.16%"
-                                                                                aria-valuenow="50.16" aria-valuemin="0"
-                                                                                aria-valuemax="100"></div>
+                                                                        <div class="flex-shrink-0">
+                                                                            <h6 class="mb-0">
+                                                                                <?= number_format($rating, 1) ?> out of 5
+                                                                            </h6>
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0 text-muted">2758</h6>
+                                                                <div class="text-center">
+                                                                    <div class="text-muted">
+                                                                        Total <span
+                                                                            class="fw-medium"><?= count($course_reviews) ?></span>
+                                                                        reviews
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <!-- end row -->
-
-                                                            <div class="row align-items-center g-2">
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0">4 star</h6>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col">
-                                                                    <div class="p-2">
-                                                                        <div
-                                                                            class="progress animated-progress progress-sm">
-                                                                            <div class="progress-bar bg-success"
-                                                                                role="progressbar" style="width: 19.32%"
-                                                                                aria-valuenow="19.32" aria-valuemin="0"
-                                                                                aria-valuemax="100"></div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0 text-muted">1063</h6>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <!-- end row -->
-
-                                                            <div class="row align-items-center g-2">
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0">3 star</h6>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col">
-                                                                    <div class="p-2">
-                                                                        <div
-                                                                            class="progress animated-progress progress-sm">
-                                                                            <div class="progress-bar bg-success"
-                                                                                role="progressbar" style="width: 18.12%"
-                                                                                aria-valuenow="18.12" aria-valuemin="0"
-                                                                                aria-valuemax="100"></div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0 text-muted">997</h6>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <!-- end row -->
-
-                                                            <div class="row align-items-center g-2">
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0">2 star</h6>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col">
-                                                                    <div class="p-2">
-                                                                        <div
-                                                                            class="progress animated-progress progress-sm">
-                                                                            <div class="progress-bar bg-warning"
-                                                                                role="progressbar" style="width: 7.42%"
-                                                                                aria-valuenow="7.42" aria-valuemin="0"
-                                                                                aria-valuemax="100"></div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0 text-muted">408</h6>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <!-- end row -->
-
-                                                            <div class="row align-items-center g-2">
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0">1 star</h6>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col">
-                                                                    <div class="p-2">
-                                                                        <div
-                                                                            class="progress animated-progress progress-sm">
-                                                                            <div class="progress-bar bg-danger"
-                                                                                role="progressbar" style="width: 4.98%"
-                                                                                aria-valuenow="4.98" aria-valuemin="0"
-                                                                                aria-valuemax="100"></div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-auto">
-                                                                    <div class="p-2">
-                                                                        <h6 class="mb-0 text-muted">274</h6>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <!-- end row -->
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <!-- end col -->
+                                                    <!-- end col -->
 
-                                                <div class="col-lg-8">
-                                                    <div class="ps-lg-4">
-                                                        <div class="d-flex flex-wrap align-items-start gap-3">
-                                                            <h5 class="fs-14">Reviews: </h5>
-                                                        </div>
+                                                    <div class="col-lg-8">
+                                                        <div class="ps-lg-4">
+                                                            <div class="d-flex flex-wrap align-items-start gap-3">
+                                                                <h5 class="fs-14">Recent Reviews:</h5>
+                                                            </div>
 
-                                                        <div class="me-lg-n3 pe-lg-4" data-simplebar
-                                                            style="max-height: 225px;">
-                                                            <ul class="list-unstyled mb-0">
-                                                                <li class="py-2">
-                                                                    <div class="border border-dashed rounded p-3">
-                                                                        <div class="d-flex align-items-start mb-3">
-                                                                            <div class="hstack gap-3">
-                                                                                <div
-                                                                                    class="badge rounded-pill bg-success mb-0">
-                                                                                    <i class="mdi mdi-star"></i> 4.2
+                                                            <div class="me-lg-n3 pe-lg-4" data-simplebar
+                                                                style="max-height: 300px;">
+                                                                <ul class="list-unstyled mb-0">
+                                                                    <?php foreach (array_slice($course_reviews, 0, 5) as $review): ?>
+                                                                        <li class="py-2">
+                                                                            <div class="border border-dashed rounded p-3">
+                                                                                <div class="d-flex align-items-start mb-3">
+                                                                                    <div class="hstack gap-3">
+                                                                                        <div
+                                                                                            class="badge rounded-pill bg-success mb-0">
+                                                                                            <i class="mdi mdi-star"></i>
+                                                                                            <?= !empty($review['rating']) ? number_format($review['rating'], 1) : '5.0' ?>
+                                                                                        </div>
+                                                                                        <div class="vr"></div>
+                                                                                        <div class="flex-grow-1">
+                                                                                            <p class="text-muted mb-0">
+                                                                                                <?= htmlspecialchars($review['comment']) ?>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                    </div>
                                                                                 </div>
-                                                                                <div class="vr"></div>
-                                                                                <div class="flex-grow-1">
-                                                                                    <p class="text-muted mb-0"> Superb
-                                                                                        sweatshirt. I loved it. It is
-                                                                                        for winter.</p>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-
-                                                                        <div class="d-flex flex-grow-1 gap-2 mb-3">
-                                                                            <a href="#" class="d-block">
-                                                                                <img src="<?= base_url() ?>assets/images/small/img-12.jpg"
-                                                                                    alt=""
-                                                                                    class="avatar-sm rounded object-fit-cover">
-                                                                            </a>
-                                                                            <a href="#" class="d-block">
-                                                                                <img src="<?= base_url() ?>assets/images/small/img-11.jpg"
-                                                                                    alt=""
-                                                                                    class="avatar-sm rounded object-fit-cover">
-                                                                            </a>
-                                                                            <a href="#" class="d-block">
-                                                                                <img src="<?= base_url() ?>assets/images/small/img-10.jpg"
-                                                                                    alt=""
-                                                                                    class="avatar-sm rounded object-fit-cover">
-                                                                            </a>
-                                                                        </div>
-
-                                                                        <div class="d-flex align-items-end">
-                                                                            <div class="flex-grow-1">
-                                                                                <h5 class="fs-14 mb-0">Henry</h5>
-                                                                            </div>
-
-                                                                            <div class="flex-shrink-0">
-                                                                                <p class="text-muted fs-13 mb-0">12 Jul,
-                                                                                    21</p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="py-2">
-                                                                    <div class="border border-dashed rounded p-3">
-                                                                        <div class="d-flex align-items-start mb-3">
-                                                                            <div class="hstack gap-3">
-                                                                                <div
-                                                                                    class="badge rounded-pill bg-success mb-0">
-                                                                                    <i class="mdi mdi-star"></i> 4.0
-                                                                                </div>
-                                                                                <div class="vr"></div>
-                                                                                <div class="flex-grow-1">
-                                                                                    <p class="text-muted mb-0"> Great at
-                                                                                        this price, Product quality and
-                                                                                        look is awesome.</p>
+                                                                                <div class="d-flex align-items-end">
+                                                                                    <div class="flex-grow-1">
+                                                                                        <h5 class="fs-14 mb-0">
+                                                                                            <?= htmlspecialchars($review['reviewer_name']) ?>
+                                                                                        </h5>
+                                                                                    </div>
+                                                                                    <div class="flex-shrink-0">
+                                                                                        <p class="text-muted fs-13 mb-0">
+                                                                                            <?= date('d M, Y', strtotime($review['created_at'])) ?>
+                                                                                        </p>
+                                                                                    </div>
                                                                                 </div>
                                                                             </div>
-                                                                        </div>
-                                                                        <div class="d-flex align-items-end">
-                                                                            <div class="flex-grow-1">
-                                                                                <h5 class="fs-14 mb-0">Nancy</h5>
-                                                                            </div>
-
-                                                                            <div class="flex-shrink-0">
-                                                                                <p class="text-muted fs-13 mb-0">06 Jul,
-                                                                                    21</p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-
-                                                                <li class="py-2">
-                                                                    <div class="border border-dashed rounded p-3">
-                                                                        <div class="d-flex align-items-start mb-3">
-                                                                            <div class="hstack gap-3">
-                                                                                <div
-                                                                                    class="badge rounded-pill bg-success mb-0">
-                                                                                    <i class="mdi mdi-star"></i> 4.2
-                                                                                </div>
-                                                                                <div class="vr"></div>
-                                                                                <div class="flex-grow-1">
-                                                                                    <p class="text-muted mb-0">Good
-                                                                                        product. I am so happy.</p>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="d-flex align-items-end">
-                                                                            <div class="flex-grow-1">
-                                                                                <h5 class="fs-14 mb-0">Joseph</h5>
-                                                                            </div>
-
-                                                                            <div class="flex-shrink-0">
-                                                                                <p class="text-muted fs-13 mb-0">06 Jul,
-                                                                                    21</p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-
-                                                                <li class="py-2">
-                                                                    <div class="border border-dashed rounded p-3">
-                                                                        <div class="d-flex align-items-start mb-3">
-                                                                            <div class="hstack gap-3">
-                                                                                <div
-                                                                                    class="badge rounded-pill bg-success mb-0">
-                                                                                    <i class="mdi mdi-star"></i> 4.1
-                                                                                </div>
-                                                                                <div class="vr"></div>
-                                                                                <div class="flex-grow-1">
-                                                                                    <p class="text-muted mb-0">Nice
-                                                                                        Product, Good Quality.</p>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="d-flex align-items-end">
-                                                                            <div class="flex-grow-1">
-                                                                                <h5 class="fs-14 mb-0">Jimmy</h5>
-                                                                            </div>
-
-                                                                            <div class="flex-shrink-0">
-                                                                                <p class="text-muted fs-13 mb-0">24 Jun,
-                                                                                    21</p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-
-                                                            </ul>
+                                                                        </li>
+                                                                    <?php endforeach; ?>
+                                                                </ul>
+                                                            </div>
                                                         </div>
                                                     </div>
+                                                    <!-- end col -->
                                                 </div>
-                                                <!-- end col -->
+                                                <!-- end Ratings & Reviews -->
                                             </div>
-                                            <!-- end Ratings & Reviews -->
-                                        </div>
-                                        <!-- end card body -->
+                                        <?php endif; ?>
+                                        <!-- end reviews section -->
                                     </div>
                                 </div>
                                 <!-- end col -->
@@ -728,6 +552,44 @@ include "header.php";
                 </div>
                 <!-- end col -->
             </div>
+
+            <!-- Additional CSS for better styling -->
+            <style>
+                .course-content img,
+                .course-highlights img {
+                    max-width: 100%;
+                    height: auto;
+                    border-radius: 8px;
+                    margin: 10px 0;
+                }
+
+                .learnings-content ul li,
+                .requirements-content ul li {
+                    margin-bottom: 8px;
+                    line-height: 1.5;
+                }
+
+                .badge {
+                    font-size: 0.75rem;
+                }
+
+                .course-trailer iframe,
+                .course-trailer video {
+                    border-radius: 8px;
+                }
+
+                .product-img-slider img {
+                    border-radius: 8px;
+                    object-fit: cover;
+                    height: 300px;
+                }
+
+                @media (max-width: 768px) {
+                    .product-img-slider img {
+                        height: 200px;
+                    }
+                }
+            </style>
             <!-- end row -->
 
         </div>

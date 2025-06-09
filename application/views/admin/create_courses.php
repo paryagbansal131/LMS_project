@@ -53,20 +53,20 @@
                                         placeholder="JQuery | HTML | AJAX | JavaScript | CSS" required>
                                 </div>
                                 
-                                <div class="mb-2 mt-1">
+                                <!-- <div class="mb-2 mt-1">
                                     <label for="course_rating" class="form-label">Rating</label>
                                     <input type="hidden" name="course_rating" id="course_rating" />
                                     <div dir="ltr" class="h-25 border border-2 border-opacity-10">
                                         <div id="rater-onhover" class="align-middle "></div>
                                         <span class="ratingnum badge bg-info align-middle ms-2"></span>
                                     </div>
-                                </div>
+                                </div> -->
                                 <!-- <div>
                                 <label for="total_lessons" class="form-label">Total Lessons</label>
                                 <input type="password" class="form-control" name="total_lessons" id="total_lessons"
                                     placeholder="11 lessons">
                             </div> -->
-                                <div class="mb-3">
+                                <div class="mb-3 mt-3">
                                     <label class="form-label" for="Course-thumbnail-img">Thumbnail Image</label>
                                     <input class="form-control" id="Course-thumbnail-img" type="file"
                                         name="thumbnail_img" accept="image/png, image/gif, image/jpeg">
@@ -77,12 +77,12 @@
                                 <div class="mb-3">
                                     <label class="form-label" for="what_youll_learn">What you'll learn</label>
                                     <textarea name="what_youll_learn" id="what_youll_learn" class="ckeditor" required>
-        <ul>
+        <!-- <ul>
             <li>Structure, Figma (Software), Prototype</li>
             <li>Four Dashboards: Ecommerce, Analytics, Course etc.</li>
             <li>Create calendar, chat and email app pages.</li>
             <li>Add authentication pages</li>
-        </ul>
+        </ul> -->
     </textarea>
                                 </div>
 
@@ -90,9 +90,8 @@
                                 <div class="mb-3">
                                     <label class="form-label" for="about_course">About this Course</label>
                                     <textarea name="about_course" id="about_course" class="ckeditor" required>
-        Hello there,
-        <p>The toolbar can be customized and it also supports callbacks like <code>oninit</code>, <code>onfocus</code>.</p>
-    </textarea>
+                                        
+                                    </textarea>
                                 </div>
 
 
@@ -129,8 +128,8 @@
                                         <div>
                                             <label for="datepicker-deadline-input" class="form-label">Ending
                                                 Date</label>
-                                            <input type="text" class="form-control" id="datepicker-deadline-input" required
-                                                name="ending_date" placeholder="Enter due date"
+                                            <input type="date" class="form-control" id="datepicker-deadline-input" required
+                                                name="ending_date" placeholder=""
                                                 data-provider="flatpickr">
                                         </div>
                                     </div>
@@ -150,15 +149,15 @@
                                 <div>
                                     <label for="choices-text-input" class="form-label">Selling</label>
                                     <input class="form-control" id="choices-text-input" name="selling_price" required
-                                        data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
+                                        data-choices-limit="Required Limit" placeholder="Enter the selling price" type="text"
                                         value="RS 2500" />
                                 </div>
 
                                 <div>
                                     <label for="choices-text-input" class="form-label">Cost</label>
                                     <input class="form-control" id="choices-text-input" name="cost" required
-                                        data-choices-limit="Required Limit" placeholder="Enter Skills" type="text"
-                                        value="RS 5339" />
+                                        data-choices-limit="Required Limit" placeholder="Enter your cost" type="text"
+                                        value="RS 1339" />
                                 </div>
                             </div>
                             <!-- end card body -->

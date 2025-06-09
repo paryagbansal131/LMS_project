@@ -10,117 +10,6 @@ class CourseController extends CI_Controller
         parent::__construct();
         $this->load->model('CourseModel');
     }
-    /*
-       // CREATE
-       public function create()
-       {
-           if ($this->input->post('add_course')) {
-               $thumbnail = '';
-               if (!empty($_FILES['thumbnail_img']['name'])) {
-                   $config['upload_path']   = './uploads/thumbnails/';
-                   $config['allowed_types'] = 'jpg|jpeg|png|webp';
-                   $config['file_name']     = time() . '_' . $_FILES['thumbnail_img']['name'];
-                   $this->upload->initialize($config);
-
-                   if ($this->upload->do_upload('thumbnail_img')) {
-                       $uploadData = $this->upload->data();
-                       $thumbnail = $uploadData['file_name'];
-                   } else {
-                       $this->session->set_flashdata('error', $this->upload->display_errors());
-                       redirect('courses_admin');
-                   }
-               }
-
-               $data = array(
-                   'title' => $this->input->post('title'),
-                   'keywords' => $this->input->post('keywords'),
-                   'rating' => $this->input->post('rating'),
-                   'total_lessons' => $this->input->post('total_lessons'),
-                   'last_updated' => $this->input->post('last_updated'),
-                   'by_instructor' => $this->input->post('by_instructor'),
-                   'in_category' => $this->input->post('in_category'),
-                   'requirements' => $this->input->post('requirements'),
-                   'learnings' => $this->input->post('learnings'),
-                   'about_course' => $this->input->post('about_course'),
-                   'Content' => $this->input->post('Content'),
-                   'selling_price' => $this->input->post('selling_price'),
-                   'actual_price' => $this->input->post('actual_price'),
-                   'course_trailer' => $this->input->post('course_trailer'),
-                   'key_highlights' => $this->input->post('key_highlights'),
-                   'thumbnail_img' => $thumbnail
-               );
-
-               $this->CourseModel->insert_course($data);
-               $this->session->set_flashdata('success', 'Course added successfully.');
-               redirect('courses_admin');
-           } else {
-               $this->load->view('create_courses_admin');
-           }
-       }
-
-       // READ
-       public function list()
-       {
-           $data['courses'] = $this->CourseModel->get_all_courses();
-           $this->load->view('courses_admin', $data);
-       }
-
-       // UPDATE
-       public function edit($id)
-       {
-           $data['course'] = $this->CourseModel->get_course_by_id($id);
-
-           if ($this->input->post('update_course')) {
-               $thumbnail = $data['course']->thumbnail_img;
-               if (!empty($_FILES['thumbnail_img']['name'])) {
-                   $config['upload_path'] = './uploads/thumbnails/';
-                   $config['allowed_types'] = 'jpg|jpeg|png|webp';
-                   $config['file_name'] = time() . '_' . $_FILES['thumbnail_img']['name'];
-                   $this->upload->initialize($config);
-                   if ($this->upload->do_upload('thumbnail_img')) {
-                       $uploadData = $this->upload->data();
-                       $thumbnail = $uploadData['file_name'];
-                   }
-               }
-
-               $data = array(
-                   'title' => $this->input->post('title'),
-                   'keywords' => $this->input->post('keywords'),
-                   'rating' => $this->input->post('rating'),
-                   'total_lessons' => $this->input->post('total_lessons'),
-                   'last_updated' => $this->input->post('last_updated'),
-                   'by_instructor' => $this->input->post('by_instructor'),
-                   'in_category' => $this->input->post('in_category'),
-                   'requirements' => $this->input->post('requirements'),
-                   'learnings' => $this->input->post('learnings'),
-                   'about_course' => $this->input->post('about_course'),
-                   'Content' => $this->input->post('Content'),
-                   'selling_price' => $this->input->post('selling_price'),
-                   'actual_price' => $this->input->post('actual_price'),
-                   'course_trailer' => $this->input->post('course_trailer'),
-                   'key_highlights' => $this->input->post('key_highlights'),
-                   'thumbnail_img' => $thumbnail
-               );
-
-               $this->CourseModel->update_course($id, $data);
-               $this->session->set_flashdata('success', 'Course updated successfully.');
-               redirect('courses_admin');
-           }
-
-           $this->load->view('courses_admin', $data);
-       }
-
-       // DELETE
-       public function delete($id)
-       {
-           $this->CourseModel->delete_course($id);
-           $this->session->set_flashdata('success', 'Course deleted successfully.');
-           redirect('courses_admin');
-       }
-   } */
-
-
-    // Helper function to generate filename from title
     private function generate_filename_from_title($title, $extension)
     {
         // Remove special characters and convert to lowercase
@@ -265,111 +154,39 @@ class CourseController extends CI_Controller
         $this->load->view('admin/courses', $data);
     }
 
-    // UPDATE
-    // public function edit($id)
-    // {
-    //     $data['course'] = $this->CourseModel->get_course_by_id($id);
+    public function course_overview($course_id = null)
+    {
 
-    //     if ($this->input->post('update_course')) {
-    //         $thumbnail = $data['course']->thumbnail_img;
-    //         if (!empty($_FILES['thumbnail_img']['name'])) {
-    //             $title = $this->input->post('title');
-    //             $file_extension = pathinfo($_FILES['thumbnail_img']['name'], PATHINFO_EXTENSION);
+        // Validate course ID
+        if (empty($course_id) || !is_numeric($course_id)) {
+            show_error('Invalid course ID provided', 404);
+            return;
+        }
 
-    //             $config['upload_path'] = './uploads/thumbnails/';
-    //             $config['allowed_types'] = 'jpg|jpeg|png|webp';
-    //             $config['file_name'] = $this->generate_filename_from_title($title, $file_extension);
-    //             $this->upload->initialize($config);
+        // Load the course model
+        $this->load->model('CourseModel');
 
-    //             if ($this->upload->do_upload('thumbnail_img')) {
-    //                 $uploadData = $this->upload->data();
-    //                 $thumbnail = $uploadData['file_name'];
+        // Get course data
+        $course_data = $this->CourseModel->get_course_by_id($course_id);
 
-    //                 // Delete the old thumbnail file if it exists and is different
-    //                 if (
-    //                     !empty($data['course']->thumbnail_img) &&
-    //                     $data['course']->thumbnail_img !== $thumbnail &&
-    //                     file_exists('./uploads/thumbnails/' . $data['course']->thumbnail_img)
-    //                 ) {
-    //                     unlink('./uploads/thumbnails/' . $data['course']->thumbnail_img);
-    //                 }
-    //             }
-    //         }
+        if (empty($course_data)) {
+            show_error('Course not found', 404);
+            return;
+        }
 
-    //         // Handle key features for update
-    //         $key_features = $this->input->post('key_features');
-    //         $key_features_json = '';
-    //         if ($key_features && is_array($key_features)) {
-    //             $key_features_json = json_encode($key_features);
-    //         }
+        // Prepare data for the view
+        $data = array(
+            'course_data' => $course_data,
+            'enrollment_count' => 0, // Set default or get from database
+            'course_reviews' => array(), // Set default or get from database
+            'total_reviews' => 0,
+            'course_images' => array(), // Additional course images
+            'page_title' => 'Course Overview - ' . $course_data->title
+        );
 
-    //         $update_data = array(
-    //             // Form: name="title" -> DB: title
-    //             'title' => $this->input->post('title'),
+        $this->load->view('admin/course_overview', $data);
+    }
 
-    //             // Form: name="keywords" -> DB: keywords
-    //             'keywords' => $this->input->post('keywords'),
-
-    //             // Form: name="course_rating" -> DB: rating
-    //             'rating' => $this->input->post('course_rating'),
-
-    //             // Form: name="total_lessons" -> DB: total_lessons
-    //             'total_lessons' => $this->input->post('total_lessons'),
-
-    //             // Auto-update last_updated
-    //             'last_updated' => date('Y-m-d H:i:s'),
-
-    //             // Form: name="instructors" -> DB: by_instructor
-    //             'by_instructor' => $this->input->post('instructors'),
-
-    //             // Form: name="category" -> DB: in_category
-    //             'in_category' => $this->input->post('category'),
-
-    //             // Keep existing or empty
-    //             'requirements' => '',
-
-    //             // Form: name="what_youll_learn" -> DB: learnings
-    //             'learnings' => $this->input->post('what_youll_learn'),
-
-    //             // Form: name="about_course" -> DB: about_course
-    //             'about_course' => $this->input->post('about_course'),
-
-    //             // Keep existing or empty
-    //             'Content' => '',
-
-    //             // Form: name="selling_price" -> DB: selling_price
-    //             'selling_price' => $this->input->post('selling_price'),
-
-    //             // Form: name="cost" -> DB: actual_price
-    //             'actual_price' => $this->input->post('cost'),
-
-    //             // Form: name="reference_video_link" -> DB: course_trailer
-    //             'course_trailer' => $this->input->post('reference_video_link'),
-
-    //             // Keep existing or empty
-    //             'key_highlights' => '',
-
-    //             // Form: name="thumbnail_img" (file) -> DB: thumbnail_img
-    //             'thumbnail_img' => $thumbnail,
-
-    //             // Form: name="key_features[]" -> Store as JSON
-    //             'key_features' => $key_features_json,
-
-    //             // Form: name="status" -> DB: status
-    //             'status' => $this->input->post('status') ? $this->input->post('status') : 'active',
-
-    //             // Additional field from form
-    //             'ending_date' => $this->input->post('ending_date')
-    //         );
-
-    //         $this->CourseModel->update_course($id, $update_data);
-    //         $this->session->set_flashdata('success', 'Course updated successfully.');
-    //         redirect('courses_admin');
-    //     }
-
-    //     $this->load->view('edit_courses_admin', $data);
-    // }
-// UPDATE
     public function edit($id)
     {
         // Load required libraries
@@ -590,4 +407,150 @@ class CourseController extends CI_Controller
             }
         }
     }
+
+    public function add_topic($course_id = null)
+    {
+        $data['course'] = $this->CourseModel->get_course_by_id($course_id);
+        $data['topics'] = $this->CourseModel->get_topics_by_course_id($course_id);
+
+        if (isset($_POST['add_topic'])) {
+
+            $next_order = $this->CourseModel->get_next_topic_order($course_id);
+
+            $data = array(
+                'course_id' => $this->input->post('course_id'),
+                'topic_name' => $this->input->post('topic_name'),
+                'topic_order' => $next_order
+            );
+
+            // Insert the topic
+            $result = $this->CourseModel->insert_topic($data);
+
+            if ($result) {
+                $this->session->set_flashdata('success', 'Topic added successfully!');
+                // redirect((base_url().'add_topic_admin/'.$course_id));
+                redirect(base_url('add_topic_admin/' . $course_id));
+            } else {
+                $this->session->set_flashdata('error', 'Failed to add topic.');
+                // redirect("add_topic_admin/$course_id");
+                redirect(base_url('add_topic_admin/' . $course_id));
+
+            }
+        }
+
+        $this->load->view('admin/add_topics', $data);
+    }
+    public function delete_topic($topic_id = null)
+    {
+        if (!$this->CourseModel->topic_exists($topic_id)) {
+            $this->session->set_flashdata('error', 'Topic not found.');
+            redirect(base_url() . 'add_topic_admin');
+        }
+
+        $topic = $this->CourseModel->get_topic_by_id($topic_id);
+        $course_id = $topic->course_id;
+
+        if ($this->CourseModel->delete_topic($topic_id)) {
+            $this->session->set_flashdata('success', 'Topic deleted successfully.');
+            redirect(base_url() . 'add_topic_admin/' . $course_id);
+        } else {
+            $this->session->set_flashdata('error', 'Failed to delete topic.');
+            redirect(base_url() . 'add_topic_admin/' . $course_id);
+        }
+
+    }
+
+    public function add_material($course_id = null)
+    {
+        $data['course'] = $this->CourseModel->get_course_by_id($course_id);
+        $data['topic'] = $this->CourseModel->get_topic_by_id($course_id);
+        if (isset($_POST['add_material'])) {
+            $data = array(
+                'course_id' => $this->input->post('course_id'),
+                'topic_id' => $this->input->post('topic_id'),
+                'name_chapter' => $this->input->post('book_name'),
+                'material' => $this->input->post('book_material'),
+                'chapter_order' => $this->get_next_chapter_order($this->input->post('topic_id')),
+                'chapter_formatting' => $this->input->post('chapter_formatting'),
+                'custom_type' => $this->input->post('custom_tile'),
+                'availability' => $this->input->post('availablity_setting'),
+                'id_number' => $this->input->post('id_number'),
+            );
+
+          
+            $insert = $this->CourseController->insert_chapter($data);
+
+            if ($insert) {
+                $this->session->set_flashdata('success', 'Chapter added successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to add chapter.');
+            }
+
+            redirect('add_material_admin' . $data['topic_id']);
+        }
+        $this->load->view('admin/add_material', $data);
+    }
+    public function book_material($course_id = NULL)
+    {
+        $data['course'] = $this->CourseModel->get_course_by_id($course_id);
+        $data['topics'] = $this->CourseModel->get_topics_by_course_id($course_id);
+
+        // echo $course_data;
+        $this->load->view('admin/book_material', $data);
+    }
+
+    public function list_chapters($topic_id)
+    {
+        $this->load->model('CourseController');
+        $data['chapters'] = $this->CourseController->get_chapters_by_topic($topic_id);
+        $data['topic_id'] = $topic_id;
+        $this->load->view('admin/book_material', $data);
+    }
+
+    public function edit_chapter($id)
+    {
+        $this->load->model('CourseController');
+        $data['chapter'] = $this->CourseController->get_chapter_by_id($id);
+
+        if (isset($_POST['update_material'])) {
+            $update_data = array(
+                'name_chapter' => $this->input->post('book_name'),
+                'material' => $this->input->post('book_material'),
+                'chapter_formatting' => $this->input->post('chapter_formatting'),
+                'custom_type' => $this->input->post('custom_tile'),
+                'availability' => $this->input->post('availablity_setting'),
+                'id_number' => $this->input->post('id_number'),
+            );
+
+            $this->CourseController->update_chapter($id, $update_data);
+            $this->session->set_flashdata('success', 'Chapter updated successfully!');
+            redirect('list_chapters/' . $data['chapter']->topic_id);
+        }
+
+        $this->load->view('admin/add_material', $data);
+    }
+
+    public function delete_chapter($id)
+    {
+        $this->load->model('CourseController');
+        $chapter = $this->CourseController->get_chapter_by_id($id);
+        if ($chapter) {
+            $this->CourseController->delete_chapter($id);
+            $this->session->set_flashdata('success', 'Chapter deleted.');
+            redirect('list_chapters/' . $chapter->topic_id);
+        } else {
+            $this->session->set_flashdata('error', 'Chapter not found.');
+            redirect('add_topic_admin/2');
+        }
+    }
+
+    private function get_next_chapter_order($topic_id)
+    {
+        $this->db->select_max('chapter_order');
+        $this->db->where('topic_id', $topic_id);
+        $query = $this->db->get('chapter');
+        $max = $query->row()->chapter_order;
+        return ($max !== null) ? $max + 1 : 1;
+    }
+
 }

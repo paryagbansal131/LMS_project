@@ -5,6 +5,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class CourseModel extends CI_Model
 {
     private $table = 'courses';
+    private $table1 = 'topic';
 
     public function __construct()
     {
@@ -302,5 +303,130 @@ class CourseModel extends CI_Model
         $this->db->where_in('id', $ids);
         return $this->db->delete($this->table);
     }
+
+    public function insert_topic($data)
+    {
+        return $this->db->insert($this->table1, $data);
+    }
+    public function get_topics_by_course_id($course_id)
+    {
+        $this->db->select('*')->from($this->table1)->where('course_id', $course_id)->order_by('topic_order', 'ASC');
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+
+    // Get single topic by ID
+    public function get_topic_by_id($topic_id)
+    {
+        $this->db->select('*');
+        $this->db->from('topic');
+        $this->db->where('id', $topic_id);
+        $query = $this->db->get();
+        return $query->row();
+    }
+
+    // Get next topic order for a course
+    // public function get_next_topic_order($course_id) {
+    //     $this->db->select_max('topic_order');
+    //     $this->db->from('topic');
+    //     $this->db->where('course_id', $course_id);
+    //     $query = $this->db->get();
+    //     $result = $query->row();
+    //     return ($result->topic_order) ? ($result->topic_order + 1) : 1;
+    // }
+
+    // public function get_next_topic_order($course_id)
+    // {
+    //     $count = 0;
+    //     $this->db->where('course_id', $course_id);
+    //     $count = $this->db->count_all_results('topic');
+    //     return $count + 1;
+    // }
+    public function get_next_topic_order($course_id)
+    {
+        $this->db->select('COUNT(*) as total');
+        $this->db->from('topic');
+        $this->db->where('course_id', $course_id);
+        $query = $this->db->get();
+
+        if ($query->num_rows() > 0) {
+            return $query->row()->total + 1;
+        }
+        return 1;
+    }
+
+
+
+    // Delete topic and reorder remaining topics
+    public function delete_topic($topic_id)
+    {
+        // Get topic details before deletion
+        $topic = $this->get_topic_by_id($topic_id);
+        if (!$topic) {
+            return false;
+        }
+
+        $course_id = $topic->course_id;
+        $deleted_order = $topic->topic_order;
+
+        // Delete the topic
+        $this->db->where('id', $topic_id);
+        $delete_result = $this->db->delete('topic');
+
+        if ($delete_result) {
+            // Reorder remaining topics
+            $this->reorder_topics_after_deletion($course_id, $deleted_order);
+            return true;
+        }
+
+        return false;
+    }
+
+    // Reorder topics after deletion
+    private function reorder_topics_after_deletion($course_id, $deleted_order)
+    {
+        $this->db->set('topic_order', 'topic_order - 1', FALSE);
+        $this->db->where('course_id', $course_id);
+        $this->db->where('topic_order >', $deleted_order);
+        $this->db->update('topic');
+    }
+
+    // Check if topic exists
+    public function topic_exists($topic_id)
+    {
+        $this->db->where('id', $topic_id);
+        $query = $this->db->get('topic');
+        return $query->num_rows() > 0;
+    }
+
+// chapters
+     public function insert_chapter($data)
+    {
+        return $this->db->insert('chapters', $data);
+    }
+
+    public function get_chapters_by_topic($topic_id)
+    {
+        return $this->db->get_where('chapters', ['topic_id' => $topic_id])->result();
+    }
+
+    public function get_chapter_by_id($id)
+    {
+        return $this->db->get_where('chapters', ['id' => $id])->row();
+    }
+
+    public function update_chapter($id, $data)
+    {
+        $this->db->where('id', $id);
+        return $this->db->update('chapters', $data);
+    }
+
+    public function delete_chapter($id)
+    {
+        $this->db->where('id', $id);
+        return $this->db->delete('chapters');
+    }
+
 }
 ?>

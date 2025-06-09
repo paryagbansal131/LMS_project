@@ -7,6 +7,7 @@
 
     <div class="page-content">
         <div class="container-fluid">
+
             <div class="profile-foreground position-relative mx-n4 mt-n4">
                 <div class="profile-wid-bg">
                     <img src="<?= base_url() ?>assets/images/profile-bg.jpg" alt="" class="profile-wid-img" />
@@ -107,13 +108,13 @@
 
                         </div>
                         <?php if ($this->session->flashdata('success')): ?>
-                            <div class="alert alert-success">
+                            <div class="alert alert-success mt-4 mb-4">
                                 <?php echo $this->session->flashdata('success'); ?>
                             </div>
                         <?php endif; ?>
 
                         <?php if ($this->session->flashdata('error')): ?>
-                            <div class="alert alert-danger">
+                            <div class="alert alert-danger mt-4 mb-4">
                                 <?php echo $this->session->flashdata('error'); ?>
                             </div>
                         <?php endif; ?>
@@ -994,52 +995,55 @@
                                                 </div>
                                                 <!-- courses -->
                                             </div>
-                                           <?php if (!empty($skills)): ?>
-    <?php foreach ($skills as $skl): ?>
-        <div class="col-xxl-3 col-sm-6">
-            <div class="card profile-project-card shadow-none profile-project-warning">
-                <div class="card-body p-4">
-                    <div class="d-flex">
-                        <div class="flex-grow-1 text-muted overflow-hidden">
-                            <h5 class="fs-14 text-truncate">
-                                <a href="#" class="text-body"><?= htmlspecialchars($skl->skill) ?></a>
-                            </h5>
-                            <p class="text-muted text-truncate mb-0">Done From :
-                                <span class="fw-semibold text-body">
-                                    <?= $skl->done_at?>
-                                </span>
-                            </p>
-                        </div>
-                        <!-- <div class="flex-shrink-0 ms-2">
+                                            <?php if (!empty($skills)): ?>
+                                                <?php foreach ($skills as $skl): ?>
+                                                    <div class="col-xxl-3 col-sm-6">
+                                                        <div
+                                                            class="card profile-project-card shadow-none profile-project-warning">
+                                                            <div class="card-body p-4">
+                                                                <div class="d-flex">
+                                                                    <div class="flex-grow-1 text-muted overflow-hidden">
+                                                                        <h5 class="fs-14 text-truncate">
+                                                                            <a href="#"
+                                                                                class="text-body"><?= htmlspecialchars($skl->skill) ?></a>
+                                                                        </h5>
+                                                                        <p class="text-muted text-truncate mb-0">Done From :
+                                                                            <span class="fw-semibold text-body">
+                                                                                <?= $skl->done_at ?>
+                                                                            </span>
+                                                                        </p>
+                                                                    </div>
+                                                                    <!-- <div class="flex-shrink-0 ms-2">
                             <div class="badge bg-success-subtle text-success fs-10">Active</div>
                         </div> -->
-                    </div>
-                    
-                    <!-- Optional: Action buttons -->
-                    <div class="d-flex mt-3 gap-2">
-                        <a href="<?= base_url('admin/edit_skill/' . $skl->id) ?>"
-                            class="btn btn-sm btn-outline-primary">Edit</a>
-                        <a href="<?= base_url('admin/delete_skill/' . $skl->id) ?>"
-                            class="btn btn-sm btn-outline-danger"
-                            onclick="return confirm('Are you sure you want to delete this skill?')">Delete</a>
-                    </div>
-                </div>
-                <!-- end card body -->
-            </div>
-            <!-- end card -->
-        </div>
-    <?php endforeach; ?>
-    
-<!-- If no skills found -->
-<?php else: ?>
-    <div class="col-12">
-        <div class="text-center py-5">
-            <h5 class="text-muted">No skills found</h5>
-            <p class="text-muted mb-3">Start by adding some skills for your teachers.</p>
-            <a href="<?= base_url('admin/add_skill') ?>" class="btn btn-primary">Add Skill</a>
-        </div>
-    </div>
-<?php endif; ?>
+                                                                </div>
+
+                                                                <!-- Optional: Action buttons -->
+                                                                <div class="d-flex mt-3 gap-2">
+                                                                    <a href="<?= base_url('admin/edit_skill/' . $skl->id) ?>"
+                                                                        class="btn btn-sm btn-outline-primary">Edit</a>
+                                                                    <a href="<?= base_url('admin/delete_skill/' . $skl->id) ?>"
+                                                                        class="btn btn-sm btn-outline-danger"
+                                                                        onclick="return confirm('Are you sure you want to delete this skill?')">Delete</a>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end card body -->
+                                                        </div>
+                                                        <!-- end card -->
+                                                    </div>
+                                                <?php endforeach; ?>
+
+                                                <!-- If no skills found -->
+                                            <?php else: ?>
+                                                <div class="col-12">
+                                                    <div class="text-center py-5">
+                                                        <h5 class="text-muted">No skills found</h5>
+                                                        <p class="text-muted mb-3">Start by adding some skills for your
+                                                            teachers.</p>
+
+                                                    </div>
+                                                </div>
+                                            <?php endif; ?>
 
 
                                             <!--end col-->
@@ -1880,6 +1884,5 @@
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
 
-
-
+    
     <?php include "footer.php"; ?>

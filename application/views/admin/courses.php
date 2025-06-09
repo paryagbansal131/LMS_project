@@ -113,7 +113,7 @@ include "header.php";
                                             </div>
                                             <div class="flex-grow-1">
                                                 <h5 class="mb-1 fs-16">
-                                                    <a href="<?= base_url('CourseController/view/' . $course->id) ?>" 
+                                                    <a href="<?= base_url('CourseController/course_overview/' . $course->id) ?>" 
                                                        class="text-body <?= $course->status === 'inactive' ? 'text-muted' : '' ?>">
                                                         <?= htmlspecialchars($course->title) ?>
                                                     </a>

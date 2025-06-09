@@ -105,6 +105,7 @@ $route['see_courses_admin'] = 'AdminController/courses';
 $route['users_instructor_admin'] = 'AdminController/view_teachers';
 $route['view_instructor_admin/(:any)'] = 'AdminController/instructor_overwiew/$1';
 $route['instructor_experience_admin/(:any)'] = 'AdminController/instructor_experience/$1';
+$route['delete_experience_admin/(:any)'] = 'AdminController/delete_teacher_experience/$1';
 // $route['users_instructor_admin'] = 'AdminController/users_teacher';
 $route['add_teacher_admin'] = 'AdminController/profile_teacher';
 $route['users_student_admin'] = 'AdminController/users_students';
@@ -119,7 +120,8 @@ $route['create_courses_admin'] = 'AdminController/create_courses';
 // $route['create_courses2_admin'] = 'AdminController/create_courses2';
 $route['edit_courses_admin'] = 'AdminController/edit_courses';
 $route['site_settings'] = 'AdminController/site_settings';
-$route['course_overview_admin'] = 'AdminController/course_overview';
+// $route['course_overview_admin'] = 'AdminController/course_overview';
+$route['course_overview_admin'] = 'CourseController/course_overview';
 $route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
 $route['permissions_admin'] = 'AdminController/permissions';
 $route['permissions_successful_admin'] = 'AdminController/permissions_successful';
@@ -158,4 +160,10 @@ $route['certificates_student'] = 'StudentController/certificates';
 $route['support_student'] = 'StudentController/support';
 $route['profile_manage_student'] = 'StudentController/profile_manage_student';
 
+// course controller
+$route['book_material_admin/(:num)'] = 'CourseController/book_material/$1';
 
+$route['add_topic_admin/(:num)'] = 'CourseController/add_topic/$1';
+$route['add_material_admin/(:num)'] = 'CourseController/add_material/$1';
+// $route['edit_topics_admin/(:num)'] = 'CourseController/edit_topic/$1';
+$route['delete_topic_admin/(:num)'] = 'CourseController/delete_topic/$1';
