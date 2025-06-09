@@ -289,7 +289,7 @@ include "header.php";
                                                 <label for="qualification" class="form-label">Qualification</label>
                                                 <textarea class="form-control" name="qualification" id="qualification"
                                                     rows="3"
-                                                    placeholder="Educational qualifications and degrees"></textarea>
+                                                    placeholder="Highest Educational qualifications and degrees"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -300,7 +300,7 @@ include "header.php";
                                                 <label for="experience" class="form-label">Experience</label>
                                                 <textarea class="form-control" name="experience" id="experience"
                                                     rows="3"
-                                                    placeholder="Previous teaching experience and achievements"></textarea>
+                                                    placeholder="Previous teaching experience. Like 1 year/ 3 year"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -316,32 +316,7 @@ include "header.php";
                                         </div>
                                     </div>
 
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="rating" class="form-label">Initial Rating (1-5)</label>
-                                                <select class="form-select" name="rating" id="rating">
-                                                    <option value="">Select Rating</option>
-                                                    <option value="1">1 - Poor</option>
-                                                    <option value="2">2 - Fair</option>
-                                                    <option value="3">3 - Good</option>
-                                                    <option value="4">4 - Very Good</option>
-                                                    <option value="5">5 - Excellent</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="status" class="form-label">Status</label>
-                                                <select class="form-select" name="status" id="status">
-                                                    <option value="active">Active</option>
-                                                    <option value="inactive">Inactive</option>
-                                                    <option value="suspended">Suspended</option>
-                                                    <option value="block">Blocked</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
+                                  
                                 </div>
 
                                 <!-- Account Information Section -->

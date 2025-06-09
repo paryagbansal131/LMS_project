@@ -10,22 +10,22 @@ class SkillModel extends CI_Model {
 
     // Get all skills
     public function get_all_skills() {
-        $query = $this->db->get('skills');
+        $query = $this->db->get('teachers_skills');
         return $query->result_array();
     }
 
     // Get skill by ID
     public function get_skill_by_id($id) {
         $this->db->where('id', $id);
-        $query = $this->db->get('skills');
+        $query = $this->db->get('teachers_skills');
         return $query->row_array();
     }
 
     // Get skills by teacher ID
     public function get_skills_by_teacher($teacher_id) {
         $this->db->where('teacher_id', $teacher_id);
-        $query = $this->db->get('skills');
-        return $query->result_array();
+        $query = $this->db->get('teachers_skills');
+        return $query->result();
     }
 
     // Insert new skill
@@ -33,33 +33,34 @@ class SkillModel extends CI_Model {
         $skill_data = array(
             'teacher_id' => $data['teacher_id'],
             'skill' => $data['skill'],
-            'done_at' => date('Y-m-d H:i:s')
+            'done_at' => $data['done_at']
         );
         
-        return $this->db->insert('skills', $skill_data);
+        return $this->db->insert('teachers_skills', $skill_data);
     }
-
+    
     // Update skill
     public function update_skill($id, $data) {
         $skill_data = array(
             'teacher_id' => $data['teacher_id'],
-            'skill' => $data['skill']
+            'skill' => $data['skill'],
+            'done_at' => $data['done_at']
         );
         
         $this->db->where('id', $id);
-        return $this->db->update('skills', $skill_data);
+        return $this->db->update('teachers_skills', $skill_data);
     }
 
     // Delete skill
     public function delete_skill($id) {
         $this->db->where('id', $id);
-        return $this->db->delete('skills');
+        return $this->db->delete('teachers_skills');
     }
 
     // Check if skill exists
     public function skill_exists($id) {
         $this->db->where('id', $id);
-        $query = $this->db->get('skills');
+        $query = $this->db->get('teachers_skills');
         return $query->num_rows() > 0;
     }
 
@@ -71,7 +72,7 @@ class SkillModel extends CI_Model {
     // Get skills with pagination
     public function get_skills_with_pagination($limit, $offset) {
         $this->db->limit($limit, $offset);
-        $query = $this->db->get('skills');
+        $query = $this->db->get('teachers_skills');
         return $query->result_array();
     }
 }

@@ -61,7 +61,7 @@ class AdminModel extends CI_Model
     // READ - Get all teachers with optional filters and pagination
     public function getTeachers($filters = array(), $limit = null, $offset = null) {
         $this->db->select('*')->from('teachers');
-        // 
+
         // Apply search filter
         if (isset($filters['search']) && !empty($filters['search'])) {
             $search = $filters['search'];

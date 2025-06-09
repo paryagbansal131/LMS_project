@@ -8,7 +8,7 @@
     <div class="page-content">
         <div class="container-fluid">
             <div class="row">
-                  <a href="<?= base_url() ?>view_instructor_admin/<?=$teacher->id?>" class="btn btn-primary w-100"><i class="ri-arroe-fill align-bottom ms-1"></i> back</a> 
+                  <a href="<?= base_url() ?>view_instructor_admin/<?=$teacher->id?>" class="btn btn-primary w-100"><i class="ri-arroe-fill align-bottom ms-1"></i> Profile Overview </a> 
             </div>
             
             <div class="row">
@@ -24,31 +24,7 @@
                                 <?php echo $this->session->flashdata('error'); ?>
                             </div>
                         <?php endif; ?>
-                        <div class="d-flex profile-wrapper">
-                            <!-- Nav tabs -->
-                            <ul class="nav nav-pills animation-nav profile-nav  flex-grow-1" role="tablist">
-                                <li class="nav-item">
-                                    <a class="nav-link fs-14 active" data-bs-toggle="tab" href="#overview-tab"
-                                        role="tab">
-                                        <i class="ri-airplay-fill d-inline-block d-md-none"></i> <span
-                                            class="d-none d-md-inline-block">Overview</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link fs-14" data-bs-toggle="tab" href="#courses" role="tab">
-                                        <i class="ri-price-tag-line d-inline-block d-md-none"></i> <span
-                                            class="d-none d-md-inline-block">Courses</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link fs-14" data-bs-toggle="tab" href="#documents" role="tab">
-                                        <i class="ri-folder-4-line d-inline-block d-md-none"></i> <span
-                                            class="d-none d-md-inline-block">Documents</span>
-                                    </a>
-                                </li>
-                            </ul>
-
-                        </div>
+                       
                         <!-- Tab panes -->
                         <div class="tab-content pt-4 text-muted">
                             <div class="tab-pane active" id="overview-tab" role="tabpanel">
@@ -59,7 +35,7 @@
                                                 <h5 class="card-title mb-3">Info</h5>
 
                                                 <form method="POST"
-                                                    action="<?= base_url() ?>AdminController/update_teacher_experience_by_teacher_id/<?= $teacher->teacher_id ?>">
+                                                    action="<?= base_url() ?>AdminController/create_teacher_experience/<?= $teacher->teacher_id ?>">
                                                     <div class="row">
                                                         <div class="col-6">
                                                             <div class="mb-3">
@@ -171,14 +147,7 @@
                                                     <div class="card ">
                                                         <div class="card-body">
                                                             <div class="row gy-3">
-                                                                <!-- <div class="col-sm-auto">
-                                                                    <div class="avatar-lg bg-light rounded p-1">
-                                                                        <img src="assets/images/products/img-8.png"
-                                                                        alt="" class="img-fluid d-block">
-                                                                    </div>
-                                                                </div> -->
                                                                 <div class="col-sm">
-                                                                    <!-- <p>< ?= $teacher->id ? $teacher->id : $description ?> -->
                                                                     <h5 class="fs-14 text-truncate"><a
                                                                             href="ecommerce-product-detail.html"
                                                                             class="text-body"><?= $teacher->id ? $teacher->id : $description ?></a>
@@ -191,18 +160,6 @@
                                                                         </li>
                                                                     </ul>
                                                                 </div>
-                                                                <!-- <div class="col-sm-auto">
-                                                                    <div class="text-lg-end">
-                                                                   
-                                                                     button for editing 
-                                                                    
-                                                                         <a href="< ?= base_url() ?>instructor_experience_admin"
-                                                                            class="btn btn-primary w-100"><i
-                                                                                class="ri-user-3-fill align-bottom ms-1"></i>
-                                                                            edit
-                                                                            experience</a> 
-                                                                    </div>
-                                                                </div> -->
                                                             </div>
                                                         </div>
                                                         <!-- card body -->
@@ -218,12 +175,12 @@
                                                                                     class="ri-delete-bin-fill text-muted align-bottom me-1"></i>
                                                                                 Remove</a>
                                                                         </div>
-                                                                        <!-- <div>
+                                                                        <div>
                                                                             <a href="#"
                                                                                 class="d-block text-body p-1 px-2"><i
                                                                                     class="ri-star-fill text-muted align-bottom me-1"></i>
                                                                                 Edit</a>
-                                                                        </div> -->
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-auto">
@@ -231,7 +188,7 @@
                                                                         class="d-flex align-items-center gap-2 text-muted">
                                                                         <div>Added on</div>
                                                                         <h5 class="fs-14 mb-0">$<span
-                                                                                class="product-line-price">date</span>
+                                                                                class="product-line-price"><?= $teacher->added_on = " "?></span>
                                                                         </h5>
                                                                     </div>
                                                                 </div>

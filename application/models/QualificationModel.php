@@ -10,45 +10,45 @@ class QualificationModel extends CI_Model {
 
     // Create new qualification
     public function create_qualification($data) {
-        return $this->db->insert('qualifications', $data);
+        return $this->db->insert('teachers_qualifications', $data);
     }
 
     // Get all qualifications
     public function get_all_qualifications() {
-        $query = $this->db->get('qualifications');
+        $query = $this->db->get('teachers_qualifications');
         return $query->result_array();
     }
 
     // Get qualification by ID
     public function get_qualification_by_id($id) {
         $this->db->where('id', $id);
-        $query = $this->db->get('qualifications');
+        $query = $this->db->get('teachers_qualifications');
         return $query->row_array();
     }
 
     // Get qualifications by teacher ID
     public function get_qualifications_by_teacher($teacher_id) {
         $this->db->where('teacher_id', $teacher_id);
-        $query = $this->db->get('qualifications');
+        $query = $this->db->get('teachers_qualifications');
         return $query->result_array();
     }
 
     // Update qualification
     public function update_qualification($id, $data) {
         $this->db->where('id', $id);
-        return $this->db->update('qualifications', $data);
+        return $this->db->update('teachers_qualifications', $data);
     }
 
     // Delete qualification
     public function delete_qualification($id) {
         $this->db->where('id', $id);
-        return $this->db->delete('qualifications');
+        return $this->db->delete('teachers_qualifications');
     }
 
     // Check if qualification exists
     public function qualification_exists($id) {
         $this->db->where('id', $id);
-        $query = $this->db->get('qualifications');
+        $query = $this->db->get('teachers_qualifications');
         return $query->num_rows() > 0;
     }
 }

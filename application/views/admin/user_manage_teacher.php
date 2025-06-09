@@ -73,14 +73,13 @@ include "header.php";
                                             <div class="col-xl-4">
                                                 <div class="card">
                                                     <div class="card-header">
-                                                        <button type="button" class="btn-close float-end fs-11"
-                                                            aria-label="Close"></button>
-                                                        <h6 class="card-title mb-0"></h6>
+                                                        
+                                                        <h6 class="card-title mb-0">Teacher id: <?= $teacher->teacher_id?></h6>
                                                     </div>
                                                     <div class="card-body p-4 text-center">
                                                         <div class="mx-auto avatar-md mb-3">
 
-                                                            <?php if (!empty($teacher->profile_pic) && file_exists('./uploads/thumbnails/' . $teacher->profile_pic)): ?>
+                                                            <?php if (!empty($teacher->profile_pic) && file_exists( $teacher->profile_pic)): ?>
                                                                 <img src="<?= base_url($teacher->profile_pic) ?>" alt=""
                                                                     class="img-fluid rounded-circle">
                                                             <?php else: ?>
@@ -105,12 +104,12 @@ include "header.php";
                                                                         class="ri-twitter-fill"></i></a>
                                                             </li>
                                                             <li class="list-inline-item">
-                                                                <a href="<?= $teacher->phone ? $teacher->phone : 'Phone Number Not given' ?>"
+                                                                <a href="tel:<?= $teacher->phone ? $teacher->phone : 'Phone Number Not given' ?>"
                                                                     class="lh-lg align-middle link-success"><i
                                                                         class="ri-whatsapp-line"></i></a>
                                                             </li>
                                                             <li class="list-inline-item">
-                                                                <a href="<?= $teacher->linked_in_link ? $teacher->linked_in_lik : 'https://www.linkedin.com/' ?>"
+                                                                <a href="<?= $teacher->linked_in_link ? $teacher->linked_in_link : 'https://www.linkedin.com/' ?>"
                                                                     class="lh-lg align-middle link-primary"><i
                                                                         class="ri-linkedin-fill"></i></a>
                                                             </li>

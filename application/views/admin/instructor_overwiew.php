@@ -96,7 +96,8 @@
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link fs-14" href="<?= base_url() ?>instructor_experience_admin"
+                                    <a class="nav-link fs-14"
+                                        href="<?= base_url() ?>instructor_experience_admin/<?= $teacher->id ?>"
                                         role="tab">
                                         <i class="ri-folder-4-line d-inline-block d-md-none"></i> <span
                                             class="d-none d-md-inline-block">Experience</span>
@@ -105,11 +106,7 @@
                             </ul>
 
                         </div>
-                        <!-- Tab panes -->
-                        <div class="tab-content pt-4 text-muted">
-                            <div class="tab-pane active" id="overview-tab" role="tabpanel">
-                                <div class="row">
-                                    <?php if ($this->session->flashdata('success')): ?>
+                        <?php if ($this->session->flashdata('success')): ?>
                             <div class="alert alert-success">
                                 <?php echo $this->session->flashdata('success'); ?>
                             </div>
@@ -120,6 +117,10 @@
                                 <?php echo $this->session->flashdata('error'); ?>
                             </div>
                         <?php endif; ?>
+                        <!-- Tab panes -->
+                        <div class="tab-content pt-4 text-muted">
+                            <div class="tab-pane active" id="overview-tab" role="tabpanel">
+                                <div class="row">
                                     <div class="col-xxl-3">
                                         <div class="card">
                                             <div class="card-body">
@@ -160,7 +161,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <th class="ps-0" scope="row">Address :</th>
+                                                                <th class="ps-0" scope="row">Current Address:</th>
                                                                 <td class="text-muted">
                                                                     <?= $teacher->current_addr ? $teacher->current_addr : $current_addr ?>
                                                                 </td>
@@ -177,44 +178,38 @@
                                             </div><!-- end card body -->
                                         </div><!-- end card -->
 
-
-
-
                                     </div>
                                     <!--end col-->
                                     <div class="col-xxl-9">
                                         <div class="card">
                                             <div class="card-body">
+                                                <h4 class="mb-4 me-3">Teacher Id:
+                                                    <?= $teacher->teacher_id ? $teacher->teacher_id : $teacher_id ?>
+                                                </h4>
                                                 <h5 class="card-title mb-3">About</h5>
                                                 <p><?= $teacher->description ? $teacher->description : $description ?>
                                                 </p>
 
                                                 <div class="col-6 col-md-4 mt-4">
                                                     <div class="d-flex mt-4">
-                                                        <!-- <a href="< ?= base_url() ?>instructor_experience_admin"
-                                                            class="btn btn-primary w-50 h-25"><i
-                                                                class="ri-user-3-fill align-bottom ms-1"></i> edit
-                                                            experience</a> -->
-                                                        <!-- Grids in modals -->
-
-
-                                                        <h5 class="mb-4 me-3">Speciality</h5>
+                                                        <h4 class="mb-4 me-3">Speciality</h4>
                                                         <div class="d-flex flex-wrap gap-2 fs-15">
+                                                            <?php
+                                                            if (!empty($teacher->subject_specialization)) {
+                                                                // Handle multiple possible separators (comma, semicolon, pipe)
+                                                                $specializations = preg_split('/[,;|]+/', $teacher->subject_specialization);
 
-                                                            <a href="javascript:void(0);"
-                                                                class="badge bg-primary-subtle text-primary">Photoshop</a>
-                                                            <a href="javascript:void(0);"
-                                                                class="badge bg-primary-subtle text-primary">illustrator</a>
-                                                            <a href="javascript:void(0);"
-                                                                class="badge bg-primary-subtle text-primary">HTML</a>
-                                                            <a href="javascript:void(0);"
-                                                                class="badge bg-primary-subtle text-primary">CSS</a>
-                                                            <a href="javascript:void(0);"
-                                                                class="badge bg-primary-subtle text-primary">Javascript</a>
-                                                            <a href="javascript:void(0);"
-                                                                class="badge bg-primary-subtle text-primary">Php</a>
-                                                            <a href="javascript:void(0);"
-                                                                class="badge bg-primary-subtle text-primary">Python</a>
+                                                                foreach ($specializations as $specialization) {
+                                                                    $specialization = trim($specialization);
+                                                                    if (!empty($specialization)) {
+                                                                        echo '<a href="javascript:void(0);" class="badge bg-primary-subtle text-primary">' .
+                                                                            htmlspecialchars($specialization) . '</a>' . "\n";
+                                                                    }
+                                                                }
+                                                            } else {
+                                                                echo '<span class="text-muted">No specializations listed</span>';
+                                                            }
+                                                            ?>
                                                         </div>
                                                     </div><!-- end card body -->
                                                 </div><!-- end card -->
@@ -984,677 +979,69 @@
                                 </div>
                                 <!--end card-->
                             </div>
-
                             <div class="tab-pane fade" id="skills" role="tabpanel">
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <!-- courses -->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                                    data-bs-target="#SkillEditModel">
-                                                    Edit Skills
-                                                </button>
-                                                <div
-                                                    class="card profile-project-card shadow-none profile-project-warning">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Chat App Update</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">2 year
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-warning-subtle text-warning fs-10">
-                                                                    Inprogress</div>
-                                                            </div>
-                                                        </div>
+                                            <div class="d-flex align-items-center mb-4">
+                                                <h5 class="card-title flex-grow-1 mb-0">Skills</h5>
+                                                <div class="flex-shrink-0">
+                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                        data-bs-target="#SkillEditModel">
+                                                        Add Skills
+                                                    </button>
 
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-1.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-light text-primary">
-                                                                                    J
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
                                                 </div>
-                                                <!-- end card -->
+                                                <!-- courses -->
                                             </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none profile-project-success">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">ABC Project Customization</a>
-                                                                </h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">2 month
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-primary-subtle text-primary fs-10">
-                                                                    Progress</div>
-                                                            </div>
-                                                        </div>
+                                           <?php if (!empty($skills)): ?>
+    <?php foreach ($skills as $skl): ?>
+        <div class="col-xxl-3 col-sm-6">
+            <div class="card profile-project-card shadow-none profile-project-warning">
+                <div class="card-body p-4">
+                    <div class="d-flex">
+                        <div class="flex-grow-1 text-muted overflow-hidden">
+                            <h5 class="fs-14 text-truncate">
+                                <a href="#" class="text-body"><?= htmlspecialchars($skl->skill) ?></a>
+                            </h5>
+                            <p class="text-muted text-truncate mb-0">Done From :
+                                <span class="fw-semibold text-body">
+                                    <?= $skl->done_at?>
+                                </span>
+                            </p>
+                        </div>
+                        <!-- <div class="flex-shrink-0 ms-2">
+                            <div class="badge bg-success-subtle text-success fs-10">Active</div>
+                        </div> -->
+                    </div>
+                    
+                    <!-- Optional: Action buttons -->
+                    <div class="d-flex mt-3 gap-2">
+                        <a href="<?= base_url('admin/edit_skill/' . $skl->id) ?>"
+                            class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="<?= base_url('admin/delete_skill/' . $skl->id) ?>"
+                            class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Are you sure you want to delete this skill?')">Delete</a>
+                    </div>
+                </div>
+                <!-- end card body -->
+            </div>
+            <!-- end card -->
+        </div>
+    <?php endforeach; ?>
+    
+<!-- If no skills found -->
+<?php else: ?>
+    <div class="col-12">
+        <div class="text-center py-5">
+            <h5 class="text-muted">No skills found</h5>
+            <p class="text-muted mb-3">Start by adding some skills for your teachers.</p>
+            <a href="<?= base_url('admin/add_skill') ?>" class="btn btn-primary">Add Skill</a>
+        </div>
+    </div>
+<?php endif; ?>
 
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-8.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-6.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-primary">
-                                                                                    2+
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div class="card profile-project-card shadow-none profile-project-info">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Client - Frank Hook</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">1 hr Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-info-subtle text-info fs-10">New
-                                                                </div>
-                                                            </div>
-                                                        </div>
 
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0"> Members :
-                                                                        </h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-light text-primary">
-                                                                                    M
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none profile-project-primary">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Velzon Project</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">11 hr Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-success-subtle text-success fs-10">
-                                                                    Completed</div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-5.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none profile-project-danger">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Brand Logo Design</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">10 min
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-info-subtle text-info fs-10">New
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-6.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-light text-primary">
-                                                                                    E
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none profile-project-primary">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Chat App</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">8 hr Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-warning-subtle text-warning fs-10">
-                                                                    Inprogress</div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-light text-primary">
-                                                                                    R
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-8.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none profile-project-warning">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Project Update</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">48 min
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-warning-subtle text-warning fs-10">
-                                                                    Inprogress</div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-6.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-5.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none profile-project-success">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Client - Jennifer</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">30 min
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-primary-subtle text-primary fs-10">
-                                                                    Process</div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0"> Members :
-                                                                        </h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-1.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none mb-xxl-0 profile-project-info">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Business Template - UI/UX
-                                                                        design</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">7 month
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-success-subtle text-success fs-10">
-                                                                    Completed</div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-2.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-primary">
-                                                                                    2+
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- end card body -->
-                                                </div>
-                                                <!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none mb-xxl-0  profile-project-success">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Update Project</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">1 month
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-info-subtle text-info fs-10">New
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid">
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-light text-primary">
-                                                                                    A
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div><!-- end card body -->
-                                                </div><!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none mb-sm-0  profile-project-danger">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">Bank Management System</a>
-                                                                </h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">10 month
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-success-subtle text-success fs-10">
-                                                                    Completed</div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-6.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-5.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <div
-                                                                                    class="avatar-title rounded-circle bg-primary">
-                                                                                    2+
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div><!-- end card body -->
-                                                </div><!-- end card -->
-                                            </div>
-                                            <!--end col-->
-                                            <div class="col-xxl-3 col-sm-6">
-                                                <div
-                                                    class="card profile-project-card shadow-none mb-0  profile-project-primary">
-                                                    <div class="card-body p-4">
-                                                        <div class="d-flex">
-                                                            <div class="flex-grow-1 text-muted overflow-hidden">
-                                                                <h5 class="fs-14 text-truncate"><a href="#"
-                                                                        class="text-body">PSD to HTML Convert</a></h5>
-                                                                <p class="text-muted text-truncate mb-0">Last Update :
-                                                                    <span class="fw-semibold text-body">29 min
-                                                                        Ago</span>
-                                                                </p>
-                                                            </div>
-                                                            <div class="flex-shrink-0 ms-2">
-                                                                <div class="badge bg-info-subtle text-info fs-10">New
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="d-flex mt-4">
-                                                            <div class="flex-grow-1">
-                                                                <div class="d-flex align-items-center gap-2">
-                                                                    <div>
-                                                                        <h5 class="fs-12 text-muted mb-0">Members :</h5>
-                                                                    </div>
-                                                                    <div class="avatar-group">
-                                                                        <div class="avatar-group-item">
-                                                                            <div class="avatar-xs">
-                                                                                <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg"
-                                                                                    alt=""
-                                                                                    class="rounded-circle img-fluid" />
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div><!-- end card body -->
-                                                </div><!-- end card -->
-                                            </div>
                                             <!--end col-->
                                             <div class="col-lg-12">
                                                 <div class="mt-4">
@@ -1693,7 +1080,6 @@
                                 </div>
                                 <!--end card-->
                             </div>
-
                             <!--end tab-pane-->
                             <div class="tab-pane fade" id="qualifications" role="tabpanel">
                                 <div class="card">
@@ -2374,19 +1760,19 @@
                 <div class="modal-body">
                     <form action="<?= base_url() ?>AdminController/create_skill" method="POST">
                         <div class="row g-3">
-
+                            <input type="hidden" name="teacher_id" value="<?= $teacher->teacher_id; ?>">
+                            <input type="hidden" name="table_teacher_id" value="<?= $teacher->id; ?>">
                             <div class="col-lg-12">
                                 <label for="skillsInput1" class="form-label">Skills</label>
-                                <select class="form-control" name="skillsInput" data-choices
-                                    data-choices-text-unique-true multiple id="skillsInput1">
-                                    <option value="illustrator">Illustrator</option>
-                                    <option value="photoshop">Photoshop</option>
-                                    <option value="css">CSS</option>
-                                    <option value="html">HTML</option>
-                                    <option value="javascript" selected>Javascript</option>
-                                    <option value="python">Python</option>
-                                    <option value="php">PHP</option>
-                                </select>
+
+                                <input type="text" class="form-control"
+                                    placeholder="Skills: PHP, HTML, CSS, JavaScript, Python" name="skill"
+                                    id="skillsInput1">
+                            </div><!--end col-->
+                            <div class="col-lg-12">
+                                <label for="DoneAt" class="form-label">Done At</label>
+                                <input type="text" class="form-control" placeholder="From where you have studied"
+                                    name="done_at" id="done_at">
                             </div><!--end col-->
 
                             <div class="col-lg-12">

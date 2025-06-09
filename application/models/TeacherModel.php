@@ -7,7 +7,7 @@ class TeacherModel extends CI_Model
     public function __construct()
     {
         parent::__construct();
-        $this->load->database('mcb');
+        $this->load->database();
     }
 
     
