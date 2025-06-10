@@ -1239,7 +1239,7 @@ class AdminController extends CI_Controller
         }
         $quali = $this->QualificationModel->get_qualification_by_id($id);
         $teacher = $this->AdminModel->getTeacherByTeacherId($quali->teacher_id);
-        
+
         if ($this->QualificationModel->delete_qualification($id)) {
             $this->session->set_flashdata('success', 'Qualification deleted successfully');
         } else {
@@ -1266,8 +1266,6 @@ class AdminController extends CI_Controller
 
         $this->load->view('admin/teacher_qualifications', $data);
     }
-
-
 
 
 }

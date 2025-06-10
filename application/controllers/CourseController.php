@@ -509,7 +509,6 @@ class CourseController extends CI_Controller
         // Fetch main chapters of the topic to populate the 'Parent Chapter' dropdown
         $data['main_chapters'] = $this->CourseModel->get_main_chapters_by_topic($data['topic']->id);
 
-
         if (isset($_POST['add_material'])) {
             $topic_id = $this->input->post('topic_id');
             $parent_id = $this->input->post('parent_chapter_id');

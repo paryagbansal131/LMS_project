@@ -34,7 +34,6 @@
                                         <div class="card">
                                             <div class="card-body">
                                                 <h5 class="card-title mb-3">Info</h5>
-
                                                 <form method="POST"
                                                     action="<?= base_url() ?>AdminController/create_teacher_experience">
                                                     <div class="row">
