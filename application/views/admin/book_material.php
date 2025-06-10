@@ -31,15 +31,21 @@ include "header.php";
             <!-- start page title -->
             <div class="row ">
                 <div class="col-12 ">
+                    <div class="flex-grow-1 mb-3 mt-3">
+                        <h4 class="fs-16 mb-1"><?php if (isset($course_name)): ?>
+                                <h1>Course: <?= htmlspecialchars($course_name) ?></h1>
+                            <?php endif; ?>
+                        </h4>
+                        <p class="text-muted mb-0">Here's the learning Material for students.</p>
+                    </div>
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h3 class="mb-sm-0">Book Heading</h3>
+                        <h3 class="mb-sm-0"><?php if (isset($topic_name)): ?>
+                                Topic: <?= htmlspecialchars($topic_name) ?>
+                            <?php endif; ?>
+                        </h3>
                     </div>
-                    <div class="col-12 ">
-                        <div class="flex-grow-1 mb-3 mt-3">
-                            <h4 class="fs-16 mb-1">Course Name</h4>
-                            <p class="text-muted mb-0">Here Add the learning Material for students.</p>
-                        </div>
-                    </div>
+
+
                 </div>
                 <div class="row">
                     <div class="col-lg-12">
@@ -50,41 +56,42 @@ include "header.php";
                                         <div class="col-xxl-3">
                                             <div class="card">
                                                 <div class="card-body">
-                                                    <h5 class="card-title mb-3">Table of content</h5>
                                                     <div class="table-responsive">
-                                                        <table class="table table-borderless mb-0">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <th class="ps-0" scope="row">Topic One </th>
+                                                        <h3>Table of Contents</h3>
+                                                        <hr>
+                                                        <div class="chapter-list">
+                                                            <?php if (!empty($chapters)): ?>
+                                                                <?php foreach ($chapters as $chapter): ?>
+                                                                    <?php
+                                                                    // Determine the display order and styling
+                                                                    $is_subchapter = ($chapter->parent_chapter_id !== NULL);
+                                                                    $order_text = $is_subchapter
+                                                                        ? $chapter->chapter_order . '.' . $chapter->sub_chapter_order
+                                                                        : $chapter->chapter_order;
+                                                                    $indent_style = $is_subchapter ? 'style="margin-left: 40px;"' : '';
+                                                                    ?>
 
-                                                                    <td class="text-muted">
-                                                                        action
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th class="ps-0" scope="row">Topic 2 </th>
+                                                                    <div class="chapter-item" <?= $indent_style; ?>>
+                                                                        <strong><?= $order_text; ?>.
+                                                                            <?= html_escape($chapter->name_chapter); ?></strong>
 
-                                                                    <td class="text-muted">
-                                                                        action
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th class="ps-0" scope="row">Topic 3 </th>
-
-                                                                    <td class="text-muted">
-                                                                        action
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <th class="ps-0" scope="row">Topic 4 </th>
-
-                                                                    <td class="text-muted">
-                                                                        action
-                                                                    </td>
-                                                                </tr>
-                                                                
-                                                            </tbody>
-                                                        </table>
+                                                                        <div class="float-right">
+                                                                            <a href="<?= site_url('edit_chapter/' . $chapter->id); ?>"
+                                                                                class="btn btn-sm btn-info">Edit</a>
+                                                                            <a href="<?= site_url('delete_chapter/' . $chapter->id); ?>"
+                                                                                class="btn btn-sm btn-danger"
+                                                                                onclick="return confirm('Are you sure? This will also delete any sub-topics.')">Delete</a>
+                                                                        </div>
+                                                                    </div>
+                                                                    <hr>
+                                                                <?php endforeach; ?>
+                                                            <?php else: ?>
+                                                                <p>No chapters have been added to this topic yet.</p>
+                                                            <?php endif; ?>
+                                                        </div>
+                                                        <a href="<?= base_url('add_material_admin/' . $topic_id); ?>"
+                                                            class="btn btn-primary mt-3">Add New Chapter or
+                                                            Sub-Topic</a>
                                                     </div>
                                                 </div><!-- end card body -->
                                             </div><!-- end card -->
@@ -94,24 +101,25 @@ include "header.php";
                                         <div class="col-xxl-9">
                                             <div class="card">
                                                 <div class="card-body">
-                                                    <h4 class="mb-4 me-3">Teacher Id:
-                                                        side way
-                                                    </h4>
-                                                    <h5 class="card-title mb-3">About</h5>
-                                                    <p>material
-                                                    </p>
-
-                                                    <div class="col-6 col-md-4 mt-4">
-                                                        <div class="d-flex mt-4">
-                                                            <h4 class="mb-4 me-3">Speciality</h4>
-                                                            <div class="d-flex flex-wrap gap-2 fs-15">
-
+                                                    <?php if (!empty($chapters)): ?>
+                                                        <?php foreach ($chapters as $chapter): ?>
+                                                            <div class="chapter-item">
+                                                                <h3>Chapter: <?= htmlspecialchars($chapter->name_chapter) ?>
+                                                                </h3>
+                                                                <div class="chapter-material">
+                                                                    <p><?= htmlspecialchars($chapter->material) ?></p>
+                                                                </div>
                                                             </div>
-                                                        </div><!-- end card body -->
-                                                    </div><!-- end card -->
+                                                            <hr>
+                                                        <?php endforeach; ?>
+                                                    <?php else: ?>
+                                                        <p>No chapters found for this topic.</p>
+                                                    <?php endif; ?>
 
+                                                    <!--end card-body-->
+                                                    <p>Current Topic ID: <?= htmlspecialchars($topic_id) ?></p>
+                                                    <p>Current Course ID: <?= htmlspecialchars($course_id) ?></p>
                                                 </div>
-                                                <!--end card-body-->
                                             </div><!-- end card -->
                                         </div>
                                         <!--end col-->

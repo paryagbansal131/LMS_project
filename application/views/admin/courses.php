@@ -67,7 +67,7 @@ include "header.php";
                                                     </button>
                                                     <div class="dropdown-menu dropdown-menu-end">
                                                         <?php if ($course->status === 'active'): ?>
-                                                            <a class="dropdown-item" href="<?= base_url('CourseController/view/' . $course->id) ?>">
+                                                            <a class="dropdown-item" href="<?= base_url('CourseController/course_overview/' . $course->id) ?>">
                                                                 <i class="ri-eye-fill align-bottom me-2 text-primary"></i> View
                                                             </a>
                                                             <a class="dropdown-item" href="<?= base_url('CourseController/edit/' . $course->id) ?>">
@@ -133,8 +133,8 @@ include "header.php";
                                             <?php if ((float)$course->selling_price > 0): ?>
                                                 <small class="text-muted">
                                                     <i class="ri-price-tag-3-line me-1"></i>
-                                                    ₹<?= number_format((float)$course->selling_price) ?>
-                                                    <?php if ((float)$course->actual_price > (float)$course->selling_price): ?>
+                                                    ₹<?= $course->selling_price ?>
+                                                    <?php if (((float)$course->actual_price) > ((float)$course->selling_price)): ?>
                                                         <span class="text-decoration-line-through text-muted ms-1">
                                                             ₹<?= number_format((float)$course->actual_price) ?>
                                                         </span>
@@ -208,7 +208,7 @@ include "header.php";
                                         <div class="flex-shrink-0">
                                             <div class="btn-group" role="group">
                                                 <?php if ($course->status === 'active'): ?>
-                                                    <a href="<?= base_url('CourseController/view/' . $course->id) ?>" 
+                                                    <a href="<?= base_url('CourseController/course_overview/' . $course->id) ?>" 
                                                        class="btn btn-sm btn-outline-primary" title="View Course">
                                                         <i class="ri-eye-line fs-14"></i>
                                                     </a>

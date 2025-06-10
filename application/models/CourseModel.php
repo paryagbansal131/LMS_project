@@ -400,8 +400,8 @@ class CourseModel extends CI_Model
         return $query->num_rows() > 0;
     }
 
-// chapters
-     public function insert_chapter($data)
+    // chapters
+    public function insert_chapter($data)
     {
         return $this->db->insert('chapters', $data);
     }
@@ -411,10 +411,6 @@ class CourseModel extends CI_Model
         return $this->db->get_where('chapters', ['topic_id' => $topic_id])->result();
     }
 
-    public function get_chapter_by_id($id)
-    {
-        return $this->db->get_where('chapters', ['id' => $id])->row();
-    }
 
     public function update_chapter($id, $data)
     {
@@ -426,6 +422,79 @@ class CourseModel extends CI_Model
     {
         $this->db->where('id', $id);
         return $this->db->delete('chapters');
+    }
+    public function get_chapter_by_id($id)
+    {
+        return $this->db->get_where('chapters', ['id' => $id])->row();
+    }
+
+    /**
+     * Deletes a chapter and all of its subchapters.
+     */
+    public function delete_chapter_and_children($id)
+    {
+        // First, delete all children of this chapter
+        $this->db->where('parent_chapter_id', $id);
+        $this->db->delete('chapters');
+
+        // Then, delete the chapter itself
+        $this->db->where('id', $id);
+        return $this->db->delete('chapters');
+    }
+
+    // --- Functions for Listing and Ordering ---
+
+    public function get_course_topic_by_chapter_id($chapter_id)
+    {
+        $this->db->select('c.id as chapter_id, c.name_chapter, c.topic_id, c.parent_chapter_id,');
+        $this->db->select('t.id as topic_id, t.topic_name, t.course_id,');
+        $this->db->select('crs.id as course_id, crs.title as course_title, crs.in_category');
+        $this->db->from('chapters c');
+        $this->db->join('topic t', 't.id = c.topic_id');
+        $this->db->join('courses crs', 'crs.id = t.course_id');
+        $this->db->where('c.id', $chapter_id);
+        $query = $this->db->get();
+
+        return $query->row();
+    }
+ 
+    public function get_chapters_for_listing($topic_id)
+    {
+        $this->db->from('chapters');
+        $this->db->where('topic_id', $topic_id);
+        // Order by the main chapter's number, then by the subchapter's number
+        $this->db->order_by('chapter_order', 'ASC');
+        $this->db->order_by('sub_chapter_order', 'ASC');
+        return $this->db->get()->result();
+    }
+
+    public function get_main_chapters_by_topic($topic_id)
+    {
+        $this->db->where('topic_id', $topic_id);
+        $this->db->where('parent_chapter_id IS NULL', null, false);
+        $this->db->order_by('chapter_order', 'ASC');
+        return $this->db->get('chapters')->result();
+    }
+
+
+    public function get_next_chapter_order($topic_id)
+    {
+        $this->db->select_max('chapter_order', 'max_order');
+        $this->db->where('topic_id', $topic_id);
+        $this->db->where('parent_chapter_id IS NULL', null, false); // Important: only count main chapters
+        $result = $this->db->get('chapters')->row();
+        return ($result->max_order === null) ? 1 : $result->max_order + 1;
+    }
+
+    /**
+     * Calculates the next order number for a NEW SUB chapter.
+     */
+    public function get_next_sub_chapter_order($parent_chapter_id)
+    {
+        $this->db->select_max('sub_chapter_order', 'max_order');
+        $this->db->where('parent_chapter_id', $parent_chapter_id);
+        $result = $this->db->get('chapters')->row();
+        return ($result->max_order === null) ? 1 : $result->max_order + 1;
     }
 
 }

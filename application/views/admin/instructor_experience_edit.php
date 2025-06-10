@@ -51,6 +51,8 @@
                                                             <div class="mb-3">
                                                                 <label for="profile_header" class="form-label">Profile
                                                                     Header</label>
+                                                                <input type="hidden" name="teacher_id"
+                                                                    value="<?php echo $teacher->teacher_id; ?>">
                                                                 <input type="text" class="form-control"
                                                                     placeholder="Enter the Profile_header"
                                                                     name="profile_header" id="profile_header">
@@ -133,7 +135,12 @@
                                     <div class="col-xxl-8">
                                         <div class="card">
                                             <div class="card-body">
+                                                <button type="button" class="btn btn-primary mt-2 mb-3"
+                                                    data-bs-toggle="modal" data-bs-target="#add_break">
+                                                    Add Break Experience
+                                                </button>
                                                 <h5 class="card-title mb-3">Experiences</h5>
+
 
                                                 <?php if (!empty($career_breaks)): ?>
                                                     <?php foreach ($career_breaks as $break): ?>
@@ -171,16 +178,16 @@
                                                                     <div class="row align-items-center gy-2">
                                                                         <div class="col-sm">
                                                                             <div class="d-flex flex-wrap my-n1">
-                                                                                <div>
-                                                                                    <a href="<?= base_url('admin/edit_career_break/' . $break->id) ?>"
+                                                                                <!-- <div>
+                                                                                    <a href="< ?= base_url('admin/edit_career_break/' . $break->id) ?>"
                                                                                         class="d-block text-body p-1 px-2">
                                                                                         <i
                                                                                             class="ri-edit-fill text-muted align-bottom me-1"></i>
                                                                                         Edit
                                                                                     </a>
-                                                                                </div>
+                                                                                </div> -->
                                                                                 <div>
-                                                                                    <a href="<?= base_url('admin/delete_career_break/' . $break->id) ?>"
+                                                                                    <a href="<?= base_url('delete_experience_admin/' . $break->id) ?>"
                                                                                         class="d-block text-body p-1 px-2"
                                                                                         onclick="return confirm('Are you sure you want to delete this career break?')">
                                                                                         <i
@@ -278,16 +285,9 @@
                                                                     <div class="row align-items-center gy-2">
                                                                         <div class="col-sm">
                                                                             <div class="d-flex flex-wrap my-n1">
+
                                                                                 <div>
-                                                                                    <a href="<?= base_url('admin/edit_job_experience/' . $job->id) ?>"
-                                                                                        class="d-block text-body p-1 px-2">
-                                                                                        <i
-                                                                                            class="ri-edit-fill text-muted align-bottom me-1"></i>
-                                                                                        Edit
-                                                                                    </a>
-                                                                                </div>
-                                                                                <div>
-                                                                                    <a href="<?= base_url('admin/delete_job_experience/' . $job->id) ?>"
+                                                                                    <a href="<?= base_url('delete_experience_admin' . $job->id) ?>"
                                                                                         class="d-block text-body p-1 px-2"
                                                                                         onclick="return confirm('Are you sure you want to delete this job experience?')">
                                                                                         <i
@@ -368,14 +368,7 @@
                                     <input type="text" class="form-control" placeholder="Enter your job title"
                                         name="job_title" id="JobTitle">
                                 </div>
-                            </div><!--end col-->
-                            <!-- 'career_break' => $this->input->post('career_break'),
-                    'break_location' => $this->input->post('break_location'),
-                    'break_start_date' => $this->input->post('break_start_date'),
-                    'break_end_date' => $this->input->post('break_end_date'),
-                    'break_description' => $this->input->post('break_description'), -->
-
-
+                            </div>
                             <input type="hidden" name="career_break" value="1">
                             <input type="hidden" name="teacher_id" value="<?php echo $teacher->teacher_id; ?>">
                             <div class="col-6">

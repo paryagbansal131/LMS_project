@@ -153,8 +153,8 @@
                                         value="RS 2500" />
                                 </div>
 
-                                <div>
-                                    <label for="choices-text-input" class="form-label">Cost</label>
+                                <div class="mt-2">
+                                    <label for="choices-text-input" class="form-label">Actual</label>
                                     <input class="form-control" id="choices-text-input" name="cost" required
                                         data-choices-limit="Required Limit" placeholder="Enter your cost" type="text"
                                         value="RS 1339" />

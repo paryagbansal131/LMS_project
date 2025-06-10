@@ -23,14 +23,14 @@ class QualificationModel extends CI_Model {
     public function get_qualification_by_id($id) {
         $this->db->where('id', $id);
         $query = $this->db->get('teachers_qualifications');
-        return $query->row_array();
+        return $query->row();
     }
 
     // Get qualifications by teacher ID
     public function get_qualifications_by_teacher($teacher_id) {
         $this->db->where('teacher_id', $teacher_id);
         $query = $this->db->get('teachers_qualifications');
-        return $query->result_array();
+        return $query->result();
     }
 
     // Update qualification

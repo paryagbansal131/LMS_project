@@ -66,10 +66,13 @@
 <!-- jQuery (must be before Summernote) -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
+ <!-- init js -->
+    <script src="<?= base_url()?>assets/js/pages/form-editor.init.js"></script>
+<script src="<?= base_url() ?>assets/libs/quill/quill.min.js"></script>
 <!-- Summernote -->
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
-  <script src="<?=base_url()?>assets/js/pages/profile-setting.init.js"></script>
+<script src="<?= base_url() ?>assets/js/pages/profile-setting.init.js"></script>
 <!-- rater-js plugin -->
 <script src="<?= base_url() ?>assets/libs/rater-js/index.js"></script>
 <!-- rating init -->

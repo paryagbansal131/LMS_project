@@ -101,13 +101,29 @@ $route['earnings_super_admin'] = 'Super_adminController/earnings';
 // Admin
 $route['admin'] = 'AdminController/index';
 $route['admin_dashboard'] = 'AdminController/index';
-$route['see_courses_admin'] = 'AdminController/courses';
+
+// admin handelin teacher route
 $route['users_instructor_admin'] = 'AdminController/view_teachers';
 $route['view_instructor_admin/(:any)'] = 'AdminController/instructor_overwiew/$1';
 $route['instructor_experience_admin/(:any)'] = 'AdminController/instructor_experience/$1';
 $route['delete_experience_admin/(:any)'] = 'AdminController/delete_teacher_experience/$1';
 // $route['users_instructor_admin'] = 'AdminController/users_teacher';
 $route['add_teacher_admin'] = 'AdminController/profile_teacher';
+
+// course admin routes
+$route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
+/* $route['create_courses2_admin'] = 'AdminController/create_courses2';
+$route['course_overview_admin'] = 'AdminController/course_overview'; */
+$route['create_courses_admin'] = 'AdminController/create_courses';
+$route['edit_courses_admin'] = 'AdminController/edit_courses';
+// permissions admin controller
+$route['permissions_admin'] = 'AdminController/permissions';
+$route['permissions_successful_admin'] = 'AdminController/permissions_successful';
+$route['message_admin'] = 'AdminController/message';
+$route['earnings_admin'] = 'AdminController/earnings';
+// other routes admin
+$route['see_courses_admin'] = 'AdminController/courses';
+$route['site_settings'] = 'AdminController/site_settings';
 $route['users_student_admin'] = 'AdminController/users_students';
 $route['profile_manage_admin'] = 'AdminController/profile_manage_admin';
 $route['report_analytics_admin'] = 'AdminController/analytics';
@@ -116,17 +132,8 @@ $route['password_reset_admin'] = 'AdminController/password_reset';
 $route['message_admin'] = 'AdminController/password_reset';
 $route['pass_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
-$route['create_courses_admin'] = 'AdminController/create_courses';
-// $route['create_courses2_admin'] = 'AdminController/create_courses2';
-$route['edit_courses_admin'] = 'AdminController/edit_courses';
-$route['site_settings'] = 'AdminController/site_settings';
-// $route['course_overview_admin'] = 'AdminController/course_overview';
-$route['course_overview_admin'] = 'CourseController/course_overview';
-$route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
-$route['permissions_admin'] = 'AdminController/permissions';
-$route['permissions_successful_admin'] = 'AdminController/permissions_successful';
-$route['message_admin'] = 'AdminController/message';
-$route['earnings_admin'] = 'AdminController/earnings';
+
+
 
 // Instructor Routes
 $route['Instructor'] = 'InstructorController/index';
@@ -139,7 +146,6 @@ $route['live_classes_Instructor'] = 'InstructorController/live_classes';
 $route['message_Instructor'] = 'InstructorController/message';
 $route['pass_reset_Instructor'] = 'InstructorController/password_reset';
 $route['create_courses_Instructor'] = 'InstructorController/create_courses';
-// $route['create_courses2_Instructor'] = 'InstructorController/create_courses2';
 $route['edit_courses_Instructor'] = 'InstructorController/edit_courses';
 $route['course_overview_Instructor'] = 'InstructorController/course_overview';
 $route['course_checkout_Instructor'] = 'InstructorController/course_checkout_payments';
@@ -160,9 +166,13 @@ $route['certificates_student'] = 'StudentController/certificates';
 $route['support_student'] = 'StudentController/support';
 $route['profile_manage_student'] = 'StudentController/profile_manage_student';
 
-// course controller
-$route['book_material_admin/(:num)'] = 'CourseController/book_material/$1';
 
+// course controller for handeling the courses
+$route['course_overview_admin'] = 'CourseController/course_overview';
+$route['book_material_admin/(:num)'] = 'CourseController/book_material/$1';
+$route['list_chapters/(:num)'] = 'CourseController/list_chapters/$1';
+$route['edit_chapter/(:num)'] = 'CourseController/edit_chapter/$1';
+$route['delete_chapter/(:num)'] = 'CourseController/delete_chapter/$1';
 $route['add_topic_admin/(:num)'] = 'CourseController/add_topic/$1';
 $route['add_material_admin/(:num)'] = 'CourseController/add_material/$1';
 // $route['edit_topics_admin/(:num)'] = 'CourseController/edit_topic/$1';

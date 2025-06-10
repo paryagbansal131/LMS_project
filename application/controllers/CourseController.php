@@ -428,13 +428,10 @@ class CourseController extends CI_Controller
 
             if ($result) {
                 $this->session->set_flashdata('success', 'Topic added successfully!');
-                // redirect((base_url().'add_topic_admin/'.$course_id));
-                redirect(base_url('add_topic_admin/' . $course_id));
+                redirect("add_topic_admin/". $data['course_id']);
             } else {
                 $this->session->set_flashdata('error', 'Failed to add topic.');
-                // redirect("add_topic_admin/$course_id");
-                redirect(base_url('add_topic_admin/' . $course_id));
-
+                redirect(base_url("add_topic_admin/$course_id"));
             }
         }
 
@@ -460,36 +457,41 @@ class CourseController extends CI_Controller
 
     }
 
-    public function add_material($course_id = null)
-    {
-        $data['course'] = $this->CourseModel->get_course_by_id($course_id);
-        $data['topic'] = $this->CourseModel->get_topic_by_id($course_id);
-        if (isset($_POST['add_material'])) {
-            $data = array(
-                'course_id' => $this->input->post('course_id'),
-                'topic_id' => $this->input->post('topic_id'),
-                'name_chapter' => $this->input->post('book_name'),
-                'material' => $this->input->post('book_material'),
-                'chapter_order' => $this->get_next_chapter_order($this->input->post('topic_id')),
-                'chapter_formatting' => $this->input->post('chapter_formatting'),
-                'custom_type' => $this->input->post('custom_tile'),
-                'availability' => $this->input->post('availablity_setting'),
-                'id_number' => $this->input->post('id_number'),
-            );
+    // public function add_material($course_id = null)
+    // {
+    //     $data['course'] = $this->CourseModel->get_course_by_id($course_id);
+    //     $data['topic'] = $this->CourseModel->get_topic_by_id($course_id);
+    //     if (isset($_POST['add_material'])) {
+    //         $data = array(
+    //             'course_id' => $this->input->post('course_id'),
+    //             'topic_id' => $this->input->post('topic_id'),
+    //             'name_chapter' => $this->input->post('book_name'),
+    //             'material' => $this->input->post('book_material'),
+    //             'chapter_order' => $this->get_next_chapter_order($this->input->post('topic_id')),
+    //             'chapter_formatting' => $this->input->post('chapter_formatting'),
+    //             'custom_type' => $this->input->post('custom_tile'),
+    //             'availability' => $this->input->post('availablity_setting'),
+    //             'id_number' => $this->input->post('id_number'),
+    //         );
 
-          
-            $insert = $this->CourseController->insert_chapter($data);
+    //         if (isset($_POST['sub_chapter'])) {
+    //             $data['sub_chapter'] = $this->input->post('sub_chapter');
 
-            if ($insert) {
-                $this->session->set_flashdata('success', 'Chapter added successfully!');
-            } else {
-                $this->session->set_flashdata('error', 'Failed to add chapter.');
-            }
+    //         }
 
-            redirect('add_material_admin' . $data['topic_id']);
-        }
-        $this->load->view('admin/add_material', $data);
-    }
+    //         $insert = $this->CourseController->insert_chapter($data);
+
+    //         if ($insert) {
+    //             $this->session->set_flashdata('success', 'Chapter added successfully!');
+    //         } else {
+    //             $this->session->set_flashdata('error', 'Failed to add chapter.');
+    //         }
+
+    //         redirect('add_material_admin' . $data['topic_id']);
+    //     }
+    //     $this->load->view('admin/add_material', $data);
+    // }
+
     public function book_material($course_id = NULL)
     {
         $data['course'] = $this->CourseModel->get_course_by_id($course_id);
@@ -499,50 +501,149 @@ class CourseController extends CI_Controller
         $this->load->view('admin/book_material', $data);
     }
 
-    public function list_chapters($topic_id)
+    public function add_material($course_id = null)
     {
-        $this->load->model('CourseController');
-        $data['chapters'] = $this->CourseController->get_chapters_by_topic($topic_id);
-        $data['topic_id'] = $topic_id;
-        $this->load->view('admin/book_material', $data);
-    }
+        $data['course'] = $this->CourseModel->get_course_by_id($course_id);
+        $data['topic'] = $this->CourseModel->get_topic_by_id($course_id); // Assuming this gets a single topic
 
-    public function edit_chapter($id)
-    {
-        $this->load->model('CourseController');
-        $data['chapter'] = $this->CourseController->get_chapter_by_id($id);
+        // Fetch main chapters of the topic to populate the 'Parent Chapter' dropdown
+        $data['main_chapters'] = $this->CourseModel->get_main_chapters_by_topic($data['topic']->id);
 
-        if (isset($_POST['update_material'])) {
-            $update_data = array(
+
+        if (isset($_POST['add_material'])) {
+            $topic_id = $this->input->post('topic_id');
+            $parent_id = $this->input->post('parent_chapter_id');
+
+            $insert_data = [
+                'course_id' => $this->input->post('course_id'),
+                'topic_id' => $topic_id,
                 'name_chapter' => $this->input->post('book_name'),
                 'material' => $this->input->post('book_material'),
                 'chapter_formatting' => $this->input->post('chapter_formatting'),
                 'custom_type' => $this->input->post('custom_tile'),
                 'availability' => $this->input->post('availablity_setting'),
                 'id_number' => $this->input->post('id_number'),
-            );
+            ];
 
-            $this->CourseController->update_chapter($id, $update_data);
+            // Check if it's a subchapter by seeing if a parent was selected
+            if (!empty($parent_id)) {
+                // It's a SUBCHAPTER
+                $parent_chapter = $this->CourseModel->get_chapter_by_id($parent_id);
+                $insert_data['parent_chapter_id'] = $parent_id;
+                $insert_data['chapter_order'] = $parent_chapter->chapter_order; // Inherit parent's main order
+                $insert_data['sub_chapter_order'] = $this->CourseModel->get_next_sub_chapter_order($parent_id);
+            } else {
+                // It's a MAIN CHAPTER
+                $insert_data['parent_chapter_id'] = NULL;
+                $insert_data['chapter_order'] = $this->CourseModel->get_next_chapter_order($topic_id);
+                $insert_data['sub_chapter_order'] = NULL;
+            }
+
+            if ($this->CourseModel->insert_chapter($insert_data)) {
+                $this->session->set_flashdata('success', 'Chapter added successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to add chapter.');
+            }
+            redirect(base_url('list_chapters/' . $insert_data['topic_id']));
+        }
+        $this->load->view('admin/add_material', $data);
+    }
+    public function list_chapters($topic_id)
+    {
+        // Get all chapters for the given topic, ordered for listing
+        $data['chapters'] = $this->CourseModel->get_chapters_for_listing($topic_id);
+        $data['topic_id'] = $topic_id; // Still useful to pass the topic ID
+
+        // Fetch topic details
+        $topic = $this->CourseModel->get_topic_by_id($topic_id);
+
+        $data['topic_name'] = null;
+        $data['course_name'] = null;
+        $data['course_id'] = null;
+
+        if ($topic) {
+            $data['topic_name'] = $topic->topic_name; // Assuming 'topic_name' is a column in your 'topic' table
+            $data['course_id'] = $topic->course_id;
+
+            // Fetch course details using the course_id from the topic
+            $course = $this->CourseModel->get_course_by_id($topic->course_id);
+            if ($course) {
+                $data['course_name'] = $course->title; // Assuming 'title' is the course name column in your 'courses' table
+            }
+        }
+
+        // Load the view with all the prepared data
+        $this->load->view('admin/book_material', $data);
+    }
+    public function edit_chapter($id)
+    {
+        $data['chapter'] = $this->CourseModel->get_chapter_by_id($id);
+
+        if (isset($_POST['update_material'])) {
+            $update_data = [
+                'name_chapter' => $this->input->post('name_chapter'),
+                'material' => $this->input->post('material'),
+                'chapter_formatting' => $this->input->post('chapter_formatting'),
+                'custom_type' => $this->input->post('custom_type'),
+                'availability' => $this->input->post('availability'),
+                'id_number' => $this->input->post('id_number'),
+            ];
+
+            $this->CourseModel->update_chapter($id, $update_data);
             $this->session->set_flashdata('success', 'Chapter updated successfully!');
             redirect('list_chapters/' . $data['chapter']->topic_id);
         }
 
-        $this->load->view('admin/add_material', $data);
+        $this->load->view('admin/edit_material', $data); // Can reuse the add view for editing
     }
-
     public function delete_chapter($id)
     {
-        $this->load->model('CourseController');
-        $chapter = $this->CourseController->get_chapter_by_id($id);
+        $chapter = $this->CourseModel->get_chapter_by_id($id);
         if ($chapter) {
-            $this->CourseController->delete_chapter($id);
-            $this->session->set_flashdata('success', 'Chapter deleted.');
+            $this->CourseModel->delete_chapter_and_children($id);
+            $this->session->set_flashdata('success', 'Chapter and its sub-topics deleted.');
             redirect('list_chapters/' . $chapter->topic_id);
         } else {
             $this->session->set_flashdata('error', 'Chapter not found.');
-            redirect('add_topic_admin/2');
+            redirect('your_default_course_page'); // Fallback redirect
         }
     }
+    // public function edit_chapter($id)
+    // {
+    //     $this->load->model('CourseController');
+    //     $data['chapter'] = $this->CourseController->get_chapter_by_id($id);
+
+    //     if (isset($_POST['update_material'])) {
+    //         $update_data = array(
+    //             'name_chapter' => $this->input->post('book_name'),
+    //             'material' => $this->input->post('book_material'),
+    //             'chapter_formatting' => $this->input->post('chapter_formatting'),
+    //             'custom_type' => $this->input->post('custom_tile'),
+    //             'availability' => $this->input->post('availablity_setting'),
+    //             'id_number' => $this->input->post('id_number'),
+    //         );
+
+    //         $this->CourseController->update_chapter($id, $update_data);
+    //         $this->session->set_flashdata('success', 'Chapter updated successfully!');
+    //         redirect('list_chapters/' . $data['chapter']->topic_id);
+    //     }
+
+    //     $this->load->view('admin/add_material', $data);
+    // }
+
+    // public function delete_chapter($id)
+    // {
+    //     $this->load->model('CourseController');
+    //     $chapter = $this->CourseController->get_chapter_by_id($id);
+    //     if ($chapter) {
+    //         $this->CourseController->delete_chapter($id);
+    //         $this->session->set_flashdata('success', 'Chapter deleted.');
+    //         redirect('list_chapters/' . $chapter->topic_id);
+    //     } else {
+    //         $this->session->set_flashdata('error', 'Chapter not found.');
+    //         redirect('add_topic_admin/2');
+    //     }
+    // }
 
     private function get_next_chapter_order($topic_id)
     {
