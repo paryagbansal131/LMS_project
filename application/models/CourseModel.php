@@ -326,23 +326,6 @@ class CourseModel extends CI_Model
         return $query->row();
     }
 
-    // Get next topic order for a course
-    // public function get_next_topic_order($course_id) {
-    //     $this->db->select_max('topic_order');
-    //     $this->db->from('topic');
-    //     $this->db->where('course_id', $course_id);
-    //     $query = $this->db->get();
-    //     $result = $query->row();
-    //     return ($result->topic_order) ? ($result->topic_order + 1) : 1;
-    // }
-
-    // public function get_next_topic_order($course_id)
-    // {
-    //     $count = 0;
-    //     $this->db->where('course_id', $course_id);
-    //     $count = $this->db->count_all_results('topic');
-    //     return $count + 1;
-    // }
     public function get_next_topic_order($course_id)
     {
         $this->db->select('COUNT(*) as total');

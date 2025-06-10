@@ -66,8 +66,7 @@ $route['Admin_auth'] = 'Admin_authController/index';
 $route['Teacher_auth'] = 'Teacher_authController/index';
 $route['Student_auth'] = 'Student_authController/index';
 
-$route['create_course_a'] = 'CourseController/index';
-$route['courses_admin'] = 'CourseController/list_all';
+
 $route['Student_auth'] = 'Student_authController/index';
 
 
@@ -168,6 +167,8 @@ $route['profile_manage_student'] = 'StudentController/profile_manage_student';
 
 
 // course controller for handeling the courses
+$route['create_course_a'] = 'CourseController/index';
+$route['courses_admin'] = 'CourseController/list_all';
 $route['course_overview_admin'] = 'CourseController/course_overview';
 $route['book_material_admin/(:num)'] = 'CourseController/book_material/$1';
 $route['list_chapters/(:num)'] = 'CourseController/list_chapters/$1';
