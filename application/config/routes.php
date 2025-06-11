@@ -133,7 +133,6 @@ $route['pass_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
 
 
-
 // Instructor Routes
 $route['Instructor'] = 'InstructorController/index';
 $route['Instructor_dashboard'] = 'InstructorController/index';
