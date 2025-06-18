@@ -72,7 +72,6 @@ $route['Student_auth'] = 'Student_authController/index';
 
 
 
-
 // Super Admin Routes
 $route['super_admin'] = 'Super_adminController/index';
 $route['super_admin_dashboard'] = 'Super_adminController/index';
@@ -182,3 +181,9 @@ $route['add_topic_admin/(:num)'] = 'CourseController/add_topic/$1';
 $route['add_material_admin/(:num)'] = 'CourseController/add_material/$1';
 // $route['edit_topics_admin/(:num)'] = 'CourseController/edit_topic/$1';
 $route['delete_topic_admin/(:num)'] = 'CourseController/delete_topic/$1';
+
+// categories page
+$route['categories'] = 'CategoryController/index';
+$route['create_category'] = 'CategoryController/create';
+$route['update_category/(:num)'] = 'CategoryController/update/$1';
+$route['delete_category/(:num)'] = 'CategoryController/delete/$1';

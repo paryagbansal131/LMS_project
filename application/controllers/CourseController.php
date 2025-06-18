@@ -9,6 +9,8 @@ class CourseController extends CI_Controller
     {
         parent::__construct();
         $this->load->model('CourseModel');
+        $this->load->model('CategoryModel');
+
     }
     private function generate_filename_from_title($title, $extension)
     {
@@ -137,7 +139,9 @@ class CourseController extends CI_Controller
             redirect('create_courses_admin');
         }
 
-        $this->load->view('admin/create_courses');
+        $data['categories'] = $this->CategoryModel->getAllCategories(); 
+
+        $this->load->view('admin/create_courses',$data);
     }
 
     // READ - Only show active courses
@@ -191,10 +195,11 @@ class CourseController extends CI_Controller
     {
         // Load required libraries
         $this->load->library('upload');
-        $this->load->library('form_validation');
 
         // Get course data
         $data['course'] = $this->CourseModel->get_course_by_id($id);
+        $data['categories'] = $this->CategoryModel->getAllCategories(); 
+
 
         // Check if course exists
         if (!$data['course']) {
@@ -206,16 +211,7 @@ class CourseController extends CI_Controller
         // Handle form submission
         if ($this->input->post('update_course')) {
 
-            // Set form validation rules
-            $this->form_validation->set_rules('title', 'Course Title', 'required|trim');
-            $this->form_validation->set_rules('total_lessons', 'Total Lessons', 'required|numeric');
-            $this->form_validation->set_rules('selling_price', 'Selling Price', 'required|numeric');
-
-            if ($this->form_validation->run() == FALSE) {
-                // Validation failed - reload form with errors
-                $this->load->view('edit_courses_admin', $data);
-                return;
-            }
+            
 
             // Handle thumbnail upload
             $thumbnail = $data['course']->thumbnail_img; // Keep existing thumbnail by default
@@ -316,7 +312,7 @@ class CourseController extends CI_Controller
             }
         } else {
             // Just loading the edit form - no POST data
-            $this->load->view('admin/course_edit', $data);
+        $this->load->view('admin/course_edit', $data);
         }
     }
 
@@ -456,42 +452,6 @@ class CourseController extends CI_Controller
         }
 
     }
-
-    // public function add_material($course_id = null)
-    // {
-    //     $data['course'] = $this->CourseModel->get_course_by_id($course_id);
-    //     $data['topic'] = $this->CourseModel->get_topic_by_id($course_id);
-    //     if (isset($_POST['add_material'])) {
-    //         $data = array(
-    //             'course_id' => $this->input->post('course_id'),
-    //             'topic_id' => $this->input->post('topic_id'),
-    //             'name_chapter' => $this->input->post('book_name'),
-    //             'material' => $this->input->post('book_material'),
-    //             'chapter_order' => $this->get_next_chapter_order($this->input->post('topic_id')),
-    //             'chapter_formatting' => $this->input->post('chapter_formatting'),
-    //             'custom_type' => $this->input->post('custom_tile'),
-    //             'availability' => $this->input->post('availablity_setting'),
-    //             'id_number' => $this->input->post('id_number'),
-    //         );
-
-    //         if (isset($_POST['sub_chapter'])) {
-    //             $data['sub_chapter'] = $this->input->post('sub_chapter');
-
-    //         }
-
-    //         $insert = $this->CourseController->insert_chapter($data);
-
-    //         if ($insert) {
-    //             $this->session->set_flashdata('success', 'Chapter added successfully!');
-    //         } else {
-    //             $this->session->set_flashdata('error', 'Failed to add chapter.');
-    //         }
-
-    //         redirect('add_material_admin' . $data['topic_id']);
-    //     }
-    //     $this->load->view('admin/add_material', $data);
-    // }
-
     public function book_material($course_id = NULL)
     {
         $data['course'] = $this->CourseModel->get_course_by_id($course_id);
@@ -607,43 +567,7 @@ class CourseController extends CI_Controller
             redirect('your_default_course_page'); // Fallback redirect
         }
     }
-    // public function edit_chapter($id)
-    // {
-    //     $this->load->model('CourseController');
-    //     $data['chapter'] = $this->CourseController->get_chapter_by_id($id);
-
-    //     if (isset($_POST['update_material'])) {
-    //         $update_data = array(
-    //             'name_chapter' => $this->input->post('book_name'),
-    //             'material' => $this->input->post('book_material'),
-    //             'chapter_formatting' => $this->input->post('chapter_formatting'),
-    //             'custom_type' => $this->input->post('custom_tile'),
-    //             'availability' => $this->input->post('availablity_setting'),
-    //             'id_number' => $this->input->post('id_number'),
-    //         );
-
-    //         $this->CourseController->update_chapter($id, $update_data);
-    //         $this->session->set_flashdata('success', 'Chapter updated successfully!');
-    //         redirect('list_chapters/' . $data['chapter']->topic_id);
-    //     }
-
-    //     $this->load->view('admin/add_material', $data);
-    // }
-
-    // public function delete_chapter($id)
-    // {
-    //     $this->load->model('CourseController');
-    //     $chapter = $this->CourseController->get_chapter_by_id($id);
-    //     if ($chapter) {
-    //         $this->CourseController->delete_chapter($id);
-    //         $this->session->set_flashdata('success', 'Chapter deleted.');
-    //         redirect('list_chapters/' . $chapter->topic_id);
-    //     } else {
-    //         $this->session->set_flashdata('error', 'Chapter not found.');
-    //         redirect('add_topic_admin/2');
-    //     }
-    // }
-
+  
     private function get_next_chapter_order($topic_id)
     {
         $this->db->select_max('chapter_order');

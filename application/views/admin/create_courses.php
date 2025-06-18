@@ -77,12 +77,7 @@
                                 <div class="mb-3">
                                     <label class="form-label" for="what_youll_learn">What you'll learn</label>
                                     <textarea name="what_youll_learn" id="what_youll_learn" class="ckeditor" required>
-        <!-- <ul>
-            <li>Structure, Figma (Software), Prototype</li>
-            <li>Four Dashboards: Ecommerce, Analytics, Course etc.</li>
-            <li>Create calendar, chat and email app pages.</li>
-            <li>Add authentication pages</li>
-        </ul> -->
+       
     </textarea>
                                 </div>
 

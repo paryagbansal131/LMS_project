@@ -2,9 +2,7 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 class AdminController extends CI_Controller
-{
-
-
+{ 
     public function __construct()
     {
         parent::__construct();
@@ -16,6 +14,7 @@ class AdminController extends CI_Controller
         $this->load->model('TeacherModel');
         $this->load->model('ExperienceModel');
         $this->load->model('CourseModel');
+        $this->load->model('CategoryModel');
         $this->load->model('SkillModel');
         $this->load->model('QualificationModel');
         $this->load->library('upload');
