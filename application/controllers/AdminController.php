@@ -65,7 +65,6 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/create_courses', $this->data);
     }
-
     public function course_overview($course_id = null)
     {
         // Validate course ID
@@ -97,7 +96,6 @@ class AdminController extends CI_Controller
 
         $this->load->view('admin/course_overview', $data);
     }
-
     private function get_course_images($course_id)
     {
         try {
@@ -122,7 +120,6 @@ class AdminController extends CI_Controller
             return array();
         }
     }
-
     public function edit_courses()
     {
         $this->load->view('admin/course_edit', $this->data);
@@ -131,7 +128,6 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/course_checkout', $this->data);
     }
-
     public function users_students()
     {
         $this->load->view('admin/user_manage_student', $this->data);
@@ -668,7 +664,6 @@ class AdminController extends CI_Controller
 
 
     // experience controls
-
     public function instructor_experience($id = 2)
     {
 
@@ -851,7 +846,7 @@ class AdminController extends CI_Controller
     //         redirect(base_url('admin/instructor_experience_admin/' . $id));
     //     }
     // }
-    
+
     public function delete_teacher_experience($id = null)
     {
         try {

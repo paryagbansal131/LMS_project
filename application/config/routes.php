@@ -97,6 +97,8 @@ $route['permissions_successful_super_admin'] = 'Super_adminController/permission
 $route['message_super_admin'] = 'Super_adminController/message';
 $route['earnings_super_admin'] = 'Super_adminController/earnings';
 
+
+
 // Admin
 $route['admin'] = 'AdminController/index';
 $route['admin_dashboard'] = 'AdminController/index';
@@ -133,6 +135,7 @@ $route['pass_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
 
 
+
 // Instructor Routes
 $route['Instructor'] = 'InstructorController/index';
 $route['Instructor_dashboard'] = 'InstructorController/index';
@@ -149,6 +152,8 @@ $route['course_overview_Instructor'] = 'InstructorController/course_overview';
 $route['course_checkout_Instructor'] = 'InstructorController/course_checkout_payments';
 $route['message_Instructor'] = 'InstructorController/message';
 $route['earnings_Instructor'] = 'InstructorController/earnings';
+
+
 
 // Student Routes
 $route['student'] = 'StudentController/index';

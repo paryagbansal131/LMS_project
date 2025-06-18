@@ -383,7 +383,7 @@ class CourseController extends CI_Controller
 
         $this->CourseModel->delete_course($id);
         $this->session->set_flashdata('success', 'Course permanently deleted.');
-        redirect('list_all');
+        redirect('courses_admin');
     }
 
     // Debug method to check posted data
