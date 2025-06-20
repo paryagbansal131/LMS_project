@@ -58,6 +58,13 @@
                                         value="<?= isset($edit_category) ? htmlspecialchars($edit_category->category_name) : '' ?>" 
                                         required>
                                 </div>
+                                <div class="mb-3">
+                                    <label for="categoryName" class="form-label">Category Icon</label>
+                                    <input type="text" class="form-control" id="iconName" name="icon"
+                                        placeholder="Enter icon" 
+                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->icon) : '' ?>" 
+                                        required>
+                                </div>
                                 
                                 <div class="mb-3">
                                     <label class="form-label">Type</label>
@@ -106,6 +113,9 @@
                                             <button type="reset" class="btn btn-light">Clear</button>
                                             <button type="submit" class="btn btn-primary">Add Category</button>
                                         <?php endif; ?>
+                                        <a href="<?= base_url('category_icon') ?>" class="btn btn-success">
+                            <i class="ri-add-line align-bottom me-1"></i> Select Icon
+                        </a>
                                     </div>
                                 </div>
                             </form>
@@ -129,6 +139,7 @@
                                             <tr>
                                                 <th scope="col">ID</th>
                                                 <th scope="col">Category Name</th>
+                                                <th scope="col">Category Icon</th>
                                                 <th scope="col">Sub Categories Count</th>
                                                 <th scope="col">Action</th>
                                             </tr>
@@ -153,6 +164,11 @@
                                                                 <span class="badge bg-success-subtle text-success">Main Category</span>
                                                             </div>
                                                         </div>
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge bg-info-subtle text-info bg-warning-subtle text-warning">
+                                                            <?= isset($category->icon) ? $category->icon : '' ?> 
+                                                        </span>
                                                     </td>
                                                     <td>
                                                         <span class="badge bg-info-subtle text-info">

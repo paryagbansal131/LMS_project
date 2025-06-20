@@ -39,13 +39,17 @@ class CategoryController extends CI_Controller
 
         $this->load->view('admin/category', $data);
     }
-
+    public function category_icon()
+    {
+        $this->load->view('admin/icons');
+    }
     public function create()
     {
         if ($this->input->post()) {
             $category_name = trim($this->input->post('category_name'));
             $sub_category = $this->input->post('sub_category');
             $parent_id = $this->input->post('parent_id');
+            $icon = $this->input->post('icon');
 
             // Validation
             if (empty($category_name)) {
@@ -66,6 +70,7 @@ class CategoryController extends CI_Controller
             $data = array(
                 'category_name' => $category_name,
                 'sub_category' => $sub_category,
+                'icon' => $icon,
                 'parent_id' => !empty($parent_id) ? $parent_id : null
             );
 
@@ -141,6 +146,7 @@ class CategoryController extends CI_Controller
             $category_name = trim($this->input->post('category_name'));
             $sub_category = $this->input->post('sub_category');
             $parent_id = $this->input->post('parent_id');
+            $icon = $this->input->post('icon');
 
             // Validation
             if (empty($category_id) || empty($category_name)) {
@@ -169,6 +175,7 @@ class CategoryController extends CI_Controller
             $data = array(
                 'category_name' => $category_name,
                 'sub_category' => $sub_category,
+                'icon' => $icon,
                 'parent_id' => !empty($parent_id) ? $parent_id : null,
                 'updated_at' => date('Y-m-d H:i:s')
             );

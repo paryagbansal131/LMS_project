@@ -736,7 +736,7 @@
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>report_analytics_admin" role="button"
                                 aria-expanded="false" aria-controls="sidebarAuth">
-                                <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Reports and
+                                <i class="ri-file-list-3-line"></i> <span data-key="t-reports-analytics">Reports and
                                     Analytics</span>
                             </a>
                         </li>
@@ -773,20 +773,26 @@
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>earnings_admin" role="button"
                                 aria-expanded="false" aria-controls="sidebarEarnings">
-                                <i class="ri-hand-coin-line"></i> <span data-key="t-pages">Earnings</span>
+                                <i class="ri-hand-coin-line"></i> <span data-key="t-earnings">Earnings</span>
                             </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_admin" d role="button"
                                 aria-expanded="false" aria-controls="sidebarLiveClasses">
-                                <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
+                                <i class="ri-stack-line"></i> <span data-key="t-live-classes">Live Classes</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>blogs_admin" d role="button"
                                 aria-expanded="false" aria-controls="sidebarLiveClasses">
-                                <i class="ri-layout-top-line"></i> <span data-key="t-advance-ui">Blogs</span>
+                                <i class="ri-layout-top-line"></i> <span data-key="t-blogs">Blogs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>categories" d role="button"
+                                aria-expanded="false" aria-controls="sidebarLiveClasses">
+                                <i class="ri-layout-top-line"></i> <span data-key="t-category">Categories</span>
                             </a>
                         </li>
                     </ul>

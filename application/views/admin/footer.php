@@ -66,8 +66,8 @@
 <!-- jQuery (must be before Summernote) -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
- <!-- init js -->
-    <script src="<?= base_url()?>assets/js/pages/form-editor.init.js"></script>
+<!-- init js -->
+<script src="<?= base_url() ?>assets/js/pages/form-editor.init.js"></script>
 <script src="<?= base_url() ?>assets/libs/quill/quill.min.js"></script>
 <!-- Summernote -->
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
@@ -95,11 +95,14 @@
 <!-- dropzone js -->
 <script src="<?= base_url() ?>assets/libs/dropzone/dropzone-min.js"></script>
 <!-- <script src="< ?= base_url() ?> assets/libs/masonry-layout/masonry.pkgd.min.js"></script> -->
+
 <!-- project-create init -->
 <script src="<?= base_url() ?>assets/js/pages/project-create.init.js"></script>
 <!-- Dashboard init -->
 <script src="<?= base_url() ?>assets/js/pages/dashboard-ecommerce.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/dashboard-crm.init.js"></script>
+ <!-- materialdesign icon js-->
+ <script src="<?= base_url() ?>assets//js/pages/remix-icons-listing.js"></script>
 <!-- App js -->
 <script src="<?= base_url() ?>assets/js/app.js"></script>
 <!-- list.js min js -->
