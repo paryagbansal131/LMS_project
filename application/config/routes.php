@@ -110,6 +110,13 @@ $route['delete_experience_admin/(:any)'] = 'AdminController/delete_teacher_exper
 // $route['users_instructor_admin'] = 'AdminController/users_teacher';
 $route['add_teacher_admin'] = 'AdminController/profile_teacher';
 
+// blogs admin controller 
+$route['blogs_admin'] = 'BlogController/index';
+$route['blog/(:num)'] = 'BlogController/view/$1';
+$route['create_blog_admin'] = 'BlogController/create';
+$route['blog_edit_admin/(:num)'] = 'BlogController/edit/$1';
+$route['blog_delete_admin/(:num)'] = 'BlogController/delete/$1';
+
 // course admin routes
 $route['course_checkout_admin'] = 'AdminController/course_checkout_payments';
 /* $route['create_courses2_admin'] = 'AdminController/create_courses2';

@@ -783,6 +783,12 @@
                                 <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>blogs_admin" d role="button"
+                                aria-expanded="false" aria-controls="sidebarLiveClasses">
+                                <i class="ri-layout-top-line"></i> <span data-key="t-advance-ui">Blogs</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
