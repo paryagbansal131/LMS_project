@@ -38,7 +38,7 @@ include "header.php";
                         </a>
                     </div>
                 </div>
-                
+
             </div>
 
             <!-- Courses Grid -->
@@ -61,32 +61,40 @@ include "header.php";
                                             </div>
                                             <div class="flex-shrink-0">
                                                 <div class="dropdown">
-                                                    <button class="btn btn-link text-muted p-1 fs-16" 
-                                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <button class="btn btn-link text-muted p-1 fs-16" data-bs-toggle="dropdown"
+                                                        aria-haspopup="true" aria-expanded="false">
                                                         <i class="ri-more-2-fill"></i>
                                                     </button>
                                                     <div class="dropdown-menu dropdown-menu-end">
                                                         <?php if ($course->status === 'active'): ?>
-                                                            <a class="dropdown-item" href="<?= base_url('CourseController/course_overview/' . $course->id) ?>">
+                                                            <a class="dropdown-item"
+                                                                href="<?= base_url('CourseController/course_overview/' . $course->id) ?>">
                                                                 <i class="ri-eye-fill align-bottom me-2 text-primary"></i> View
                                                             </a>
-                                                            <a class="dropdown-item" href="<?= base_url('CourseController/edit/' . $course->id) ?>">
+                                                            <a class="dropdown-item"
+                                                                href="<?= base_url('CourseController/edit/' . $course->id) ?>">
                                                                 <i class="ri-pencil-fill align-bottom me-2 text-success"></i> Edit
                                                             </a>
                                                             <div class="dropdown-divider"></div>
-                                                            <a class="dropdown-item" href="<?= base_url('CourseController/delete/' . $course->id) ?>" 
-                                                               onclick="return confirm('Are you sure you want to delete this course?')">
-                                                                <i class="ri-delete-bin-fill align-bottom me-2 text-danger"></i> Delete
+                                                            <a class="dropdown-item"
+                                                                href="<?= base_url('CourseController/delete/' . $course->id) ?>"
+                                                                onclick="return confirm('Are you sure you want to delete this course?')">
+                                                                <i class="ri-delete-bin-fill align-bottom me-2 text-danger"></i>
+                                                                Delete
                                                             </a>
                                                         <?php else: ?>
-                                                            <a class="dropdown-item" href="<?= base_url('CourseController/restore/' . $course->id) ?>" 
-                                                               onclick="return confirm('Are you sure you want to restore this course?')">
-                                                                <i class="ri-refresh-line align-bottom me-2 text-success"></i> Restore
+                                                            <a class="dropdown-item"
+                                                                href="<?= base_url('CourseController/restore/' . $course->id) ?>"
+                                                                onclick="return confirm('Are you sure you want to restore this course?')">
+                                                                <i class="ri-refresh-line align-bottom me-2 text-success"></i>
+                                                                Restore
                                                             </a>
                                                             <div class="dropdown-divider"></div>
-                                                            <a class="dropdown-item" href="<?= base_url('CourseController/permanent_delete/' . $course->id) ?>" 
-                                                               onclick="return confirm('Are you sure you want to permanently delete this course? This action cannot be undone!')">
-                                                                <i class="ri-delete-bin-fill align-bottom me-2 text-danger"></i> Delete Permanently
+                                                            <a class="dropdown-item"
+                                                                href="<?= base_url('CourseController/permanent_delete/' . $course->id) ?>"
+                                                                onclick="return confirm('Are you sure you want to permanently delete this course? This action cannot be undone!')">
+                                                                <i class="ri-delete-bin-fill align-bottom me-2 text-danger"></i>
+                                                                Delete Permanently
                                                             </a>
                                                         <?php endif; ?>
                                                     </div>
@@ -100,25 +108,27 @@ include "header.php";
                                                 <div class="avatar-lg">
                                                     <div class="avatar-title bg-light rounded">
                                                         <?php if (!empty($course->thumbnail_img) && file_exists('./uploads/thumbnails/' . $course->thumbnail_img)): ?>
-                                                            <img src="<?= base_url('uploads/thumbnails/' . $course->thumbnail_img) ?>" 
-                                                                 alt="<?= htmlspecialchars($course->title) ?>" 
-                                                                 class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                                                            <img src="<?= base_url('uploads/thumbnails/' . $course->thumbnail_img) ?>"
+                                                                alt="<?= htmlspecialchars($course->title) ?>"
+                                                                class="img-fluid rounded"
+                                                                style="width: 60px; height: 60px; object-fit: cover;">
                                                         <?php else: ?>
-                                                            <img src="<?= base_url('assets/images/course-placeholder.png') ?>" 
-                                                                 alt="Default course image" 
-                                                                 class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                                                            <img src="<?= base_url('assets/images/course-placeholder.png') ?>"
+                                                                alt="Default course image" class="img-fluid rounded"
+                                                                style="width: 60px; height: 60px; object-fit: cover;">
                                                         <?php endif; ?>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="flex-grow-1">
                                                 <h5 class="mb-1 fs-16">
-                                                    <a href="<?= base_url('CourseController/course_overview/' . $course->id) ?>" 
-                                                       class="text-body <?= $course->status === 'inactive' ? 'text-muted' : '' ?>">
+                                                    <a href="<?= base_url('CourseController/course_overview/' . $course->id) ?>"
+                                                        class="text-body <?= $course->status === 'inactive' ? 'text-muted' : '' ?>">
                                                         <?= htmlspecialchars($course->title) ?>
                                                     </a>
                                                 </h5>
-                                                <p class="text-muted mb-0 small" style="height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                                                <p class="text-muted mb-0 small"
+                                                    style="height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
                                                     <?= word_limiter(strip_tags($course->about_course), 15) ?>
                                                 </p>
                                             </div>
@@ -128,15 +138,15 @@ include "header.php";
                                         <div class="d-flex gap-3 mb-3 flex-wrap">
                                             <small class="text-muted">
                                                 <i class="ri-star-fill text-warning me-1"></i>
-                                                <?= number_format((float)$course->rating, 1) ?>
+                                                <?= number_format((float) $course->rating, 1) ?>
                                             </small>
-                                            <?php if ((float)$course->selling_price > 0): ?>
+                                            <?php if ((float) $course->selling_price > 0): ?>
                                                 <small class="text-muted">
                                                     <i class="ri-price-tag-3-line me-1"></i>
                                                     ₹<?= $course->selling_price ?>
-                                                    <?php if (((float)$course->actual_price) > ((float)$course->selling_price)): ?>
+                                                    <?php if (((float) $course->actual_price) > ((float) $course->selling_price)): ?>
                                                         <span class="text-decoration-line-through text-muted ms-1">
-                                                            ₹<?= number_format((float)$course->actual_price) ?>
+                                                            ₹<?= number_format((float) $course->actual_price) ?>
                                                         </span>
                                                     <?php endif; ?>
                                                 </small>
@@ -163,8 +173,8 @@ include "header.php";
 
                                             <!-- Progress Bar -->
                                             <div class="progress progress-sm mb-3">
-                                                <div class="progress-bar <?= $course->status === 'active' ? 'bg-primary' : 'bg-secondary' ?>" 
-                                                     role="progressbar" style="width: 100%;">
+                                                <div class="progress-bar <?= $course->status === 'active' ? 'bg-primary' : 'bg-secondary' ?>"
+                                                    role="progressbar" style="width: 100%;">
                                                 </div>
                                             </div>
 
@@ -203,33 +213,33 @@ include "header.php";
                                                 </span>
                                             <?php endif; ?>
                                         </div>
-                                        
+
                                         <!-- Quick Action Buttons -->
                                         <div class="flex-shrink-0">
                                             <div class="btn-group" role="group">
                                                 <?php if ($course->status === 'active'): ?>
-                                                    <a href="<?= base_url('CourseController/course_overview/' . $course->id) ?>" 
-                                                       class="btn btn-sm btn-outline-primary" title="View Course">
+                                                    <a href="<?= base_url('CourseController/course_overview/' . $course->id) ?>"
+                                                        class="btn btn-sm btn-outline-primary" title="View Course">
                                                         <i class="ri-eye-line fs-14"></i>
                                                     </a>
-                                                    <a href="<?= base_url('CourseController/edit/' . $course->id) ?>" 
-                                                       class="btn btn-sm btn-outline-success" title="Edit Course">
+                                                    <a href="<?= base_url('CourseController/edit/' . $course->id) ?>"
+                                                        class="btn btn-sm btn-outline-success" title="Edit Course">
                                                         <i class="ri-pencil-line fs-14"></i>
                                                     </a>
-                                                    <a href="<?= base_url('CourseController/delete/' . $course->id) ?>" 
-                                                       class="btn btn-sm btn-outline-danger" title="Delete Course"
-                                                       onclick="return confirm('Are you sure you want to delete this course?')">
+                                                    <a href="<?= base_url('CourseController/delete/' . $course->id) ?>"
+                                                        class="btn btn-sm btn-outline-danger" title="Delete Course"
+                                                        onclick="return confirm('Are you sure you want to delete this course?')">
                                                         <i class="ri-delete-bin-line fs-14"></i>
                                                     </a>
                                                 <?php else: ?>
-                                                    <a href="<?= base_url('CourseController/restore/' . $course->id) ?>" 
-                                                       class="btn btn-sm btn-outline-success" title="Restore Course"
-                                                       onclick="return confirm('Restore this course?')">
+                                                    <a href="<?= base_url('CourseController/restore/' . $course->id) ?>"
+                                                        class="btn btn-sm btn-outline-success" title="Restore Course"
+                                                        onclick="return confirm('Restore this course?')">
                                                         <i class="ri-refresh-line fs-14"></i>
                                                     </a>
-                                                    <a href="<?= base_url('CourseController/permanent_delete/' . $course->id) ?>" 
-                                                       class="btn btn-sm btn-outline-danger" title="Delete Permanently"
-                                                       onclick="return confirm('Permanently delete this course? This cannot be undone!')">
+                                                    <a href="<?= base_url('CourseController/permanent_delete/' . $course->id) ?>"
+                                                        class="btn btn-sm btn-outline-danger" title="Delete Permanently"
+                                                        onclick="return confirm('Permanently delete this course? This cannot be undone!')">
                                                         <i class="ri-delete-bin-2-line fs-14"></i>
                                                     </a>
                                                 <?php endif; ?>
@@ -265,7 +275,7 @@ include "header.php";
                 <div class="col-sm-6">
                     <div>
                         <p class="mb-sm-0 text-muted">
-                            Showing <span class="fw-semibold">1</span> to <span class="fw-semibold">10</span> 
+                            Showing <span class="fw-semibold">1</span> to <span class="fw-semibold">10</span>
                             of <span class="fw-semibold text-decoration-underline"><?= count($courses) ?></span> entries
                         </p>
                     </div>
@@ -306,8 +316,8 @@ include "header.php";
             </div>
             <div class="modal-body">
                 <div class="text-center">
-                    <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" 
-                               colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                    <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop"
+                        colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
                     <div class="mt-4 pt-2 fs-15">
                         <h4>Are you Sure?</h4>
                         <p class="text-muted mx-4 mb-0">Are you sure you want to perform this action?</p>

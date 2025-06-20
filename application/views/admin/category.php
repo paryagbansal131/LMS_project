@@ -61,7 +61,7 @@
                                 
                                 <div class="mb-3">
                                     <label class="form-label">Type</label>
-                                    <div>
+                                    <div >
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="sub_category" id="mainCategory"
                                                 value="0" <?= (isset($edit_category) && $edit_category->sub_category == 0) || !isset($edit_category) ? 'checked' : '' ?>>
@@ -130,7 +130,6 @@
                                                 <th scope="col">ID</th>
                                                 <th scope="col">Category Name</th>
                                                 <th scope="col">Sub Categories Count</th>
-                                                <th scope="col">Created Date</th>
                                                 <th scope="col">Action</th>
                                             </tr>
                                         </thead>
@@ -160,11 +159,7 @@
                                                             <?= isset($category->sub_count) ? $category->sub_count : '0' ?> Sub Categories
                                                         </span>
                                                     </td>
-                                                    <td>
-                                                        <span class="fs-13">
-                                                            <?= isset($category->created_at) ? date('d M Y', strtotime($category->created_at)) : 'N/A' ?>
-                                                        </span>
-                                                    </td>
+                                                    
                                                     <td>
                                                         <div class="hstack gap-2">
                                                             <a href="<?= base_url('CategoryController/edit/' . $category->id) ?>" 
@@ -215,7 +210,6 @@
                                                 <th scope="col">ID</th>
                                                 <th scope="col">Sub Category Name</th>
                                                 <th scope="col">Parent Category</th>
-                                                <th scope="col">Created Date</th>
                                                 <th scope="col">Action</th>
                                             </tr>
                                         </thead>
@@ -245,11 +239,7 @@
                                                             <?= htmlspecialchars($category->parent_category_name ?? 'N/A') ?>
                                                         </span>
                                                     </td>
-                                                    <td>
-                                                        <span class="fs-13">
-                                                            <?= isset($category->created_at) ? date('d M Y', strtotime($category->created_at)) : 'N/A' ?>
-                                                        </span>
-                                                    </td>
+                                                    
                                                     <td>
                                                         <div class="hstack gap-2">
                                                             <a href="<?= base_url('CategoryController/edit/' . $category->id) ?>" 
