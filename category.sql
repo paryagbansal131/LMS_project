@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 20, 2025 at 11:17 AM
+-- Generation Time: Jun 20, 2025 at 12:55 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -42,12 +42,13 @@ CREATE TABLE `category` (
 --
 
 INSERT INTO `category` (`id`, `category_name`, `sub_category`, `link`, `icon`, `parent_id`, `updated_at`) VALUES
-(1, 'cat1', NULL, NULL, NULL, NULL, '2025-06-18 21:03:23'),
-(2, 'cat2 ', NULL, NULL, NULL, NULL, '2025-06-18 21:03:23'),
-(3, 'cat31', '1', NULL, NULL, '1', '2025-06-18 17:34:47'),
+(1, 'cat1', NULL, NULL, ' ri-home-4-line', NULL, '2025-06-20 10:16:04'),
+(2, 'cat2', '1', NULL, ' ri-home-4-line', '14', '2025-06-20 06:46:41'),
+(3, 'cat31', '1', NULL, ' ri-home-4-line', '1', '2025-06-20 10:16:06'),
 (7, 'cat test', '0', NULL, NULL, NULL, '2025-06-19 08:09:07'),
-(9, 'cat32', '0', NULL, NULL, NULL, '2025-06-19 08:10:43'),
-(13, 'catt', '0', NULL, NULL, NULL, '2025-06-19 08:12:09');
+(9, 'cat32', '0', NULL, ' ri-home-4-line', NULL, '2025-06-20 10:16:08'),
+(13, 'catt', '0', NULL, NULL, NULL, '2025-06-19 08:12:09'),
+(14, 'home Select', '0', NULL, ' ri-home-4-line', NULL, '2025-06-20 10:12:38');
 
 --
 -- Indexes for dumped tables
@@ -67,7 +68,7 @@ ALTER TABLE `category`
 -- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
