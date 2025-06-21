@@ -726,7 +726,7 @@
                                             data-key="t-level-1.1"> Instructors </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="<?= base_url() ?>users_student_admin" class="nav-link"
+                                        <a href="<?= base_url() ?>user_manage_student" class="nav-link"
                                             data-key="t-level-1.2"> Students </a>
                                     </li>
                                 </ul>

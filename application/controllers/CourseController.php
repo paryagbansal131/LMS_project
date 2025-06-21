@@ -108,7 +108,7 @@ class CourseController extends CI_Controller
                 'key_highlights' => $key_features_json,
 
                 // Form: name="status" -> DB: status (or default to active)
-                'status' => $this->input->post('status') ? $this->input->post('status') : 'active',
+                'status' => 'PendingApproval',
 
                 // Column 18: deleted_at (will be null for new records)
                 'deleted_at' => null,
@@ -120,7 +120,14 @@ class CourseController extends CI_Controller
                 'created_at' => date('Y-m-d H:i:s'),
 
                 // Additional field from form
-                'ending_date' => $this->input->post('ending_date')
+                'ending_date' => $this->input->post('ending_date'),
+
+                // New fields
+                'meta_title' => $this->input->post('meta_title'),
+                'slug' => $this->input->post('slug'),
+                'meta_keywords' => $this->input->post('meta_keywords'),
+                'order' => $this->input->post('order'),
+                'meta_description' => $this->input->post('meta_description'),
             );
 
             $result = $this->CourseModel->insert_course($data);
@@ -198,8 +205,16 @@ class CourseController extends CI_Controller
 
         // Get course data
         $data['course'] = $this->CourseModel->get_course_by_id($id);
-        $data['categories'] = $this->CategoryModel->getAllCategories(); 
+        $data['categories'] = $this->CategoryModel->getAllCategories();
 
+        // Decode key_highlights for checked features
+        $data['existing_key_features'] = array();
+        if (!empty($data['course']->key_highlights)) {
+            $decoded_features = json_decode($data['course']->key_highlights, true);
+            if (is_array($decoded_features)) {
+                $data['existing_key_features'] = $decoded_features;
+            }
+        }
 
         // Check if course exists
         if (!$data['course']) {
@@ -282,7 +297,7 @@ class CourseController extends CI_Controller
                 // Media and features
                 'course_trailer' => $this->input->post('reference_video_link') ? $this->input->post('reference_video_link') : '',
                 'thumbnail_img' => $thumbnail,
-                'key_features' => $key_features_json,
+                'key_highlights' => $key_features_json,
 
                 // Status and dates
                 'status' => $this->input->post('status') ? $this->input->post('status') : 'active',
@@ -291,6 +306,13 @@ class CourseController extends CI_Controller
 
                 // 'created_at' - Don't update this
                 // 'deleted_at' - Don't update this unless restoring/deleting
+
+                // New fields
+                'meta_title' => $this->input->post('meta_title'),
+                'slug' => $this->input->post('slug'),
+                'meta_keywords' => $this->input->post('meta_keywords'),
+                'order' => $this->input->post('order'),
+                'meta_description' => $this->input->post('meta_description'),
             );
 
             // Update the course
@@ -298,14 +320,7 @@ class CourseController extends CI_Controller
 
             if ($result) {
                 $this->session->set_flashdata('success', 'Course updated successfully.');
-
-                // Debug info for key features (optional - remove in production)
-                if ($key_features && is_array($key_features)) {
-                    $features_text = implode(', ', $key_features);
-                    $this->session->set_flashdata('info', 'Updated features: ' . $features_text);
-                }
-
-                redirect('courses_admin');
+                redirect("edit_course/$id");
             } else {
                 $this->session->set_flashdata('error', 'Failed to update course.');
                 $this->load->view('edit_courses_admin', $data);
@@ -575,6 +590,39 @@ class CourseController extends CI_Controller
         $query = $this->db->get('chapter');
         $max = $query->row()->chapter_order;
         return ($max !== null) ? $max + 1 : 1;
+    }
+
+    public function course_approval()
+    {
+        $this->load->model('CourseModel');
+        $data['pending_courses'] = $this->CourseModel->get_courses_by_status('PendingApproval');
+        $this->load->view('admin/course_approval', $data);
+    }
+    public function approve_course($id)
+    {
+        $this->CourseModel->update_course($id, ['status' => 'active']);
+        $this->session->set_flashdata('success', 'Course approved and activated.');
+        redirect('CourseController/course_approval');
+    }
+    public function reject_course($id)
+    {
+        $this->CourseModel->update_course($id, ['status' => 'inactive']);
+        $this->session->set_flashdata('error', 'Course rejected and set to inactive.');
+        redirect('CourseController/course_approval');
+    }
+    public function course_overview_pending_approval($course_id)
+    {
+        $this->load->model('CourseModel');
+        $course_data = $this->CourseModel->get_course_by_id($course_id);
+        if (empty($course_data)) {
+            show_error('Course not found', 404);
+            return;
+        }
+        $data = array(
+            'course_data' => $course_data,
+            'page_title' => 'Pending Approval Course Overview - ' . $course_data->title
+        );
+        $this->load->view('admin/course_overview_pending_approval', $data);
     }
 
 }

@@ -86,10 +86,10 @@
                                     </div>
                                 </div>
 
-                                <div class="mb-3">
+                                <div class="mb-3" id="parentCategorySection" style="display: none;">
                                     <label for="parent_id" class="form-label">Parent Category</label>
                                     <select name="parent_id" class="form-control" id="parent_id">
-                                        <option value="">— Select Parent Category (Optional) —</option>
+                                        <option value=""> >— Select Parent Category —< </option>
                                         <?php if (!empty($main_categories)): ?>
                                             <?php foreach ($main_categories as $cat): ?>
                                                 <option value="<?= $cat->id; ?>" 
@@ -99,9 +99,37 @@
                                             <?php endforeach; ?>
                                         <?php endif; ?>
                                     </select>
-                                    <small class="form-text text-muted">
-                                        Leave blank for main category, select parent for sub-category.
-                                    </small>
+                                    
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="meta_title" class="form-label">Meta Title</label>
+                                    <input type="text" class="form-control" id="meta_title" name="meta_title"
+                                        placeholder="Enter Meta Title"
+                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->meta_title) : '' ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="slug" class="form-label">Slug</label>
+                                    <input type="text" class="form-control" id="slug" name="slug"
+                                        placeholder="Enter Slug (URL)"
+                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->slug) : '' ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="meta_keywords" class="form-label">Meta Keywords</label>
+                                    <input type="text" class="form-control" id="meta_keywords" name="meta_keywords"
+                                        placeholder="Enter Meta Keywords (comma separated)"
+                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->meta_keywords) : '' ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="order" class="form-label">Order of Representation</label>
+                                    <input type="number" class="form-control" id="order" name="order"
+                                        placeholder="Enter Order (number)"
+                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->order) : '' ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="meta_description" class="form-label">Meta Description</label>
+                                    <textarea class="form-control" id="meta_description" name="meta_description" rows="2"
+                                        placeholder="Enter Meta Description"><?= isset($edit_category) ? htmlspecialchars($edit_category->meta_description) : '' ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
@@ -141,6 +169,9 @@
                                                 <th scope="col">Category Name</th>
                                                 <th scope="col">Category Icon</th>
                                                 <th scope="col">Sub Categories Count</th>
+                                                <th scope="col">Meta Title</th>
+                                                <th scope="col">Slug</th>
+                                                <th scope="col">Order</th>
                                                 <th scope="col">Action</th>
                                             </tr>
                                         </thead>
@@ -175,7 +206,9 @@
                                                             <?= isset($category->sub_count) ? $category->sub_count : '0' ?> Sub Categories
                                                         </span>
                                                     </td>
-                                                    
+                                                    <td><?= htmlspecialchars($category->meta_title ?? '') ?></td>
+                                                    <td><?= htmlspecialchars($category->slug ?? '') ?></td>
+                                                    <td><?= htmlspecialchars($category->order ?? '') ?></td>
                                                     <td>
                                                         <div class="hstack gap-2">
                                                             <a href="<?= base_url('CategoryController/edit/' . $category->id) ?>" 
@@ -226,6 +259,9 @@
                                                 <th scope="col">ID</th>
                                                 <th scope="col">Sub Category Name</th>
                                                 <th scope="col">Parent Category</th>
+                                                <th scope="col">Meta Title</th>
+                                                <th scope="col">Slug</th>
+                                                <th scope="col">Order</th>
                                                 <th scope="col">Action</th>
                                             </tr>
                                         </thead>
@@ -255,7 +291,9 @@
                                                             <?= htmlspecialchars($category->parent_category_name ?? 'N/A') ?>
                                                         </span>
                                                     </td>
-                                                    
+                                                    <td><?= htmlspecialchars($category->meta_title ?? '') ?></td>
+                                                    <td><?= htmlspecialchars($category->slug ?? '') ?></td>
+                                                    <td><?= htmlspecialchars($category->order ?? '') ?></td>
                                                     <td>
                                                         <div class="hstack gap-2">
                                                             <a href="<?= base_url('CategoryController/edit/' . $category->id) ?>" 
@@ -299,14 +337,24 @@
 document.addEventListener('DOMContentLoaded', function() {
     const radios = document.querySelectorAll('input[name="sub_category"]');
     const parentSelect = document.getElementById('parent_id');
-    
+    const parentSection = document.getElementById('parentCategorySection');
+
+    function toggleParentSection() {
+        const selected = document.querySelector('input[name="sub_category"]:checked');
+        if (selected && selected.value === '1') {
+            parentSection.style.display = '';
+        } else {
+            parentSection.style.display = 'none';
+            parentSelect.value = '';
+        }
+    }
+
     radios.forEach(radio => {
-        radio.addEventListener('change', function() {
-            if (this.value === '0') {
-                parentSelect.value = '';
-            }
-        });
+        radio.addEventListener('change', toggleParentSection);
     });
+
+    // Initial state on page load
+    toggleParentSection();
 });
 </script>
 

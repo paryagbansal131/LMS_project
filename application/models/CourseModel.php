@@ -16,6 +16,7 @@ class CourseModel extends CI_Model
     // CREATE - Insert new course
     public function insert_course($data)
     {
+        // Accepts meta_title, slug, meta_keywords, order, meta_description in $data
         return $this->db->insert($this->table, $data);
     }
 
@@ -165,6 +166,7 @@ class CourseModel extends CI_Model
     // UPDATE - Update course
     public function update_course($id, $data)
     {
+        // Accepts meta_title, slug, meta_keywords, order, meta_description in $data
         $this->db->where('id', $id);
         return $this->db->update($this->table, $data);
     }
@@ -478,6 +480,16 @@ class CourseModel extends CI_Model
         $this->db->where('parent_chapter_id', $parent_chapter_id);
         $result = $this->db->get('chapters')->row();
         return ($result->max_order === null) ? 1 : $result->max_order + 1;
+    }
+
+    public function get_courses_by_status($status)
+    {
+        $this->db->select('*');
+        $this->db->from($this->table);
+        $this->db->where('status', $status);
+        $this->db->order_by('created_at', 'DESC');
+        $query = $this->db->get();
+        return $query->result();
     }
 
 }

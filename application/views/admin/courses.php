@@ -36,11 +36,30 @@ include "header.php";
                         <a href="<?= base_url('CourseController/list_all') ?>" class="btn btn-outline-secondary ms-2">
                             <i class="ri-list-check align-bottom me-1"></i> All Courses
                         </a>
+                        <a href="<?= base_url('course_approval_admin') ?>" class="btn btn-warning ms-2">
+                            <i class="ri-time-line align-bottom me-1"></i> Pending Approval
+                        </a>
                     </div>
                 </div>
-
             </div>
-
+            <?php if ($this->session->flashdata('success')): ?>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <?= $this->session->flashdata('success') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+            <?php if ($this->session->flashdata('error')): ?>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <?= $this->session->flashdata('error') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+            <?php if ($this->session->flashdata('info')): ?>
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <?= $this->session->flashdata('info') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
             <!-- Courses Grid -->
             <div class="row">
                 <?php if (!empty($courses)): ?>

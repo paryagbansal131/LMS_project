@@ -18,6 +18,7 @@ include "header.php";
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         <?php endif; ?>
+
                         <?php if ($this->session->flashdata('info')): ?>
                             <div class="alert alert-dismissible fade show"
                                 style="background-color: #e0e7ff; color: #4b0082;" role="alert">
@@ -254,21 +255,21 @@ include "header.php";
                                         </div>
                                     </div>
                                     <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="mb-3">
-                                            <label for="skillsInput" class="form-label">Skills</label>
-                                            <select class="form-control" name="skillsInput" data-choices
-                                                data-choices-text-unique-true multiple id="skillsInput">
-                                                <option value="illustrator">Illustrator</option>
-                                                <option value="photoshop">Photoshop</option>
-                                                <option value="css">CSS</option>
-                                                <option value="html">HTML</option>
-                                                <option value="javascript" selected>Javascript</option>
-                                                <option value="python">Python</option>
-                                                <option value="php">PHP</option>
-                                            </select>
+                                        <div class="col-md-12">
+                                            <div class="mb-3">
+                                                <label for="skillsInput" class="form-label">Skills</label>
+                                                <select class="form-control" name="skillsInput" data-choices
+                                                    data-choices-text-unique-true multiple id="skillsInput">
+                                                    <option value="illustrator">Illustrator</option>
+                                                    <option value="photoshop">Photoshop</option>
+                                                    <option value="css">CSS</option>
+                                                    <option value="html">HTML</option>
+                                                    <option value="javascript" selected>Javascript</option>
+                                                    <option value="python">Python</option>
+                                                    <option value="php">PHP</option>
+                                                </select>
+                                            </div>
                                         </div>
-                                    </div>
                                     </div>
 
                                     <div class="row">
@@ -316,7 +317,7 @@ include "header.php";
                                         </div>
                                     </div>
 
-                                  
+
                                 </div>
 
                                 <!-- Account Information Section -->
@@ -429,122 +430,109 @@ include "header.php";
                                 <i class="ri-team-line me-2 text-primary"></i>Registered Teachers
                             </h5>
                         </div>
-                        <div class="card-body p-0">
-                            <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
-                                <table class="table table-hover mb-0">
-                                    <thead class="table-light sticky-top">
-                                        <tr>
-                                            <th scope="col" class="text-center">ID</th>
-                                            <th scope="col">Name</th>
-                                            <th scope="col" class="text-center">Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php
-                                        if (isset($teachers) && !empty($teachers)):
-                                            // Pagination variables
-                                            $total_teachers = count($teachers);
-                                            $teachers_per_page = 10;
-                                            $total_pages = ceil($total_teachers / $teachers_per_page);
-
-                                            // Get current page from URL parameter, default to 1
-                                            $current_page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-                                            $current_page = max(1, min($current_page, $total_pages));
-
-                                            // Calculate start and end indices for the current page
-                                            $start_index = ($current_page - 1) * $teachers_per_page;
-                                            $end_index = min($start_index + $teachers_per_page - 1, $total_teachers - 1);
-
-                                            // Display teachers for current page
-                                            for ($i = $start_index; $i <= $end_index; $i++):
-                                                $teacher = $teachers[$i];
-                                                $status_class = '';
-                                                switch ($teacher->status ?? 'active') {
-                                                    case 'active':
-                                                        $status_class = 'bg-success';
-                                                        break;
-                                                    case 'inactive':
-                                                        $status_class = 'bg-warning';
-                                                        break;
-                                                    case 'suspended':
-                                                        $status_class = 'bg-danger';
-                                                        break;
-                                                    case 'block':
-                                                        $status_class = 'bg-dark';
-                                                        break;
-                                                    default:
-                                                        $status_class = 'bg-success';
-                                                }
-                                                ?>
-                                                <tr>
-                                                    <td class="text-center">
-                                                        <span
-                                                            class="badge bg-primary">#<?php echo $teacher->teacher_id; ?></span>
-                                                    </td>
-                                                    <td>
-                                                        <div class="d-flex align-items-center">
-                                                            <div class="avatar-xs me-2">
-                                                                <div class="avatar-title rounded-circle bg-light text-primary">
-                                                                    <?php echo strtoupper(substr($teacher->f_name, 0, 1)); ?>
-                                                                </div>
-                                                            </div>
-                                                            <div>
-                                                                <h6 class="mb-0 font-size-14">
-                                                                    <?php echo $teacher->f_name . ' ' . $teacher->l_name; ?>
-                                                                </h6>
-                                                                <p class="text-muted mb-0 font-size-12">
-                                                                    <?php echo $teacher->email ?? ''; ?></p>
+                        <div class="card-body p-3">
+                            <?php
+                            if (isset($teachers) && !empty($teachers)):
+                                // Pagination variables
+                                $total_teachers = count($teachers);
+                                $teachers_per_page = 10;
+                                $total_pages = ceil($total_teachers / $teachers_per_page);
+                                $current_page = isset($_GET['page']) ? intval($_GET['page']) : 1;
+                                $current_page = max(1, min($current_page, $total_pages));
+                                $start_index = ($current_page - 1) * $teachers_per_page;
+                                $end_index = min($start_index + $teachers_per_page - 1, $total_teachers - 1);
+                                ?>
+                                <div class="row g-3" style="max-height: 600px; overflow-y: auto;">
+                                    <?php for ($i = $start_index; $i <= $end_index; $i++):
+                                        $teacher = $teachers[$i];
+                                        $status_class = '';
+                                        switch ($teacher->status ?? 'active') {
+                                            case 'active':
+                                                $status_class = 'bg-success';
+                                                break;
+                                            case 'inactive':
+                                                $status_class = 'bg-warning';
+                                                break;
+                                            case 'suspended':
+                                                $status_class = 'bg-danger';
+                                                break;
+                                            case 'block':
+                                                $status_class = 'bg-dark';
+                                                break;
+                                            default:
+                                                $status_class = 'bg-success';
+                                        }
+                                        ?>
+                                        <div class="col-12">
+                                            <div class="d-flex align-items-center p-3 rounded shadow-sm bg-white position-relative teacher-mini-card mb-2"
+                                                style="transition: box-shadow 0.2s; border: 1px solid #f1f1f1;">
+                                                <div class="position-absolute top-0 end-0 m-2">
+                                                    <span
+                                                        class="badge rounded-pill <?= $status_class ?> px-3 py-1 fs-12 shadow">
+                                                        <?= ucfirst($teacher->status ?? 'active') ?>
+                                                    </span>
+                                                </div>
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div id="teacher-avatar-<?= $teacher->teacher_id ?>"
+                                                        style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #ede7f6; border: 2px solid #6c63ff; overflow: hidden;">
+                                                        <?php if (!empty($teacher->profile_pic) && file_exists($teacher->profile_pic)): ?>
+                                                            <img src="<?= base_url($teacher->profile_pic) ?>" alt=""
+                                                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                                                        <?php else: ?>
+                                                            <span
+                                                                style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 1.5rem; font-weight: 700; color: #6c63ff; border-radius: 50%; background: #ede7f6;">
+                                                                <?= strtoupper(substr($teacher->f_name, 0, 1)) ?>
+                                                            </span>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <div>
+                                                            <h6 class="mb-0 fw-semibold text-primary fs-15">
+                                                                <?= $teacher->f_name . ' ' . $teacher->l_name; ?>
+                                                            </h6>
+                                                            <div class="text-muted small mb-0">
+                                                                <i class="ri-mail-line me-1"></i><?= $teacher->email ?? '' ?>
                                                             </div>
                                                         </div>
-                                                    </td>
-                                                    <td class="text-center">
-                                                        <span class="badge <?php echo $status_class; ?> font-size-10">
-                                                            <?php echo ucfirst($teacher->status ?? 'active'); ?>
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                                <?php
-                                            endfor;
-                                        else:
-                                            ?>
-                                            <tr>
-                                                <td colspan="3" class="text-center py-4">
-                                                    <div class="text-muted">
-                                                        <i class="ri-user-line fs-1 d-block mb-2"></i>
-                                                        No teachers registered yet
+                                                        <span class="badge bg-primary ms-2">#<?= $teacher->teacher_id; ?></span>
                                                     </div>
-                                                </td>
-                                            </tr>
-                                        <?php endif; ?>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <?php if (isset($teachers) && !empty($teachers) && $total_pages > 1): ?>
-                                <div class="card-footer bg-light">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <small class="text-muted">
-                                            Showing <?php echo $start_index + 1; ?> to
-                                            <?php echo min($end_index + 1, $total_teachers); ?>
-                                            of <?php echo $total_teachers; ?> teachers
-                                        </small>
-                                        <div class="d-flex">
-                                            <?php if ($current_page > 1): ?>
-                                                <a href="?page=<?php echo $current_page - 1; ?>"
-                                                    class="btn btn-sm btn-outline-primary me-1">
-                                                    <i class="ri-arrow-left-s-line"></i>
-                                                </a>
-                                            <?php endif; ?>
-
-                                            <span class="btn btn-sm btn-primary me-1"><?php echo $current_page; ?></span>
-
-                                            <?php if ($current_page < $total_pages): ?>
-                                                <a href="?page=<?php echo $current_page + 1; ?>"
-                                                    class="btn btn-sm btn-outline-primary">
-                                                    <i class="ri-arrow-right-s-line"></i>
-                                                </a>
-                                            <?php endif; ?>
+                                                </div>
+                                            </div>
                                         </div>
+                                    <?php endfor; ?>
+                                </div>
+                                <?php if ($total_pages > 1): ?>
+                                    <div class="card-footer bg-light border-0 mt-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">
+                                                Showing <?= $start_index + 1; ?> to <?= min($end_index + 1, $total_teachers); ?>
+                                                of <?= $total_teachers; ?> teachers
+                                            </small>
+                                            <div class="d-flex">
+                                                <?php if ($current_page > 1): ?>
+                                                    <a href="?page=<?= $current_page - 1; ?>"
+                                                        class="btn btn-sm btn-outline-primary me-1">
+                                                        <i class="ri-arrow-left-s-line"></i>
+                                                    </a>
+                                                <?php endif; ?>
+                                                <span class="btn btn-sm btn-primary me-1"><?= $current_page; ?></span>
+                                                <?php if ($current_page < $total_pages): ?>
+                                                    <a href="?page=<?= $current_page + 1; ?>"
+                                                        class="btn btn-sm btn-outline-primary">
+                                                        <i class="ri-arrow-right-s-line"></i>
+                                                    </a>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                            <?php else: ?>
+                                <div class="text-center py-4">
+                                    <div class="text-muted">
+                                        <i class="ri-user-line fs-1 d-block mb-2"></i>
+                                        No teachers registered yet
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -650,177 +638,3 @@ include "header.php";
         });
     });
 </script>
-
-<style>
-    .form-icon {
-        position: relative;
-    }
-
-    .form-icon i {
-        position: absolute;
-        left: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #6c757d;
-        z-index: 10;
-    }
-
-    .form-control-icon {
-        padding-left: 40px;
-    }
-
-    .textarea-icon {
-        top: 15px !important;
-        transform: none !important;
-    }
-
-    .profile-photo-edit {
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .profile-photo-edit:hover {
-        transform: scale(1.1);
-    }
-
-    .card-title {
-        color: #495057;
-    }
-
-    .form-label {
-        font-weight: 600;
-        color: #495057;
-    }
-
-    .btn-lg {
-        font-size: 1.1rem;
-        font-weight: 600;
-    }
-
-    .alert {
-        border-radius: 10px;
-    }
-
-    .card {
-        border-radius: 15px;
-        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-    }
-
-    .card-header {
-        border-radius: 15px 15px 0 0 !important;
-    }
-
-    .avatar-xs {
-        width: 2rem;
-        height: 2rem;
-    }
-
-    .avatar-title {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.875rem;
-        font-weight: 600;
-    }
-
-    .table-hover tbody tr:hover {
-        background-color: rgba(0, 123, 255, 0.05);
-    }
-
-    .sticky-top {
-        position: sticky;
-        top: 0;
-        z-index: 1020;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-        .col-xl-8 {
-            order: 1;
-        }
-
-        .col-xl-4 {
-            order: 2;
-            margin-top: 1rem;
-        }
-
-        .user-profile-image {
-            width: 100px !important;
-            height: 100px !important;
-        }
-    }
-
-    /* Custom scrollbar for teachers list */
-    .table-responsive::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    .table-responsive::-webkit-scrollbar-track {
-        background: #f1f1f1;
-        border-radius: 3px;
-    }
-
-    .table-responsive::-webkit-scrollbar-thumb {
-        background: #c1c1c1;
-        border-radius: 3px;
-    }
-
-    .table-responsive::-webkit-scrollbar-thumb:hover {
-        background: #a8a8a8;
-    }
-
-    /* Form validation styles */
-    .is-invalid {
-        border-color: #dc3545;
-        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-        border-color: #86b7fe;
-        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-    }
-
-    /* Section dividers */
-    .border-bottom {
-        border-bottom: 2px solid #e9ecef !important;
-    }
-
-    /* Badge styles */
-    .badge {
-        font-size: 0.75em;
-        font-weight: 600;
-    }
-
-    /* Button hover effects */
-    .btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        transition: all 0.2s ease;
-    }
-
-    /* Loading animation for form submission */
-    .btn:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-    }
-
-    /* File input styling */
-    input[type="file"] {
-        border: 2px dashed #dee2e6;
-        border-radius: 8px;
-        padding: 1rem;
-        background-color: #f8f9fa;
-        transition: border-color 0.3s ease;
-    }
-
-    input[type="file"]:hover {
-        border-color: #6c757d;
-    }
-
-    input[type="file"]:focus {
-        outline: none;
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-    }
-</style>

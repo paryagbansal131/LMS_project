@@ -21,11 +21,13 @@ class BlogModel extends CI_Model
 
     public function insert_blog($data)
     {
+        // Accepts meta_title, slug, meta_keywords, order, meta_description in $data
         return $this->db->insert('blogs', $data);
     }
 
     public function update_blog($id, $data)
     {
+        // Accepts meta_title, slug, meta_keywords, order, meta_description in $data
         $this->db->where('id', $id);
         return $this->db->update('blogs', $data);
     }

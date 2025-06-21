@@ -89,6 +89,31 @@
                                     </textarea>
                                 </div>
 
+                                <div class="mb-3">
+                                    <label for="meta_title" class="form-label">Meta Title</label>
+                                    <input type="text" class="form-control" id="meta_title" name="meta_title"
+                                        placeholder="Enter Meta Title">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="slug" class="form-label">Slug</label>
+                                    <input type="text" class="form-control" id="slug" name="slug"
+                                        placeholder="Enter Slug (URL)">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="meta_keywords" class="form-label">Meta Keywords</label>
+                                    <input type="text" class="form-control" id="meta_keywords" name="meta_keywords"
+                                        placeholder="Enter Meta Keywords (comma separated)">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="order" class="form-label">Order of Representation</label>
+                                    <input type="number" class="form-control" id="order" name="order"
+                                        placeholder="Enter Order (number)">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="meta_description" class="form-label">Meta Description</label>
+                                    <textarea class="form-control" id="meta_description" name="meta_description" rows="2"
+                                        placeholder="Enter Meta Description"></textarea>
+                                </div>
 
                                 <div class="row">
                                     <div class="col-lg-4">

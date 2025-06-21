@@ -68,6 +68,7 @@ include "header.php";
                                                     <th class="sort" data-sort="email">Email</th>
                                                     <th class="sort" data-sort="phone">Phone</th>
                                                     <th class="sort" data-sort="username">Username</th>
+                                                    <th class="sort" data-sort="status">Status</th>
                                                     <th class="sort" data-sort="action">Action</th>
                                                 </tr>
                                             </thead>
@@ -89,6 +90,7 @@ include "header.php";
                                                             <td class="email"><?php echo $admin_user->email; ?></td>
                                                             <td class="phone"><?php echo $admin_user->phone; ?></td>
                                                             <td class="username"><?php echo $admin_user->username; ?></td>
+                                                            <td class="status"><?php echo $admin_user->status; ?></td>
                                                             <td>
                                                                 <div class="d-flex gap-2">
                                                                     <div class="edit">

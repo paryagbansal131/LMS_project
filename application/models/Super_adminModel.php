@@ -112,46 +112,46 @@ class Super_adminModel extends CI_Model
         return implode('-', $code);
     }
 
-   public function validate_code($user_id, $code)
-{
-    // Check if code exists for user and is active
-    $this->db->where('id', $user_id)
-             ->where('unique_code', $code)
-             ->where('status', 'active');
+    public function validate_code($user_id, $code)
+    {
+        // Check if code exists for user and is active
+        $this->db->where('id', $user_id)
+            ->where('unique_code', $code)
+            ->where('status', 'active');
 
-    $query = $this->db->get('super_admin');
+        $query = $this->db->get('super_admin');
 
-    if ($query->num_rows() === 1) {
-        $row = $query->row();
-        $generated_on = strtotime($row->generated_on);
+        if ($query->num_rows() === 1) {
+            $row = $query->row();
+            $generated_on = strtotime($row->generated_on);
 
-        // Determine expiry time based on valid_for
-        switch ($row->duration_for_validation) {
-            case '1_day':
-                $expiry = strtotime('+1 day', $generated_on);
-                break;
-            case '3_day':
-                $expiry = strtotime('+3 days', $generated_on);
-                break;
-            case '1_month':
-                $expiry = strtotime('+1 month', $generated_on);
-                break;
-            default:
-                return false; // Invalid duration format
+            // Determine expiry time based on valid_for
+            switch ($row->duration_for_validation) {
+                case '1_day':
+                    $expiry = strtotime('+1 day', $generated_on);
+                    break;
+                case '3_day':
+                    $expiry = strtotime('+3 days', $generated_on);
+                    break;
+                case '1_month':
+                    $expiry = strtotime('+1 month', $generated_on);
+                    break;
+                default:
+                    return false; // Invalid duration format
+            }
+
+            if (time() <= $expiry) {
+                return true; // Code is still valid
+            } else {
+                // Expired, update status
+                $this->db->where('id', $row->id)
+                    ->update('super_admin', ['status' => 'expired']);
+                return false;
+            }
         }
 
-        if (time() <= $expiry) {
-            return true; // Code is still valid
-        } else {
-            // Expired, update status
-            $this->db->where('id', $row->id)
-                     ->update('super_admin', ['status' => 'expired']);
-            return false;
-        }
+        return false; // Code not found or inactive
     }
-
-    return false; // Code not found or inactive
-}
 
 
     public function updateAdmin($id, $data)
@@ -217,11 +217,12 @@ class Super_adminModel extends CI_Model
         return ($this->db->affected_rows() > 0);
     }
 
-public function softDeleteAdmin($id)
-{
-    $this->db->where('admin_id', $id);
-    return $this->db->update('admin', ['status' => 'inactive']);
-}
+    public function softDeleteAdmin($id)
+    {
+        $this->db->where('admin_id', $id);
+        $data['status'] = 'inactive';
+        return $this->db->update('admin',$data );
+    }
 
     public function updateAdminPassword($admin_id, $new_password)
     {

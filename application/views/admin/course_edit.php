@@ -1,14 +1,7 @@
 <?php
 include "header.php";
 
-// Decode existing key features from JSON
-$existing_key_features = array();
-if (!empty($course->key_features)) {
-    $decoded_features = json_decode($course->key_features, true);
-    if (is_array($decoded_features)) {
-        $existing_key_features = $decoded_features;
-    }
-}
+
 ?>
 <!-- ============================================================== -->
 <!-- Start right Content here -->
@@ -35,7 +28,27 @@ if (!empty($course->key_features)) {
             </div>
             <!-- end page title -->
 
-            <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+            <?php if ($this->session->flashdata('success')): ?>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <?= $this->session->flashdata('success') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+            <?php if ($this->session->flashdata('error')): ?>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <?= $this->session->flashdata('error') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+            <?php if ($this->session->flashdata('info')): ?>
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <?= $this->session->flashdata('info') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <form action="<?= base_url() ?>CourseController/edit/<?=$course->id?>" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                <input type="hidden" name="course_id" value="<?= htmlspecialchars($course->id ?? '') ?>">
                 <div class="row">
                     <div class="col-lg-8">
                         <!-- Course Basic Information -->
@@ -55,7 +68,7 @@ if (!empty($course->key_features)) {
                                         value="<?php echo htmlspecialchars($course->keywords ?? ''); ?>"
                                         placeholder="Enter keywords (comma separated)">
                                 </div>
-                                
+
 
                                 <div>
                                     <label>About Course</label>
@@ -64,6 +77,37 @@ if (!empty($course->key_features)) {
                                             placeholder="Enter course description"> <?php echo htmlspecialchars($course->about_course ?? ''); ?>
                                         </textarea>
                                     </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="meta_title">Meta Title</label>
+                                    <input type="text" class="form-control" id="meta_title" name="meta_title"
+                                        value="<?= htmlspecialchars($course->meta_title ?? '') ?>"
+                                        placeholder="Enter Meta Title">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="slug">Slug</label>
+                                    <input type="text" class="form-control" id="slug" name="slug"
+                                        value="<?= htmlspecialchars($course->slug ?? '') ?>"
+                                        placeholder="Enter Slug (URL)">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="meta_keywords">Meta Keywords</label>
+                                    <input type="text" class="form-control" id="meta_keywords" name="meta_keywords"
+                                        value="<?= htmlspecialchars($course->meta_keywords ?? '') ?>"
+                                        placeholder="Enter Meta Keywords (comma separated)">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="order">Order of Representation</label>
+                                    <input type="number" class="form-control" id="order" name="order"
+                                        value="<?= htmlspecialchars($course->order ?? '') ?>"
+                                        placeholder="Enter Order (number)">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="meta_description">Meta Description</label>
+                                    <textarea class="form-control" id="meta_description" name="meta_description"
+                                        rows="2"
+                                        placeholder="Enter Meta Description"><?= htmlspecialchars($course->meta_description ?? '') ?></textarea>
                                 </div>
                             </div>
                         </div>
@@ -148,24 +192,25 @@ if (!empty($course->key_features)) {
                                                         placeholder="Enter instructor names">
                                                 </div>
                                             </div>
-                                           
+
                                         </div>
                                         <!-- end row -->
 
                                         <div class="row">
-                                          
+
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="mb-3">
                                                     <label class="form-label" for="selling-price-input">Selling
                                                         Price</label>
                                                     <div class="input-group has-validation mb-3">
-                                                        <span class="input-group-text" id="selling-price-addon">$</span>
-                                                        <input type="number" class="form-control"
-                                                            id="selling-price-input" name="selling_price"
-                                                            value="<?= $course->selling_price ?>"
-                                                            placeholder="Enter selling price" aria-label="Price"
-                                                            aria-describedby="selling-price-addon" required>
+                                                        <span class="input-group-text"
+                                                            id="selling-price-addon">Rs</span>
+                                                        <input type="text" class="form-control" id="selling-price-input"
+                                                            name="selling_price"
+                                                            value="<?= htmlspecialchars($course->selling_price ?? '') ?>"
+                                                            placeholder="Enter selling price" required>
                                                         <div class="invalid-feedback">Please Enter selling price.</div>
+
                                                     </div>
                                                 </div>
                                             </div>
@@ -174,12 +219,11 @@ if (!empty($course->key_features)) {
                                                     <label class="form-label" for="actual-price-input">Actual
                                                         Price</label>
                                                     <div class="input-group mb-3">
-                                                        <span class="input-group-text" id="actual-price-addon">$</span>
-                                                        <input type="number" class="form-control"
-                                                            id="actual-price-input" name="cost"
-                                                            value="<?= $course->actual_price ?>"
-                                                            placeholder="Enter actual price" aria-label="cost"
-                                                            aria-describedby="actual-price-addon">
+                                                        <span class="input-group-text" id="actual-price-addon">Rs</span>
+                                                        <input type="text" class="form-control" id="actual-price-input"
+                                                            name="cost"
+                                                            value="<?= htmlspecialchars($course->actual_price ?? '') ?>"
+                                                            placeholder="Enter actual price">
                                                     </div>
                                                 </div>
                                             </div>
@@ -189,7 +233,7 @@ if (!empty($course->key_features)) {
                                                         Date</label>
                                                     <input type="date" class="form-control" id="ending-date-input"
                                                         name="ending_date"
-                                                        value="<?php echo htmlspecialchars($course->ending_date ?? ''); ?>">
+                                                        value="<?php echo htmlspecialchars(date('Y-m-d', strtotime($course->ending_date))); ?>">
                                                 </div>
                                             </div>
                                         </div>
@@ -203,8 +247,7 @@ if (!empty($course->key_features)) {
                                                         Learn</label>
                                                     <textarea class="form-control" id="what-youll-learn-input"
                                                         name="what_youll_learn" rows="4"
-                                                        placeholder="Enter what students will learn from this course">
-<?php echo htmlspecialchars($course->learnings ?? ''); ?>
+                                                        placeholder="Enter what students will learn from this course"> <?php echo htmlspecialchars($course->learnings ?? ''); ?>
                                                     </textarea>
                                                 </div>
                                             </div>
@@ -220,7 +263,7 @@ if (!empty($course->key_features)) {
                         <!-- end card -->
 
                         <div class="text-end mb-3">
-                            <button type="submit" name="update_course" class="btn btn-success w-sm">Update
+                            <button type="submit" name="update_course" value="1" class="btn btn-success w-sm">Update
                                 Course</button>
                             <a href="courses_admin" class="btn btn-secondary w-sm ms-2">Cancel</a>
                         </div>
@@ -238,9 +281,26 @@ if (!empty($course->key_features)) {
                                     <label for="status-select" class="form-label">Status</label>
                                     <select class="form-select" id="status-select" name="status" data-choices
                                         data-choices-search-false>
-                                        <option value="active" <?php echo ($course->status == 'active') ? 'selected' : ''; ?>>Active</option>
-                                        <option value="inactive" <?php echo ($course->status == 'inactive') ? 'selected' : ''; ?>>Inactive</option>
-                                        <option value="draft" <?php echo ($course->status == 'draft') ? 'selected' : ''; ?>>Draft</option>
+                                        <?php
+                                        $status_options = [
+                                            'active' => 'Active',
+                                            'inactive' => 'Inactive',
+                                            'draft' => 'Draft',
+                                            'New' => 'New',
+                                            'Inprogress' => 'In Progress - Upgrading',
+                                            'Published' => 'Published',
+                                            'PendingApproval' => 'Pending Approval',
+                                            'Rejected' => 'Rejected',
+                                            'Archived' => 'Archived',
+                                            'Completed' => 'Completed',
+                                            'Suspended' => 'Suspended',
+                                            'Discontinued' => 'Discontinued',
+                                        ];
+                                        foreach ($status_options as $value => $label): ?>
+                                            <option value="<?= $value ?>" <?= ($course->status == $value) ? 'selected' : '' ?>>
+                                                <?= $label ?>
+                                            </option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
@@ -255,20 +315,21 @@ if (!empty($course->key_features)) {
                             </div>
                             <div class="card-body">
                                 <p class="text-muted mb-2">
-                                    <a href="#" class="float-end text-decoration-underline">Add New</a>
+                                    <a href="<?= base_url() ?>create_category"
+                                        class="float-end text-decoration-underline">Add New</a>
                                     Select course category
                                 </p>
                                 <select class="form-select" id="category-select" name="category" data-choices
-                                    data-choices-search-false>
+                                    data-choices-search-false required>
                                     <option value="">Select Category</option>
-                                    <option value="Programming" <?php echo ($course->in_category == 'Programming') ? 'selected' : ''; ?>>Programming</option>
-                                    <option value="Design" <?php echo ($course->in_category == 'Design') ? 'selected' : ''; ?>>Design</option>
-                                    <option value="Business" <?php echo ($course->in_category == 'Business') ? 'selected' : ''; ?>>Business</option>
-                                    <option value="Marketing" <?php echo ($course->in_category == 'Marketing') ? 'selected' : ''; ?>>Marketing</option>
-                                    <option value="Photography" <?php echo ($course->in_category == 'Photography') ? 'selected' : ''; ?>>Photography</option>
-                                    <option value="Music" <?php echo ($course->in_category == 'Music') ? 'selected' : ''; ?>>Music</option>
-                                    <option value="Lifestyle" <?php echo ($course->in_category == 'Lifestyle') ? 'selected' : ''; ?>>Lifestyle</option>
-                                    <option value="Health & Fitness" <?php echo ($course->in_category == 'Health & Fitness') ? 'selected' : ''; ?>>Health & Fitness</option>
+                                    <?php if (!empty($categories)): ?>
+                                        <?php foreach ($categories as $cat): ?>
+                                            <option value="<?= htmlspecialchars($cat->category_name) ?>"
+                                                <?= ($course->in_category == $cat->category_name) ? 'selected' : '' ?>>
+                                                <?= htmlspecialchars($cat->category_name) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
                                 </select>
                             </div>
                             <!-- end card body -->
@@ -294,7 +355,15 @@ if (!empty($course->key_features)) {
                                     "Access on mobile and TV",
                                     "Assignments",
                                     "Closed captions",
-                                    "30-Day Money-Back Guarantee"
+                                    "30-Day Money-Back Guarantee",
+                                    "249 downloadable resources",
+                                    "Quizzes and Assignments",
+                                    "Instructor Q&A Support",
+                                    "Student community access",
+                                    "Free preview available",
+                                    "Discount offers available",
+                                    "30-day money-back guarantee",
+                                    "Multilingual subtitles"
                                 ];
 
                                 foreach ($available_features as $feature):
@@ -367,72 +436,4 @@ if (!empty($course->key_features)) {
     </div>
     <!-- End Page-content -->
 
-    <!-- Success/Error Messages -->
-    <?php if ($this->session->flashdata('success')): ?>
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <?php echo $this->session->flashdata('success'); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    <?php endif; ?>
-
-    <?php if ($this->session->flashdata('error')): ?>
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <?php echo $this->session->flashdata('error'); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    <?php endif; ?>
-
-    <?php if ($this->session->flashdata('info')): ?>
-        <div class="alert alert-info alert-dismissible fade show" role="alert">
-            <?php echo $this->session->flashdata('info'); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    <?php endif; ?>
-
     <?php include "footer.php"; ?>
-
-    <script>
-        // Handle thumbnail image preview
-        document.getElementById('thumbnail-image-input').addEventListener('change', function (e) {
-            const file = e.target.files[0];
-            const preview = document.getElementById('course-thumbnail-img');
-
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
-                }
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Form validation
-        (function () {
-            'use strict';
-            window.addEventListener('load', function () {
-                var forms = document.getElementsByClassName('needs-validation');
-                var validation = Array.prototype.filter.call(forms, function (form) {
-                    form.addEventListener('submit', function (event) {
-                        if (form.checkValidity() === false) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                        }
-                        form.classList.add('was-validated');
-                    }, false);
-                });
-            }, false);
-        })();
-
-        // Debug: Log selected key features
-        document.addEventListener('DOMContentLoaded', function () {
-            const checkboxes = document.querySelectorAll('input[name="key_features[]"]');
-            checkboxes.forEach(function (checkbox) {
-                checkbox.addEventListener('change', function () {
-                    const selected = Array.from(document.querySelectorAll('input[name="key_features[]"]:checked'))
-                        .map(cb => cb.value);
-                    console.log('Selected features:', selected);
-                });
-            });
-        });
-    </script>

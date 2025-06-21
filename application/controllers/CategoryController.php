@@ -50,6 +50,11 @@ class CategoryController extends CI_Controller
             $sub_category = $this->input->post('sub_category');
             $parent_id = $this->input->post('parent_id');
             $icon = $this->input->post('icon');
+            $meta_title = $this->input->post('meta_title');
+            $slug = $this->input->post('slug');
+            $meta_keywords = $this->input->post('meta_keywords');
+            $order = $this->input->post('order');
+            $meta_description = $this->input->post('meta_description');
 
             // Validation
             if (empty($category_name)) {
@@ -71,7 +76,12 @@ class CategoryController extends CI_Controller
                 'category_name' => $category_name,
                 'sub_category' => $sub_category,
                 'icon' => $icon,
-                'parent_id' => !empty($parent_id) ? $parent_id : null
+                'parent_id' => !empty($parent_id) ? $parent_id : null,
+                'meta_title' => $meta_title,
+                'slug' => $slug,
+                'meta_keywords' => $meta_keywords,
+                'order' => $order,
+                'meta_description' => $meta_description
             );
 
             // If parent_id is provided, set sub_category to 1
@@ -147,6 +157,11 @@ class CategoryController extends CI_Controller
             $sub_category = $this->input->post('sub_category');
             $parent_id = $this->input->post('parent_id');
             $icon = $this->input->post('icon');
+            $meta_title = $this->input->post('meta_title');
+            $slug = $this->input->post('slug');
+            $meta_keywords = $this->input->post('meta_keywords');
+            $order = $this->input->post('order');
+            $meta_description = $this->input->post('meta_description');
 
             // Validation
             if (empty($category_id) || empty($category_name)) {
@@ -177,6 +192,11 @@ class CategoryController extends CI_Controller
                 'sub_category' => $sub_category,
                 'icon' => $icon,
                 'parent_id' => !empty($parent_id) ? $parent_id : null,
+                'meta_title' => $meta_title,
+                'slug' => $slug,
+                'meta_keywords' => $meta_keywords,
+                'order' => $order,
+                'meta_description' => $meta_description,
                 'updated_at' => date('Y-m-d H:i:s')
             );
 

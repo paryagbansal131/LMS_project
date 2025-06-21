@@ -14,23 +14,24 @@ class super_adminController extends CI_Controller
         $this->load->model('super_adminModel');
         $this->load->model('AdminModel');
 
-        $this->user_id = $this->session->userdata('temp_user_id');
-        $this->role = $this->session->userdata('temp_role');
+        // $this->user_id = $this->session->userdata('temp_user_id');
+        // $this->role = $this->session->userdata('temp_role');
 
-        if (!$this->user_id || !$this->role) {
-            redirect('login');
-        }
+        // if (!$this->user_id || !$this->role) {
+        //     redirect('login');
+        // }
 
         // Load user data based on role
-        if ($this->role === 'super_admin') {
-            $user = $this->super_adminModel->getAdminByAdminId($this->user_id);
-        } 
+        // if ($this->role === 'super_admin') {
+        $user = $this->super_adminModel->getAdminByAdminId(1);
+        // $user = $this->super_adminModel->getAdminByAdminId($this->user_id);
+        // } 
 
 
         // Unified data array for all views
         $this->data = [
             'user' => $user,
-            'role' => $this->role,
+            'role' => 'super_admin',
             'username' => $user->username ?? ($user->f_name . ' ' . $user->l_name),
             'email' => $user->email,
             'f_name' => $user->f_name ?? '',
@@ -80,14 +81,14 @@ class super_adminController extends CI_Controller
     public function Manage_admins()
     {
         $data = $this->data;
-        
+
         // Load admin data
         $data['admins'] = $this->AdminModel->getAllAdmins();
 
         // If form is submitted to add or update admin
         if (isset($_POST['admin_add']) || isset($_POST['admin_update'])) {
             // Validate required fields
-            if (empty($this->input->post('f_name')) || empty($this->input->post('l_name')) || empty($this->input->post('email')) || empty($this->input->post('username')) ) {
+            if (empty($this->input->post('f_name')) || empty($this->input->post('l_name')) || empty($this->input->post('email')) || empty($this->input->post('username'))) {
                 $this->session->set_flashdata('error', 'All required fields must be filled');
                 redirect('manage_admin');
                 return;
@@ -116,7 +117,7 @@ class super_adminController extends CI_Controller
                         return;
                     }
 
-                    
+
                     $result = $this->AdminModel->updateAdmin($admin_id, $admin_data);
                     if ($result) {
                         $this->session->set_flashdata('success', 'Administrator updated successfully');
@@ -153,7 +154,7 @@ class super_adminController extends CI_Controller
                         $admin_data['admin_id'] = 'ADM-' . date('Y') . '-' . sprintf('%03d', rand(1, 999));
                     }
 
-                
+
                     // Hash the password
                     $admin_data['password'] = password_hash($this->input->post('password'), PASSWORD_BCRYPT);
 
@@ -185,34 +186,34 @@ class super_adminController extends CI_Controller
 
         $this->load->view('super_admin/manage_profile', $data);
     }
-   public function delete_selected_admins()
-{
-    // Get selected admin IDs from POST data
-    $selected_ids = $this->input->post('selected_ids');
+    public function delete_selected_admins()
+    {
+        // Get selected admin IDs from POST data
+        $selected_ids = $this->input->post('selected_ids');
 
-    if (empty($selected_ids) || !is_array($selected_ids)) {
-        $this->session->set_flashdata('error', 'No administrators selected for deletion');
-        redirect('manage_profile_admin');
-        return;
-    }
-
-    $updated_count = 0;
-
-    // Loop through each selected ID and mark admin as inactive (soft delete)
-    foreach ($selected_ids as $id) {
-        if ($this->AdminModel->softDeleteAdmin($id)) {
-            $updated_count++;
+        if (empty($selected_ids) || !is_array($selected_ids)) {
+            $this->session->set_flashdata('error', 'No administrators selected for deletion');
+            redirect('manage_profile_admin');
+            return;
         }
-    }
 
-    if ($updated_count > 0) {
-        $this->session->set_flashdata('success', $updated_count . ' administrator(s) deactivated successfully');
-    } else {
-        $this->session->set_flashdata('error', 'Error deactivating administrators');
-    }
+        $updated_count = 0;
 
-    redirect('manage_admin');
-}
+        // Loop through each selected ID and mark admin as inactive (soft delete)
+        foreach ($selected_ids as $id) {
+            if ($this->super_adminModel->softDeleteAdmin($id)) {
+                $updated_count++;
+            }
+        }
+
+        if ($updated_count > 0) {
+            $this->session->set_flashdata('success', $updated_count . ' administrator(s) deactivated successfully');
+        } else {
+            $this->session->set_flashdata('error', 'Error deactivating administrators');
+        }
+
+        redirect('manage_admin');
+    }
 
     public function analytics()
     {

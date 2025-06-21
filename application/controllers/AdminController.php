@@ -12,6 +12,7 @@ class AdminController extends CI_Controller
         $this->load->model('Super_adminModel');
         $this->load->model('AdminModel');
         $this->load->model('TeacherModel');
+        $this->load->model('StudentModel');
         $this->load->model('ExperienceModel');
         $this->load->model('CourseModel');
         $this->load->model('CategoryModel');
@@ -127,10 +128,10 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/course_checkout', $this->data);
     }
-    public function users_students()
-    {
-        $this->load->view('admin/user_manage_student', $this->data);
-    }
+    // public function users_students()
+    // {
+    //     $this->load->view('admin/user_manage_student', $this->data);
+    // }
     public function profile_manage_admin()
     {
         $this->load->view('admin/profile_settings_admin', $this->data);
@@ -1120,11 +1121,9 @@ class AdminController extends CI_Controller
     //         $data['title'] = 'Edit Skill';
     //         $this->load->view('admin/edit', $data);
     //     }
-
     // }
 
     // Delete skill
-
     public function delete_skill($id)
     {
         if (!$this->SkillModel->skill_exists($id)) {
@@ -1262,6 +1261,28 @@ class AdminController extends CI_Controller
         $this->load->view('admin/teacher_qualifications', $data);
     }
 
+
+    public function user_manage_student() {
+        $data['students'] = $this->StudentModel->getAllStudents();
+        $this->load->view('admin/user_manage_student', $data);
+    }
+    public function block_student($id) {
+        $this->load->model('StudentModel');
+        $student = $this->StudentModel->get_student_by_id($id);
+        if ($student) {
+            $new_status = ($student->status == 'active') ? 'inactive' : 'active';
+            $this->StudentModel->update_student_status($id, $new_status);
+            $this->session->set_flashdata('success', 'Student status updated.');
+        } else {
+            $this->session->set_flashdata('error', 'Student not found.');
+        }
+        redirect('user_manage_student');
+    }
+    public function student_overview_admin($id) {
+        $this->load->model('StudentModel');
+        $data['student'] = $this->StudentModel->get_student_by_id($id);
+        $this->load->view('admin/student_overview_admin', $data);
+    }
 
 }
 

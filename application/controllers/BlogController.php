@@ -35,6 +35,11 @@ class BlogController extends CI_Controller
                 'category' => $this->input->post('category'),
                 'comments' => $this->input->post('comments'),
                 'what_you_learn' => $this->input->post('what_you_learn'),
+                'meta_title' => $this->input->post('meta_title'),
+                'slug' => $this->input->post('slug'),
+                'meta_keywords' => $this->input->post('meta_keywords'),
+                'order' => $this->input->post('order'),
+                'meta_description' => $this->input->post('meta_description'),
             ];
             $this->BlogModel->insert_blog($data);
             $this->session->set_flashdata('success', 'Blog created successfully!');
@@ -57,6 +62,11 @@ class BlogController extends CI_Controller
                 'category' => $this->input->post('category'),
                 'comments' => $this->input->post('comments'),
                 'what_you_learn' => $this->input->post('what_you_learn'),
+                'meta_title' => $this->input->post('meta_title'),
+                'slug' => $this->input->post('slug'),
+                'meta_keywords' => $this->input->post('meta_keywords'),
+                'order' => $this->input->post('order'),
+                'meta_description' => $this->input->post('meta_description'),
             ];
             $this->BlogModel->update_blog($id, $update_data);
             $this->session->set_flashdata('success', 'Blog updated successfully!');

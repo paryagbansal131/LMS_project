@@ -60,6 +60,26 @@ $what_you_learn = isset($blog) ? $blog->what_you_learn : '';
                   <label for="what_you_learn" class="form-label">What You Learn</label>
                   <textarea class="form-control" id="what_you_learn" name="what_you_learn" rows="2" required><?= htmlspecialchars($what_you_learn) ?></textarea>
                 </div>
+                <div class="mb-3">
+                  <label for="meta_title" class="form-label">Meta Title</label>
+                  <input type="text" class="form-control" id="meta_title" name="meta_title" value="<?= isset($blog) ? htmlspecialchars($blog->meta_title ?? '') : '' ?>" />
+                </div>
+                <div class="mb-3">
+                  <label for="slug" class="form-label">Slug</label>
+                  <input type="text" class="form-control" id="slug" name="slug" value="<?= isset($blog) ? htmlspecialchars($blog->slug ?? '') : '' ?>" />
+                </div>
+                <div class="mb-3">
+                  <label for="meta_keywords" class="form-label">Meta Keywords</label>
+                  <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" value="<?= isset($blog) ? htmlspecialchars($blog->meta_keywords ?? '') : '' ?>" />
+                </div>
+                <div class="mb-3">
+                  <label for="order" class="form-label">Order of Representation</label>
+                  <input type="number" class="form-control" id="order" name="order" value="<?= isset($blog) ? htmlspecialchars($blog->order ?? '') : '' ?>" />
+                </div>
+                <div class="mb-3">
+                  <label for="meta_description" class="form-label">Meta Description</label>
+                  <textarea class="form-control" id="meta_description" name="meta_description" rows="2"><?= isset($blog) ? htmlspecialchars($blog->meta_description ?? '') : '' ?></textarea>
+                </div>
                 <div class="d-flex gap-2">
                   <button type="submit" class="btn btn-primary">Submit</button>
                   <a href="<?= base_url('blogs_admin') ?>" class="btn btn-secondary">Back to Blog List</a>

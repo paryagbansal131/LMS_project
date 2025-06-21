@@ -137,6 +137,10 @@ $route['password_reset_admin'] = 'AdminController/password_reset';
 $route['message_admin'] = 'AdminController/password_reset';
 $route['pass_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
+// admin user student management
+$route['user_manage_student'] = 'AdminController/user_manage_student';
+$route['admin/block_student/(:num)'] = 'AdminController/block_student/$1';
+$route['admin/student_overview_admin/(:num)'] = 'AdminController/student_overview_admin/$1';
 
 
 
@@ -181,6 +185,7 @@ $route['course_overview_admin'] = 'CourseController/course_overview';
 $route['book_material_admin/(:num)'] = 'CourseController/book_material/$1';
 $route['list_chapters/(:num)'] = 'CourseController/list_chapters/$1';
 $route['edit_chapter/(:num)'] = 'CourseController/edit_chapter/$1';
+$route['edit_course/(:num)'] = 'CourseController/edit/$1';
 $route['delete_chapter/(:num)'] = 'CourseController/delete_chapter/$1';
 $route['add_topic_admin/(:num)'] = 'CourseController/add_topic/$1';
 $route['add_material_admin/(:num)'] = 'CourseController/add_material/$1';
@@ -193,3 +198,16 @@ $route['category_icon'] = 'CategoryController/category_icon';
 $route['create_category'] = 'CategoryController/create';
 $route['update_category/(:num)'] = 'CategoryController/update/$1';
 $route['delete_category/(:num)'] = 'CategoryController/delete/$1';
+
+// Course Approval and Pending Approval Overview (Admin)
+$route['course_approval_admin'] = 'CourseController/course_approval';
+$route['approve_course_admin/(:num)'] = 'CourseController/approve_course/$1';
+$route['reject_course_admin/(:num)'] = 'CourseController/reject_course/$1';
+$route['course_overview_pending_approval_admin/(:num)'] = 'CourseController/course_overview_pending_approval/$1';
+
+// Instructor CRUD for Courses (using CourseController for logic)
+$route['instructor/courses'] = 'CourseController/list_instructor';
+$route['instructor/create_course'] = 'CourseController/create_instructor';
+$route['instructor/edit_course/(:num)'] = 'CourseController/edit_instructor/$1';
+$route['instructor/delete_course/(:num)'] = 'CourseController/delete_instructor/$1';
+$route['instructor/course_overview/(:num)'] = 'CourseController/course_overview_instructor/$1';

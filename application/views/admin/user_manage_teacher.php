@@ -52,8 +52,8 @@ include "header.php";
                                 <!-- <button class="btn btn-success addMembers-modal" data-bs-toggle="modal"
                                     data-bs-target="#addmemberModal"><i class="ri-add-fill me-1 align-bottom"></i><a
                                         href="< ?= base_url() ?>add_teacher_admin">Admin</a></button> -->
-                                <a href="<?= base_url() ?>add_teacher_admin"
-                                    class="btn btn-success w-100"><i class="ri-user-3-fill align-bottom mx-1"></i>Add Teacher</a>
+                                <a href="<?= base_url() ?>add_teacher_admin" class="btn btn-success w-100"><i
+                                        class="ri-user-3-fill align-bottom mx-1"></i>Add Teacher</a>
                             </div>
                         </div>
                         <!--end col-->
@@ -70,84 +70,70 @@ include "header.php";
                                 <div class="row">
                                     <?php if (!empty($teachers)): ?>
                                         <?php foreach ($teachers as $teacher): ?>
-                                            <div class="col-xl-4">
-                                                <div class="card">
-                                                    <div class="card-header">
-                                                        
-                                                        <h6 class="card-title mb-0">Teacher id: <?= $teacher->teacher_id?></h6>
+                                            <div class="col-xl-4 mb-4">
+                                                <div class="card teacher-card position-relative shadow-lg border-0 h-100" style="transition: box-shadow 0.2s;">
+                                                    <!-- Status Ribbon -->
+                                                    <div class="position-absolute top-0 end-0 m-2">
+                                                        <span class="badge rounded-pill bg-<?= $teacher->status == 'active' ? 'success' : 'danger' ?> px-3 py-2 fs-13 shadow">
+                                                            <?= ucfirst($teacher->status) ?>
+                                                        </span>
                                                     </div>
-                                                    <div class="card-body p-4 text-center">
-                                                        <div class="mx-auto avatar-md mb-3">
-
-                                                            <?php if (!empty($teacher->profile_pic) && file_exists( $teacher->profile_pic)): ?>
-                                                                <img src="<?= base_url($teacher->profile_pic) ?>" alt=""
-                                                                    class="img-fluid rounded-circle">
-                                                            <?php else: ?>
-                                                                <img src="<?= base_url('assets/images/users/avatar-8.jpg') ?>"
-                                                                    alt="Default image" class="img-fluid rounded"
-                                                                    style="width: 60px; height: 60px; object-fit: cover;">
-                                                            <?php endif; ?>
+                                                    <div class="card-body text-center p-4 bg-light rounded-top">
+                                                        <div class="mx-auto mb-3 position-relative" style="width: 100px; height: 100px;">
+                                                            <div class="avatar-lg rounded-circle border border-3 border-primary shadow" style="overflow: hidden; width: 100px; height: 100px; margin: 0 auto;">
+                                                                <?php if (!empty($teacher->profile_pic) && file_exists($teacher->profile_pic)): ?>
+                                                                    <img src="<?= base_url($teacher->profile_pic) ?>" alt="" class="img-fluid rounded-circle w-100 h-100" style="object-fit: cover;">
+                                                                <?php else: ?>
+                                                                    <img src="<?= base_url('assets/images/users/avatar-8.jpg') ?>" alt="Default image" class="img-fluid rounded-circle w-100 h-100" style="object-fit: cover;">
+                                                                <?php endif; ?>
+                                                            </div>
                                                         </div>
-                                                        <h5 class="card-title mb-1">
+                                                        <h4 class="card-title mb-1 fw-bold text-primary">
                                                             <?= $teacher->username ? $teacher->username : $username ?>
-                                                        </h5>
-                                                        <p class="text-muted mb-0">
+                                                        </h4>
+                                                        <p class="text-muted mb-2 fs-15">
                                                             <?= $teacher->designation ? $teacher->designation : 'Teacher' ?>
                                                         </p>
+                                                        <?php if (!empty($teacher->rating)): ?>
+                                                            <div class="mb-2">
+                                                                <span class="fs-5 text-warning fw-semibold">
+                                                                    <?= number_format($teacher->rating, 1) ?> <i class="ri-star-fill fs-14"></i>
+                                                                </span>
+                                                                <span class="text-muted fs-13">Rating</span>
+                                                            </div>
+                                                        <?php endif; ?>
+                                                        <div class="d-flex justify-content-center gap-2 mb-3">
+                                                            <a href="<?= $teacher->x_link ? $teacher->x_link : 'https://x.com/' ?>" class="btn btn-sm btn-outline-secondary rounded-circle" title="Twitter"><i class="ri-twitter-fill"></i></a>
+                                                            <a href="tel:<?= $teacher->phone ? $teacher->phone : 'Phone Number Not given' ?>" class="btn btn-sm btn-outline-success rounded-circle" title="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+                                                            <a href="<?= $teacher->linked_in_link ? $teacher->linked_in_link : 'https://www.linkedin.com/' ?>" class="btn btn-sm btn-outline-primary rounded-circle" title="LinkedIn"><i class="ri-linkedin-fill"></i></a>
+                                                        </div>
+                                                        <div class="mb-2">
+                                                            <span class="text-muted small">Teacher ID:</span> <span class="fw-semibold text-dark">#<?= $teacher->teacher_id ?></span>
+                                                        </div>
                                                     </div>
-                                                    <div class="card-footer text-center">
-
-                                                        <ul class="list-inline mb-0">
-                                                            <li class="list-inline-item">
-                                                                <a href="<?= $teacher->x_link ? $teacher->x_link : 'https://x.com/' ?>"
-                                                                    class="lh-lg align-middle link-secondary"><i
-                                                                        class="ri-twitter-fill"></i></a>
-                                                            </li>
-                                                            <li class="list-inline-item">
-                                                                <a href="tel:<?= $teacher->phone ? $teacher->phone : 'Phone Number Not given' ?>"
-                                                                    class="lh-lg align-middle link-success"><i
-                                                                        class="ri-whatsapp-line"></i></a>
-                                                            </li>
-                                                            <li class="list-inline-item">
-                                                                <a href="<?= $teacher->linked_in_link ? $teacher->linked_in_link : 'https://www.linkedin.com/' ?>"
-                                                                    class="lh-lg align-middle link-primary"><i
-                                                                        class="ri-linkedin-fill"></i></a>
-                                                            </li>
-                                                        </ul>
-                                                        <!--end offcanvas-body-->
-                                                        <div
-                                                            class="offcanvas-foorter border p-3 hstack gap-3 text-center position-relative">
-                                                            <?php if (!empty($teacher->rating)): ?>
-                                                                <div class="col-6">
-                                                                    <h6 class="mb-1 text-warning">
-                                                                        <?= number_format($teacher->rating, 1) ?>
-                                                                        <i class="ri-star-fill fs-12"></i>
-                                                                    </h6>
-                                                                    <p class="text-muted mb-0 fs-13">Rating</p>
-                                                                </div>
+                                                    <div class="card-footer bg-white border-0 rounded-bottom text-center pb-4 pt-3">
+                                                        <a href="<?= base_url() ?>view_instructor_admin/<?= $teacher->id ?>" class="btn btn-primary w-75 mb-2"><i class="ri-user-3-fill align-bottom ms-1"></i> View Profile</a>
+                                                        <div class="d-flex justify-content-center gap-2">
+                                                            <?php if ($teacher->status == 'active'): ?>
+                                                                <a href="<?= base_url('AdminController/update_teacher_status/' . $teacher->id . '/inactive') ?>" class="btn btn-danger btn-sm px-4">Block</a>
+                                                            <?php else: ?>
+                                                                <a href="<?= base_url('AdminController/update_teacher_status/' . $teacher->id . '/active') ?>" class="btn btn-success btn-sm px-4">Activate</a>
                                                             <?php endif; ?>
-                                                            <a href="<?= base_url() ?>view_instructor_admin/<?= $teacher->id ?>"
-                                                                class="btn btn-primary w-100"><i
-                                                                    class="ri-user-3-fill align-bottom ms-1"></i> View
-                                                                Profile</a>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div><!-- end col -->
                                         <?php endforeach; ?>
-                                    </div>
-                                    <div class="text-center mb-3">
-                                        <a href="javascript:void(0);" class="text-success"><i
-                                                class="mdi mdi-loading mdi-spin fs-20 align-middle me-2"></i> Load More </a>
-                                    </div>
+                                    <?php else: ?>
+                                        <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop"
+                                            colors="primary:#405189,secondary:#0ab39c"
+                                            style="width:72px;height:72px"></lord-icon>
+                                        <h5 class="mt-4">Sorry! No Result Found</h5>
+                                    <?php endif; ?>
                                 </div>
-                                <div class="py-4 mt-4 text-center" id="noresult" style="display: none;">
-                                <?php else: ?>
-                                    <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop"
-                                        colors="primary:#405189,secondary:#0ab39c"
-                                        style="width:72px;height:72px"></lord-icon>
-                                    <h5 class="mt-4">Sorry! No Result Found</h5>
-                                <?php endif; ?>
+
+                            </div>
+                            <div class="py-4 mt-4 text-center" id="noresult" style="display: none;">
                             </div>
                             <!-- Modal -->
                             <div class="modal fade" id="addmemberModal" tabindex="-1" aria-hidden="true">
