@@ -522,13 +522,23 @@
     include "footer.php"
         ?>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll('.ckeditor').forEach(editorEl => {
-                ClassicEditor
-                    .create(editorEl)
-                    .catch(error => {
-                        console.error(error);
-                    });
-            });
+        // document.addEventListener("DOMContentLoaded", function () {
+        // document.querySelectorAll('.ckeditor').forEach(editorEl => {
+        //     ClassicEditor
+        //         .create(editorEl)
+        //         .catch(error => {
+        //             console.error(error);
+        //         });
+        // });
+        // });
+
+        CKEDITOR.replace('about_course', {
+            filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
+            filebrowserUploadMethod: 'form'
+        });
+
+         CKEDITOR.replace('what_youll_learn', {
+            filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
+            filebrowserUploadMethod: 'form'
         });
     </script>

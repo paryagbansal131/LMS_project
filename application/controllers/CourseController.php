@@ -165,6 +165,13 @@ class CourseController extends CI_Controller
         $this->load->view('admin/courses', $data);
     }
 
+    // READ - Show only inactive courses (for admin panel)
+    public function list_inactive()
+    {
+        $data['courses'] = $this->CourseModel->get_inactive_courses();
+        $this->load->view('admin/courses', $data);
+    }
+
     public function course_overview($course_id = null)
     {
 

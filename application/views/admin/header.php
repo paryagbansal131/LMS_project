@@ -16,7 +16,10 @@
 
     <!-- gridjs css -->
     <link rel="stylesheet" href="<?= base_url() ?>assets/libs/gridjs/theme/mermaid.min.css">
+
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
     <!--Swiper slider css-->
     <link href="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
     <!-- glightbox css -->

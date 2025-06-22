@@ -99,7 +99,7 @@ include "header.php";
                                                         data-bs-placement="top" title="Edit Course">
                                                         <i class="ri-pencil-fill align-bottom"></i>
                                                     </a>
-                                                    <a href="<?= base_url('add_topic_admin/'.$course_data->id) ?>"
+                                                    <a href="<?= base_url('add_topic_admin/' . $course_data->id) ?>"
                                                         class="btn btn-light" data-bs-toggle="tooltip"
                                                         data-bs-placement="top" title="Add learning Material">
                                                         <i class=" ri-attachment-line align-bottom"></i>
@@ -308,9 +308,16 @@ include "header.php";
                                         <!-- Course Description -->
                                         <div class="mt-4 text-muted">
                                             <h5 class="fs-14">Description:</h5>
-                                            <p><?= !empty($course_data->about_course) ? nl2br(htmlspecialchars($course_data->about_course)) : 'No description available.' ?>
+                                            <p><?= !empty($course_data->about_course) ? $course_data->about_course : 'No description available.' ?>
                                             </p>
                                         </div>
+
+                                        <!--  <style>
+                                            .learnings-content img{
+                                                width: 100%;
+                                                height: auto;
+                                            }
+                                        </style> -->
 
                                         <!-- Course Features -->
                                         <div class="row">
@@ -320,21 +327,8 @@ include "header.php";
                                                     <div class="learnings-content">
                                                         <?php if (!empty($course_data->learnings)): ?>
                                                             <?php
-                                                            $learnings = explode("\n", $course_data->learnings);
-                                                            echo '<ul class="list-unstyled">';
-                                                            foreach ($learnings as $learning):
-                                                                $learning = trim($learning);
-                                                                if (!empty($learning)):
-                                                                    ?>
-                                                                    <li class="py-1">
-                                                                        <i
-                                                                            class="mdi mdi-check-circle me-1 text-success align-middle"></i>
-                                                                        <?= htmlspecialchars($learning) ?>
-                                                                    </li>
-                                                                    <?php
-                                                                endif;
-                                                            endforeach;
-                                                            echo '</ul>';
+
+                                                            echo $course_data->learnings;
                                                             ?>
                                                         <?php else: ?>
                                                             <p class="text-muted">Learning outcomes not specified.</p>

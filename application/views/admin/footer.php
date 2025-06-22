@@ -81,16 +81,16 @@
 <script src="<?= base_url() ?>assets/libs/glightbox/js/glightbox.min.js"></script>
 <!-- fgEmojiPicker js -->
 <script src="<?= base_url() ?>assets/libs/fg-emoji-picker/fgEmojiPicker.js"></script>
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-<!-- team init js -->
-<!-- <script src="<?= base_url() ?>assets/js/pages/team.init.js"></script> -->
+<script src="<?= base_url() ?>assets/ckeditor/ckeditor.js"></script>
 
 <script src="<?= base_url() ?>assets/js/pages/job-candidate-lists.init.js"></script>
 
 <!-- ckeditor -->
-<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
-<script src="<?= base_url() ?>assets/libs/@ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script>
+<!-- <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script> -->
+<!-- <script src="<?= base_url() ?>assets/libs/@ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script> -->
 
 <!-- dropzone js -->
 <script src="<?= base_url() ?>assets/libs/dropzone/dropzone-min.js"></script>
@@ -101,8 +101,8 @@
 <!-- Dashboard init -->
 <script src="<?= base_url() ?>assets/js/pages/dashboard-ecommerce.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/dashboard-crm.init.js"></script>
- <!-- materialdesign icon js-->
- <script src="<?= base_url() ?>assets//js/pages/remix-icons-listing.js"></script>
+<!-- materialdesign icon js-->
+<script src="<?= base_url() ?>assets//js/pages/remix-icons-listing.js"></script>
 <!-- App js -->
 <script src="<?= base_url() ?>assets/js/app.js"></script>
 <!-- list.js min js -->

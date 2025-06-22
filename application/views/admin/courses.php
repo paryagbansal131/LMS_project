@@ -39,6 +39,9 @@ include "header.php";
                         <a href="<?= base_url('course_approval_admin') ?>" class="btn btn-warning ms-2">
                             <i class="ri-time-line align-bottom me-1"></i> Pending Approval
                         </a>
+                        <a href="<?= base_url('courses_inactive_admin') ?>" class="btn btn-outline-danger ms-2">
+                            <i class="ri-delete-bin-line align-bottom me-1"></i> Inactive Only
+                        </a>
                     </div>
                 </div>
             </div>
@@ -74,9 +77,6 @@ include "header.php";
                                                 <p class="text-muted mb-0 small">
                                                     Updated <?= date('d M, Y', strtotime($course->last_updated)) ?>
                                                 </p>
-                                                <?php if ($course->status === 'inactive'): ?>
-                                                    <span class="badge badge-soft-danger mt-1">Deleted</span>
-                                                <?php endif; ?>
                                             </div>
                                             <div class="flex-shrink-0">
                                                 <div class="dropdown">
@@ -190,12 +190,7 @@ include "header.php";
                                                 </small>
                                             </div>
 
-                                            <!-- Progress Bar -->
-                                            <div class="progress progress-sm mb-3">
-                                                <div class="progress-bar <?= $course->status === 'active' ? 'bg-primary' : 'bg-secondary' ?>"
-                                                    role="progressbar" style="width: 100%;">
-                                                </div>
-                                            </div>
+                                            
 
                                             <!-- Instructor and Category Info -->
                                             <?php if (!empty($course->by_instructor) || !empty($course->in_category)): ?>
@@ -222,15 +217,21 @@ include "header.php";
                                 <div class="card-footer bg-transparent border-top py-2">
                                     <div class="d-flex align-items-center justify-content-between">
                                         <div class="flex-grow-1">
-                                            <?php if ($course->status === 'active'): ?>
-                                                <span class="badge badge-soft-success">
-                                                    <i class="ri-check-line me-1"></i>Active
-                                                </span>
-                                            <?php else: ?>
-                                                <span class="badge badge-soft-danger">
-                                                    <i class="ri-close-line me-1"></i>Inactive
-                                                </span>
-                                            <?php endif; ?>
+                                            
+                                            <div class="mb-2">
+                                                <?php
+                                                $status = strtolower($course->status);
+                                                if ($status === 'active') {
+                                                    echo '<span class="badge bg-success">Active</span>';
+                                                } elseif ($status === 'inactive') {
+                                                    echo '<span class="badge bg-danger">Inactive</span>';
+                                                } elseif ($status === 'PendingApproval') {
+                                                    echo '<span class="badge bg-warning">Pending Approval</span>';
+                                                } else {
+                                                    echo '<span class="badge bg-secondary">' . htmlspecialchars($course->status) . '</span>';
+                                                }
+                                                ?>
+                                            </div>
                                         </div>
 
                                         <!-- Quick Action Buttons -->

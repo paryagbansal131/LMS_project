@@ -181,6 +181,7 @@ $route['profile_manage_student'] = 'StudentController/profile_manage_student';
 // course controller for handeling the courses
 $route['create_course_a'] = 'CourseController/index';
 $route['courses_admin'] = 'CourseController/list_all';
+$route['courses_inactive_admin'] = 'CourseController/list_inactive';
 $route['course_overview_admin'] = 'CourseController/course_overview';
 $route['book_material_admin/(:num)'] = 'CourseController/book_material/$1';
 $route['list_chapters/(:num)'] = 'CourseController/list_chapters/$1';
@@ -211,3 +212,7 @@ $route['instructor/create_course'] = 'CourseController/create_instructor';
 $route['instructor/edit_course/(:num)'] = 'CourseController/edit_instructor/$1';
 $route['instructor/delete_course/(:num)'] = 'CourseController/delete_instructor/$1';
 $route['instructor/course_overview/(:num)'] = 'CourseController/course_overview_instructor/$1';
+
+
+/* CKEditor Routes */
+$route['ckeditor/file-upload'] = 'CKEditor/file_upload';
