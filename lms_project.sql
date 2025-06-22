@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 22, 2025 at 11:37 AM
+-- Generation Time: Jun 22, 2025 at 01:50 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -176,7 +176,9 @@ INSERT INTO `chapters` (`id`, `course_id`, `topic_id`, `parent_chapter_id`, `nam
 (14, 4, 24, NULL, 'Entry for 2 id chapter neural engine and subchapter', '<p>material</p>', '2', NULL, NULL, NULL, '', 'on', 'one', '74129'),
 (18, 7, 27, NULL, 'book 1', '<p>material book 1</p>', '1', NULL, NULL, NULL, '', 'on', 'one', '74125'),
 (23, 10, 29, NULL, 'teacher book 1', '<p>material going here and i am writing</p>', '1', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(24, 10, 29, 23, 'teacher book 1', '<p>1.1</p>', '1', 1, NULL, NULL, NULL, NULL, NULL, NULL);
+(24, 10, 29, 23, 'teacher book 1', '<p>1.1</p>', '1', 1, NULL, NULL, NULL, NULL, NULL, NULL),
+(25, 12, 30, NULL, 'teacher book 1', '<p>futdtd rd</p>', '1', NULL, NULL, NULL, 'Choose..', 'on', 'Choose...', ''),
+(26, 12, 30, 25, 'subfityf', '<p>gy</p>', '1', 1, NULL, NULL, 'Choose..', 'on', 'Choose...', '');
 
 -- --------------------------------------------------------
 
@@ -219,11 +221,7 @@ CREATE TABLE `courses` (
 --
 
 INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
-(2, 'phijisne  w cw', ' JQuery | JavaScript | CSS ', '', NULL, '2025-06-07', 'Mark Williams', 'IT & Software', '', '<ul><li>Structure, Figma (Software), Prototype</li><li>Four Dashboards: Ecommerce, Analytics, Course etc.</li><li>Create calendar, chat and email app pages.</li><li>Add authentication pages</li><li>jh cuw wha is thi ds</li></ul>', '<p>Hello there,</p><p>The toolbar can be customized and it also supports callbacks like oninit, onfocus.</p><p>about this hwiw</p>', '', 'RS 2500', 'RS 5339', 'inwewnfile:///C:/xampp/htdocs/erricion/university/staff.html', '[\"54.5 hours on-demand video\",\"3 articles\",\"249 downloadable resources\",\"Access on mobile and TV\",\"Student community access\",\"Free preview available\",\"30-day money-back guarantee\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw2.png', '2025-06-07 22:38:03', '2027-06-16 00:00:00', NULL, NULL, NULL, 0, NULL, NULL),
-(3, 'Second course', 'Cks, laravel, key, word', '0', NULL, '2025-06-21', 'Darline Williams', '', '', ' <p>&nbsp;</p><figure class=\"table\"><table><tbody><tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>7</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>6</td><td>&nbsp;</td><td>8</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>3</td><td>&nbsp;</td><td>5</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></figure><p>&nbsp;</p><p><strong>this is second course</strong></p>                                                    ', ' <p>this si the sedoncuf coursd</p>                                        ', '', 'RS 5500', 'RS 1500', '<?phpdefined(\'BASEPATH\') or exit(\'No direct script access allowed\');= \'\';', '[\"54.5 hours on-demand video\",\"3 articles\",\"Lifetime access\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'second_course.png', '2025-06-10 19:38:07', '2025-10-29 00:00:00', 'meta title of this course', 'course-3-slugg', 'meta-keywordssss', 4, 'plmnoijbhuygvcftrdxzsewqa', '1'),
-(7, 'zcd', 'javascript, js ', '0', NULL, '2025-06-21', 'Sylvia Wright', '', '', ' <p>wgfedf</p>                                                    ', ' <p>vrvedv</p>                                        ', '', 'RS 6200', 'RS 13390', 'inwewnfile:///C:/xampp/htdocs/erricion/university/staff.html', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Quizzes and Assignments\",\"Student community access\",\"Free preview available\",\"Discount offers available\",\"30-day money-back guarantee\"]', 'PendingApproval', '2025-06-21 20:48:02', 'zcd.png', '2025-06-17 10:13:51', '2025-06-01 00:00:00', 'meta title of this course', 'course-7-slugg', 'meta-keywordssss', 3, 'descvijiernce', NULL),
-(9, 'xcscsdvsd', 'javascript, js ', '0', NULL, '2025-06-21', 'Ellen Smith', 'category testinggggg 1', '', '    <p>what</p>                                                                                                                                                                                                                ', '    <p>abot</p>                                                                                                                                                                ', '', 'RS 2500', 'RS 75007', '<?phpdefined(\'BASEPATH\') or exit(\'No direct script access allowed\');class CourseController extends CI_Controller{    public function __construct()    {        parent::__construct();        $this->load->model(\'CourseModel\');    }    // Helper function to generate filename from title    private function generate_filename_from_title($title, $extension)    {        // Remove special characters and convert to lowercase        $clean_title = strtolower(preg_replace(\'/[^a-zA-Z0-9\\s]/\', \'\', $title));        // Replace spaces with underscores        $clean_title = str_replace(\' \', \'_\', $clean_title);        // Limit to first 30 characters to keep filename reasonable        $short_title = substr($clean_title, 0, 30);        // Remove trailing underscore if exists        $short_title = rtrim($short_title, \'_\');        // Return filename without timestamp        return $short_title . \'.\' . $extension;    }    // CREATE    public function index()    {        if (isset($_POST[\'add_course\'])) {            $thumbnail = \'\';', '[\"3 articles\",\"Full lifetime access\",\"Access on mobile and TV\",\"Assignments\",\"Closed captions\",\"30-Day Money-Back Guarantee\",\"249 downloadable resources\",\"Quizzes and Assignments\",\"Instructor Q&A Support\",\"Student community access\"]', 'active', NULL, 'xcscsdvsd.png', '2025-06-18 23:13:48', '2025-06-24 00:00:00', 'meta title of this course', 'course-9-slugg', 'meta-keywordssss', 1533, 'wsxcdevfrtbnhyujmkiolpqaz', '1'),
-(10, 'teacher course1 ', 'Cks, laravel, key, word', NULL, NULL, '2025-06-22', '22', 'category testinggggg 1', NULL, '  <p>what you learnnnn</p>                                                                                                        ', '  <p>abiyttt</p>                                                                                ', NULL, 'RS 7500', 'RS 13390', 'file:///C:/xampp/htdocs/erricion/university/staff.html', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Quizzes and Assignments\",\"Instructor Q&A Support\",\"Free preview available\",\"30-day money-back guarantee\"]', 'inactive', '2025-06-22 00:38:37', 'teacher_course1.png', '2025-06-21 23:52:16', '2025-07-12 00:00:00', 'meta title of this course', 'course-teacher-slugg', 'meta-keywordssss', 21, 'wcc', '1');
+(12, 'Et exercitationem ei', 'Consequat Qui moles', NULL, NULL, '2025-06-22', 'Darline Williams', 'Music', '', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:205px; width:500px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '700', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"Lifetime access\",\"Certificate of completion\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '1973-01-18 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL);
 
 -- --------------------------------------------------------
 
@@ -511,7 +509,8 @@ INSERT INTO `topic` (`id`, `course_id`, `topic_name`, `topic_order`) VALUES
 (25, 3, 'nerual network in deeep seek test ', 1),
 (27, 7, 'zcddd ad mater ', 1),
 (28, 9, 'nerual network in deeep see', 1),
-(29, 10, 'teacher course topic 1', 1);
+(29, 10, 'teacher course topic 1', 1),
+(30, 12, 'corse topic 1', 1);
 
 --
 -- Indexes for dumped tables
@@ -633,13 +632,13 @@ ALTER TABLE `category`
 -- AUTO_INCREMENT for table `chapters`
 --
 ALTER TABLE `chapters`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `login_log`
@@ -687,7 +686,7 @@ ALTER TABLE `teacher_experiance`
 -- AUTO_INCREMENT for table `topic`
 --
 ALTER TABLE `topic`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
