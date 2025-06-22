@@ -41,6 +41,7 @@ include "header.php";
                 <a href="<?= base_url('BlogController/edit/' . $blog->id) ?>" class="btn btn-warning">Edit</a>
                 <a href="<?= base_url('BlogController/delete/' . $blog->id) ?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this blog?');">Delete</a>
                 <a href="<?= base_url('blogs_admin') ?>" class="btn btn-secondary">Back to Blog List</a>
+                <a href="<?= base_url('BlogController/comment_approval?blog_id=' . $blog->id) ?>" class="btn btn-info">Comment Approval</a>
               </div>
             </div>
           </div>

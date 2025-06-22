@@ -31,8 +31,9 @@ include "header.php";
         </div>
       <?php endif; ?>
       <div class="row mb-3">
-        <div class="col-12">
+        <div class="col-12 d-flex gap-2">
           <a href="<?= base_url('BlogController/create') ?>" class="btn btn-primary mb-3">Create New Blog</a>
+          <a href="<?= base_url('BlogController/comment_approval') ?>" class="btn btn-info mb-3">Comment Approval</a>
         </div>
       </div>
       <div class="row">

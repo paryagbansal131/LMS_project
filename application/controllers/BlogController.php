@@ -82,4 +82,45 @@ class BlogController extends CI_Controller
         $this->session->set_flashdata('success', 'Blog deleted successfully!');
         redirect('blogs_admin');
     }
+
+    public function comment_approval()
+    {
+        $blog_id = $this->input->get('blog_id');
+        $admin_username = $this->session->userdata('username');
+        $this->load->model('BlogModel');
+        $blogs = $this->BlogModel->get_all_blogs();
+        $blog_ids = [];
+        foreach ($blogs as $blog) {
+            if ($blog->uploaded_by == $admin_username) {
+                $blog_ids[] = $blog->id;
+            }
+        }
+        if ($blog_id && in_array($blog_id, $blog_ids)) {
+            $comments = $this->BlogModel->get_unapproved_comments_by_blog($blog_id);
+        } else {
+            $comments = $this->BlogModel->get_unapproved_comments_by_blogs($blog_ids);
+        }
+        $data['comments'] = $comments;
+        $this->load->view('admin/comment_approval', $data);
+    }
+
+    public function approve_comment($id)
+    {
+        if ($this->BlogModel->approve_comment($id)) {
+            $this->session->set_flashdata('success', 'Comment approved successfully!');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to approve comment.');
+        }
+        redirect('BlogController/comment_approval');
+    }
+
+    public function reject_comment($id)
+    {
+        if ($this->BlogModel->reject_comment($id)) {
+            $this->session->set_flashdata('success', 'Comment rejected and deleted.');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to reject comment.');
+        }
+        redirect('BlogController/comment_approval');
+    }
 }

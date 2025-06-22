@@ -286,7 +286,7 @@
                                                                             <div class="d-flex flex-wrap my-n1">
 
                                                                                 <div>
-                                                                                    <a href="<?= base_url('delete_experience_admin' . $job->id) ?>"
+                                                                                    <a href="<?= base_url('delete_experience_admin/' . $job->id) ?>"
                                                                                         class="d-block text-body p-1 px-2"
                                                                                         onclick="return confirm('Are you sure you want to delete this job experience?')">
                                                                                         <i

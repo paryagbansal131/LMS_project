@@ -18,6 +18,7 @@ class AdminController extends CI_Controller
         $this->load->model('CategoryModel');
         $this->load->model('SkillModel');
         $this->load->model('QualificationModel');
+        $this->load->model('DocumentModel');
         $this->load->library('upload');
 
         // teacher controles from line from 215 to 1390
@@ -212,12 +213,71 @@ class AdminController extends CI_Controller
             redirect('AdminController/view_teachers');
         }
 
+        $data['course_count'] = $this->CourseModel->count_courses_by_instructor($teacher->id);
+        $data['courses_teacher'] = $this->CourseModel->get_courses_by_instructor($teacher->id);
         $data['skills'] = $this->SkillModel->get_skills_by_teacher($teacher->teacher_id);
         $data['qualifications'] = $this->QualificationModel->get_qualifications_by_teacher($teacher->teacher_id);
-
+        $data['documents'] = $this->DocumentModel->get_documents_by_teacher($teacher->teacher_id);
+        // These counts can be from model functions
+        $qualification_count = $this->QualificationModel->get_qualification_count($teacher->teacher_id);
+        $experience_count = $this->ExperienceModel->get_experience_count($teacher->teacher_id);
+        $skills_count = $this->SkillModel->get_skills_count($teacher->teacher_id);
+        
+        $data['profile_completion'] = $this->calculate_profile_completion($teacher, $qualification_count, $experience_count, $skills_count);
+        
         $data['teacher'] = $teacher;
+        $data['active_tab'] = $this->input->get('tab') ?? '';
         $this->load->view('admin/instructor_overwiew', $data);
     }
+
+    private function calculate_profile_completion($teacher, $qualification_count, $experience_count, $skills_count)
+    {
+        $fields = [
+            'f_name',
+            'l_name',
+            'email',
+            'phone',
+            'dob',
+            'marital_status',
+            'current_addr',
+            'permanent_addr',
+            'state',
+            'zip_code',
+            'profile_pic',
+            'thumbnail_img',
+            'linked_in_link',
+            'github',
+            'insta_link',
+            'websitex_link',
+            'description',
+            'uploaded_resume',
+            'reference_code',
+            'emergency_contact',
+            'designation',
+            'subject_specialization'
+        ];
+
+        $filled = 0;
+
+        foreach ($fields as $field) {
+            if (!empty($teacher->$field)) {
+                $filled++;
+            }
+        }
+        $total_fields = count($fields) + 3; 
+
+        if ($qualification_count > 0)
+            $filled++;
+        if ($experience_count > 0)
+            $filled++;
+        if ($skills_count > 0)
+            $filled++;
+
+        return round(($filled / $total_fields) * 100);
+    }
+
+
+
     public function users_teacher()// READ - View Single Teacher
     {
         $this->load->view('admin/user_manage_teacher', $this->data);
@@ -1039,31 +1099,10 @@ class AdminController extends CI_Controller
     }
 
 
-    // Skills  
-    // Read all skills
-    public function read_all_skills()
-    {
-        $data['skills'] = $this->SkillModel->get_all_skills();
-        $data['title'] = 'All Skills';
 
-        $this->load->view('admin/index', $data);
-    }
-    // Read skill by ID
-    public function read_skill_by_id($id)
-    {
-        $data['skill'] = $this->SkillModel->get_skill_by_id($id);
-
-        if (empty($data['skill'])) {
-            show_404();
-        }
-
-        $data['title'] = 'Skill Details';
-        $this->load->view('admin/show', $data);
-    }
     // Create skill
     public function create_skill()
     {
-
         $skills_string = $this->input->post('skill');
         $skills_array = preg_split('/[,;|]+/', $skills_string);
 
@@ -1090,38 +1129,13 @@ class AdminController extends CI_Controller
 
         if (($success_count > 0) == $skill_count) {
             $this->session->set_flashdata('success', $success_count . ' skill(s) added successfully!');
-            redirect(base_url('view_instructor_admin/' . $table_teacher_id));
+            redirect('AdminController/instructor_overwiew/' . $table_teacher_id . '?tab=skills');
         } else {
             $this->session->set_flashdata('error', 'Failed to add skill!');
             $data['title'] = 'Add New Skill';
-            redirect(base_url('view_instructor_admin/' . $table_teacher_id));
+            redirect('AdminController/instructor_overwiew/' . $table_teacher_id . '?tab=skills');
         }
-
     }
-    // Update skill
-    // public function update_skill($id)
-    // {
-    //     // Check if skill exists
-    //     if (!$this->SkillModel->skill_exists($id)) {
-    //         show_404();
-    //     }
-
-    //     $data = array(
-    //         'teacher_id' => $this->input->post('teacher_id'),
-    //         'skill' => $this->input->post('skill'),
-    //         'done_at' => $this->input->post('done_at')
-    //     );
-
-    //     if ($this->SkillModel->update_skill($id, $data)) {
-    //         $this->session->set_flashdata('success', 'Skill updated successfully!');
-    //         redirect('admin/read_all_skills');
-    //     } else {
-    //         $this->session->set_flashdata('error', 'Failed to update skill!');
-    //         $data['skill'] = $this->SkillModel->get_skill_by_id($id);
-    //         $data['title'] = 'Edit Skill';
-    //         $this->load->view('admin/edit', $data);
-    //     }
-    // }
 
     // Delete skill
     public function delete_skill($id)
@@ -1130,13 +1144,17 @@ class AdminController extends CI_Controller
             show_404();
         }
 
+
+        $teacher = $this->SkillModel->get_teacher_by_skill_id($id);
+        $teacher1 = $this->AdminModel->getTeacherByTeacherId($teacher->teacher_id);
+        $teacher_id = $teacher1->id;
         if ($this->SkillModel->delete_skill($id)) {
             $this->session->set_flashdata('success', 'Skill deleted successfully!');
         } else {
             $this->session->set_flashdata('error', 'Failed to delete skill!');
         }
 
-        redirect('view_instructor_admin/' . $id);
+        redirect('view_instructor_admin/' . $teacher_id);
     }
 
 
@@ -1160,71 +1178,14 @@ class AdminController extends CI_Controller
 
             if ($this->QualificationModel->create_qualification($data)) {
                 $this->session->set_flashdata('success', 'Qualification created successfully');
-                redirect('view_instructor_admin/' . $teacher->id);
+                redirect('AdminController/instructor_overwiew/' . $teacher->id . '?tab=qualifications');
             } else {
                 $this->session->set_flashdata('error', 'Failed to create qualification');
-                redirect('view_instructor_admin/' . $teacher->id);
+                redirect('AdminController/instructor_overwiew/' . $teacher->id . '?tab=qualifications');
             }
         }
-
     }
-    // View all qualifications
-    public function view_qualification_teacher()
-    {
-        $data['qualifications'] = $this->QualificationModel->get_all_qualifications();
-        $this->load->view('admin/view', $data);
-    }
-    // View single qualification
-    public function show_qualification_teacher($id)
-    {
-        if (!$this->QualificationModel->qualification_exists($id)) {
-            show_404();
-        }
 
-        $data['qualification'] = $this->QualificationModel->get_qualification_by_id($id);
-        $this->load->view('admin/show', $data);
-    }
-    // Edit qualification
-    public function edit_qualification_teacher($id = null)
-    {
-        if (!$id || !$this->QualificationModel->qualification_exists($id)) {
-            show_404();
-        }
-
-        if ($this->input->method() == 'post') {
-            // Set validation rules
-            $this->form_validation->set_rules('teacher_id', 'Teacher ID', 'required|numeric');
-            $this->form_validation->set_rules('school', 'School', 'required|max_length[255]');
-            $this->form_validation->set_rules('degree', 'Degree', 'required|max_length[255]');
-            $this->form_validation->set_rules('field_of_study', 'Field of Study', 'required|max_length[255]');
-            $this->form_validation->set_rules('start_date', 'Start Date', 'required');
-            $this->form_validation->set_rules('end_date', 'End Date', 'required');
-            $this->form_validation->set_rules('grade', 'Grade', 'max_length[255]');
-
-            if ($this->form_validation->run() == TRUE) {
-                $data = array(
-                    'teacher_id' => $this->input->post('teacher_id'),
-                    'school' => $this->input->post('school'),
-                    'degree' => $this->input->post('degree'),
-                    'field_of_study' => $this->input->post('field_of_study'),
-                    'start_date' => $this->input->post('start_date'),
-                    'end_date' => $this->input->post('end_date'),
-                    'grade' => $this->input->post('grade'),
-                    'description' => $this->input->post('description')
-                );
-
-                if ($this->QualificationModel->update_qualification($id, $data)) {
-                    $this->session->set_flashdata('success', 'Qualification updated successfully');
-                    redirect('admin/view_qualification_teacher');
-                } else {
-                    $this->session->set_flashdata('error', 'Failed to update qualification');
-                }
-            }
-        }
-
-        $data['qualification'] = $this->QualificationModel->get_qualification_by_id($id);
-        $this->load->view('admin/edit', $data);
-    }
     // Delete qualification
     public function delete_qualification_teacher($id = null)
     {
@@ -1243,30 +1204,16 @@ class AdminController extends CI_Controller
         redirect('view_instructor_admin/' . $teacher->id);
     }
     // Get qualifications by teacher ID
-    public function get_teacher_qualifications($teacher_id)
+
+
+
+    public function user_manage_student()
     {
-        if (!$teacher_id) {
-            $this->session->set_flashdata('error', 'Teacher ID is required');
-            redirect('admin/view_qualification_teacher');
-            return;
-        }
-
-        $data['qualifications'] = $this->QualificationModel->get_qualifications_by_teacher($teacher_id);
-        $data['teacher_id'] = $teacher_id;
-
-        if (empty($data['qualifications'])) {
-            $this->session->set_flashdata('info', 'No qualifications found for this teacher');
-        }
-
-        $this->load->view('admin/teacher_qualifications', $data);
-    }
-
-
-    public function user_manage_student() {
         $data['students'] = $this->StudentModel->getAllStudents();
         $this->load->view('admin/user_manage_student', $data);
     }
-    public function block_student($id) {
+    public function block_student($id)
+    {
         $this->load->model('StudentModel');
         $student = $this->StudentModel->get_student_by_id($id);
         if ($student) {
@@ -1278,10 +1225,67 @@ class AdminController extends CI_Controller
         }
         redirect('user_manage_student');
     }
-    public function student_overview_admin($id) {
+    public function student_overview_admin($id)
+    {
         $this->load->model('StudentModel');
         $data['student'] = $this->StudentModel->get_student_by_id($id);
         $this->load->view('admin/student_overview_admin', $data);
+    }
+
+    public function upload_document() {
+        $teacher_id = $this->input->post('teacher_id');
+        $table_teacher_id = $this->input->post('table_teacher_id');
+        $document_name = $this->input->post('document_name');
+        $document_type = $this->input->post('document_type');
+        $description = $this->input->post('description');
+        $certification_link = $this->input->post('certification_link');
+        $file_path = null;
+
+        
+        if (!empty($_FILES['document_file']['name'])) {
+            
+            $config['upload_path']   = "./uploads/docments";
+            $config['allowed_types'] = 'pdf|jpg|jpeg|png|doc|docx|svg|webp|gif|bmp|tiff|txt|xls|xlsx|ppt|pptx';
+            $config['max_size']      = 9216; // 9 MB
+            $config['file_name']     = 'doc_' . $teacher_id . '_' . time();
+            $config['encrypt_name']  = FALSE;
+        
+            $this->load->library('upload', $config);
+        
+            if ($this->upload->do_upload('document_file')) {
+                $upload_data = $this->upload->data();
+                $file_path = 'uploads/documents/' . $upload_data['file_name'];
+            } else {
+                $error = $this->upload->display_errors();
+                log_message('error', 'Upload error: ' . $error);
+                $this->session->set_flashdata('error', 'Document upload failed: ' . $error);
+                redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
+                return;
+            }
+        }
+        
+
+        $data = [
+            'teacher_id' => $teacher_id,
+            'document_name' => $document_name,
+            'document_type' => $document_type,
+            'description' => $description,
+            'file_path' => $file_path,
+            'certification_link' => $document_type === 'certification' ? $certification_link : null
+        ];
+        $this->DocumentModel->insert_document($data);
+        $this->session->set_flashdata('success', 'Document uploaded successfully!');
+        redirect('AdminController/instructor_overwiew/' . $table_teacher_id );
+    }
+
+    public function delete_document($id, $teacher_id) {
+        $doc = $this->DocumentModel->get_document($id);
+        if ($doc && $doc->file_path && file_exists('./' . $doc->file_path)) {
+            unlink('./' . $doc->file_path);
+        }
+        $this->DocumentModel->delete_document($id);
+        $this->session->set_flashdata('success', 'Document deleted successfully!');
+        redirect('AdminController/instructor_overwiew/' . $teacher_id );
     }
 
 }

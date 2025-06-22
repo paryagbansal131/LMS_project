@@ -27,6 +27,11 @@ class SkillModel extends CI_Model {
         $query = $this->db->get('teachers_skills');
         return $query->result();
     }
+    public function get_teacher_by_skill_id($skill_id) {
+        $this->db->where('id', $skill_id);
+        $query = $this->db->get('teachers_skills');
+        return $query->row();
+    }
 
     // Insert new skill
     public function insert_skill($data) {
@@ -75,4 +80,11 @@ class SkillModel extends CI_Model {
         $query = $this->db->get('teachers_skills');
         return $query->result_array();
     }
+
+    public function get_skills_count($teacher_id)
+{
+    return $this->db->where('teacher_id', $teacher_id)->count_all_results('teachers_skills');
+}
+
+
 }

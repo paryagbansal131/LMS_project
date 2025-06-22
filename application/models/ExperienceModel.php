@@ -237,5 +237,9 @@ class ExperienceModel extends CI_Model {
         $db_error = $this->db->error();
         return $db_error['message'];
     }
+    public function get_experience_count($teacher_id)
+{
+    return $this->db->where('teacher_id', $teacher_id)->count_all_results('teacher_experiance');
 }
-?>
+
+}

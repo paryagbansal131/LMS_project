@@ -44,13 +44,13 @@
                         <div class="row text text-white-50 text-center">
                             <div class="col-lg-6 col-4">
                                 <div class="p-2">
-                                    <h4 class="text-white mb-1">24.3K</h4>
+                                    <h4 class="text-white mb-1"><?= $course_count ?></h4>
                                     <p class="fs-14 mb-0">Courses</p>
                                 </div>
                             </div>
                             <div class="col-lg-6 col-4">
                                 <div class="p-2">
-                                    <h4 class="text-white mb-1">1.3K</h4>
+                                    <h4 class="text-white mb-1"><?= $total_students = 45 ?></h4>
                                     <p class="fs-14 mb-0">Students</p>
                                 </div>
                             </div>
@@ -70,32 +70,36 @@
                             <ul class="nav nav-pills animation-nav profile-nav gap-2 gap-lg-3 flex-grow-1"
                                 role="tablist">
                                 <li class="nav-item">
-                                    <a class="nav-link fs-14 active" data-bs-toggle="tab" href="#overview-tab"
-                                        role="tab">
+                                    <a class="nav-link fs-14<?php if (empty($active_tab) || $active_tab === 'overview-tab')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#overview-tab" role="tab">
                                         <i class="ri-profile-line d-inline-block d-md-none"></i> <span
                                             class="d-none d-md-inline-block">Overview</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link fs-14" data-bs-toggle="tab" href="#courses" role="tab">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'courses')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#courses" role="tab">
                                         <i class="ri-price-tag-line d-inline-block d-md-none"></i> <span
                                             class="d-none d-md-inline-block">Courses</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link fs-14" data-bs-toggle="tab" href="#documents" role="tab">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'documents')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#documents" role="tab">
                                         <i class="ri-folder-4-line d-inline-block d-md-none"></i> <span
                                             class="d-none d-md-inline-block">Documents</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link fs-14" data-bs-toggle="tab" href="#skills" role="tab">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'skills')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#skills" role="tab">
                                         <i class=" ri-medal-line d-inline-block d-md-none"></i> <span
                                             class="d-none d-md-inline-block">Skills</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link fs-14" data-bs-toggle="tab" href="#qualifications" role="tab">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'qualifications')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#qualifications" role="tab">
                                         <i class="ri-pencil-line d-inline-block d-md-none"></i> <span
                                             class="d-none d-md-inline-block">Qualifications</span>
                                     </a>
@@ -132,12 +136,14 @@
                                                 <h5 class="card-title mb-5">Complete Your Profile</h5>
                                                 <div class="progress animated-progress custom-progress progress-label">
                                                     <div class="progress-bar bg-info" role="progressbar"
-                                                        style="width: 30%" aria-valuenow="30" aria-valuemin="0"
+                                                        style="width: <?= $profile_completion ?>%;"
+                                                        aria-valuenow="<?= $profile_completion ?>" aria-valuemin="0"
                                                         aria-valuemax="100">
-                                                        <div class="label">30%</div>
+                                                        <div class="label"><?= $profile_completion ?>%</div>
                                                     </div>
                                                 </div>
                                             </div>
+
                                         </div>
 
                                         <div class="card">
@@ -217,7 +223,8 @@
                                                             ?>
                                                         </div>
                                                     </div><!-- end card body -->
-                                                </div><!-- end card -->
+                                                </div>
+                                                <!--end card -->
 
                                                 <div class="row">
                                                     <div class="col-6 col-md-4">
@@ -260,7 +267,7 @@
 
                                                             <div class="flex-grow-1 overflow-hidden">
                                                                 <p class="mb-1">Linked In :</p>
-                                                                <a href="<?=$teacher->linked_in_link?>"
+                                                                <a href="<?= $teacher->linked_in_link ?>"
                                                                     class="fw-semibold"><?= $teacher->linked_in_link ? $teacher->linked_in_link : "" ?></a>
                                                             </div>
                                                         </div>
@@ -280,12 +287,18 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                            <?php if (!empty($courses) && is_array($courses)): ?>
-                                                <?php foreach ($courses as $course): ?>
+                                            <?php if (!empty($courses_teacher)): ?>
+                                                <?php foreach ($courses_teacher as $crs): ?>
                                                     <?php
-                                                    $statusBadge = getCourseStatusBadge($course['status']);
-                                                    $formattedDate = formatCourseDate($course['created_at']);
-                                                    $thumbnailUrl = !empty($course['thumbnail_img']) ? base_url('uploads/courses/' . $course['thumbnail_img']) : base_url('assets/images/default-course.jpg');
+                                                    $status = $crs->status;
+                                                    $created_at = $crs->created_at;
+                                                    $title = $crs->title;
+                                                    $id = $crs->id;
+                                                    $thumbnail_img = $crs->thumbnail_img;
+                                                    $rating = $crs->rating;
+                                                    $selling_price = $crs->selling_price;
+                                                    $actual_price = $crs->actual_price;
+                                                    $thumbnailUrl = !empty($thumbnail_img) ? base_url('uploads/thumbnails/' . $thumbnail_img) : base_url('assets/images/default-course.jpg');
                                                     ?>
 
                                                     <!-- Course Card -->
@@ -296,7 +309,7 @@
                                                                 <!-- Course Thumbnail -->
                                                                 <div class="mb-3">
                                                                     <img src="<?= $thumbnailUrl ?>"
-                                                                        alt="<?= htmlspecialchars($course['title']) ?>"
+                                                                        alt="<?= htmlspecialchars($title) ?>"
                                                                         class="img-fluid rounded"
                                                                         style="width: 100%; height: 120px; object-fit: cover;">
                                                                 </div>
@@ -305,19 +318,19 @@
                                                                 <div class="d-flex">
                                                                     <div class="flex-grow-1 text-muted overflow-hidden">
                                                                         <h5 class="fs-14 text-truncate">
-                                                                            <a href="<?= base_url('courses/view/' . $course['id']) ?>"
+                                                                            <a href="<?= base_url('CourseController/course_overview/' . $id) ?>"
                                                                                 class="text-body">
-                                                                                <?= htmlspecialchars($course['title']) ?>
+                                                                                <?= htmlspecialchars($title) ?>
                                                                             </a>
                                                                         </h5>
                                                                         <p class="text-muted text-truncate mb-0">
                                                                             Created: <span
-                                                                                class="fw-semibold text-body"><?= $formattedDate ?></span>
+                                                                                class="fw-semibold text-body"><?= $created_at ?></span>
                                                                         </p>
                                                                     </div>
                                                                     <div class="flex-shrink-0 ms-2">
-                                                                        <div class="badge <?= $statusBadge['class'] ?> fs-10">
-                                                                            <?= $statusBadge['text'] ?>
+                                                                        <div class="badge bg-info fs-10">
+                                                                            <?= ucfirst($status) ?>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -325,10 +338,10 @@
                                                                 <!-- Course Details -->
                                                                 <div class="mt-3">
                                                                     <!-- Rating -->
-                                                                    <?php if (!empty($course['rating']) && $course['rating'] > 0): ?>
+                                                                    <?php if (!empty($rating) && $rating > 0): ?>
                                                                         <div class="d-flex align-items-center mb-2">
                                                                             <div class="rating-stars">
-                                                                                <?= displayRating($course['rating']) ?>
+                                                                                <?= $rating ?>
                                                                             </div>
                                                                         </div>
                                                                     <?php endif; ?>
@@ -337,14 +350,14 @@
                                                                     <div
                                                                         class="d-flex align-items-center justify-content-between">
                                                                         <div class="price-section">
-                                                                            <?php if (!empty($course['selling_price'])): ?>
+                                                                            <?php if (!empty($selling_price)): ?>
                                                                                 <h6 class="text-primary mb-0 fw-bold">
-                                                                                    ₹<?= number_format($course['selling_price'], 2) ?>
+                                                                                    ₹<?= number_format($selling_price, 2) ?>
                                                                                 </h6>
-                                                                                <?php if (!empty($course['actual_price']) && $course['actual_price'] > $course['selling_price']): ?>
+                                                                                <?php if (!empty($actual_price) && $actual_price > $selling_price): ?>
                                                                                     <small
                                                                                         class="text-muted text-decoration-line-through">
-                                                                                        ₹<?= number_format($course['actual_price'], 2) ?>
+                                                                                        ₹<?= number_format($actual_price, 2) ?>
                                                                                     </small>
                                                                                 <?php endif; ?>
                                                                             <?php else: ?>
@@ -354,7 +367,7 @@
 
                                                                         <!-- Action Button -->
                                                                         <div>
-                                                                            <a href="<?= base_url('courses/view/' . $course['id']) ?>"
+                                                                            <a href="<?= base_url('CourseController/course_overview/' . $id) ?>"
                                                                                 class="btn btn-sm btn-primary">
                                                                                 View Course
                                                                             </a>
@@ -652,10 +665,10 @@
                                         <div class="d-flex align-items-center mb-4">
                                             <h5 class="card-title flex-grow-1 mb-0">Documents</h5>
                                             <div class="flex-shrink-0">
-                                                <input class="form-control d-none" type="file" id="formFile">
-                                                <label for="formFile" class="btn btn-primary"><i
-                                                        class="ri-upload-2-fill me-1 align-bottom"></i> Upload
-                                                    File</label>
+                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                    data-bs-target="#documentUploadModal">
+                                                    <i class="ri-upload-2-fill me-1 align-bottom"></i> Upload File
+                                                </button>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -664,316 +677,63 @@
                                                     <table class="table table-borderless align-middle mb-0">
                                                         <thead class="table-light">
                                                             <tr>
-                                                                <th scope="col">File Name</th>
+                                                                <th scope="col">Document Name</th>
                                                                 <th scope="col">Type</th>
-                                                                <th scope="col">Size</th>
+                                                                <th scope="col">Description</th>
+                                                                <th scope="col">File/Link</th>
                                                                 <th scope="col">Upload Date</th>
                                                                 <th scope="col">Action</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            <tr>
-                                                                <td>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <div class="avatar-sm">
-                                                                            <div
-                                                                                class="avatar-title bg-primary-subtle text-primary rounded fs-20">
-                                                                                <i class="ri-file-zip-fill"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="ms-3 flex-grow-1">
-                                                                            <h6 class="fs-15 mb-0"><a
-                                                                                    href="javascript:void(0)"
-                                                                                    class="text-body">Artboard-documents.zip</a>
-                                                                            </h6>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>Zip File</td>
-                                                                <td>4.57 MB</td>
-                                                                <td>12 Dec 2021</td>
-                                                                <td>
-                                                                    <div class="dropdown">
-                                                                        <a href="javascript:void(0);"
-                                                                            class="btn btn-light btn-icon"
-                                                                            id="dropdownMenuLink15"
-                                                                            data-bs-toggle="dropdown"
-                                                                            aria-expanded="true">
-                                                                            <i class="ri-equalizer-fill"></i>
-                                                                        </a>
-                                                                        <ul class="dropdown-menu dropdown-menu-end"
-                                                                            aria-labelledby="dropdownMenuLink15">
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-eye-fill me-2 align-middle text-muted"></i>View</a>
-                                                                            </li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-download-2-fill me-2 align-middle text-muted"></i>Download</a>
-                                                                            </li>
-                                                                            <li class="dropdown-divider"></li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-delete-bin-5-line me-2 align-middle text-muted"></i>Delete</a>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <div class="avatar-sm">
-                                                                            <div
-                                                                                class="avatar-title bg-danger-subtle text-danger rounded fs-20">
-                                                                                <i class="ri-file-pdf-fill"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="ms-3 flex-grow-1">
-                                                                            <h6 class="fs-15 mb-0"><a
-                                                                                    href="javascript:void(0);"
-                                                                                    class="text-body">Bank Management
-                                                                                    System</a></h6>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>PDF File</td>
-                                                                <td>8.89 MB</td>
-                                                                <td>24 Nov 2021</td>
-                                                                <td>
-                                                                    <div class="dropdown">
-                                                                        <a href="javascript:void(0);"
-                                                                            class="btn btn-light btn-icon"
-                                                                            id="dropdownMenuLink3"
-                                                                            data-bs-toggle="dropdown"
-                                                                            aria-expanded="true">
-                                                                            <i class="ri-equalizer-fill"></i>
-                                                                        </a>
-                                                                        <ul class="dropdown-menu dropdown-menu-end"
-                                                                            aria-labelledby="dropdownMenuLink3">
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-eye-fill me-2 align-middle text-muted"></i>View</a>
-                                                                            </li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-download-2-fill me-2 align-middle text-muted"></i>Download</a>
-                                                                            </li>
-                                                                            <li class="dropdown-divider"></li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-delete-bin-5-line me-2 align-middle text-muted"></i>Delete</a>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <div class="avatar-sm">
-                                                                            <div
-                                                                                class="avatar-title bg-secondary-subtle text-secondary rounded fs-20">
-                                                                                <i class="ri-video-line"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="ms-3 flex-grow-1">
-                                                                            <h6 class="fs-15 mb-0"><a
-                                                                                    href="javascript:void(0);"
-                                                                                    class="text-body">Tour-video.mp4</a>
-                                                                            </h6>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>MP4 File</td>
-                                                                <td>14.62 MB</td>
-                                                                <td>19 Nov 2021</td>
-                                                                <td>
-                                                                    <div class="dropdown">
-                                                                        <a href="javascript:void(0);"
-                                                                            class="btn btn-light btn-icon"
-                                                                            id="dropdownMenuLink4"
-                                                                            data-bs-toggle="dropdown"
-                                                                            aria-expanded="true">
-                                                                            <i class="ri-equalizer-fill"></i>
-                                                                        </a>
-                                                                        <ul class="dropdown-menu dropdown-menu-end"
-                                                                            aria-labelledby="dropdownMenuLink4">
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-eye-fill me-2 align-middle text-muted"></i>View</a>
-                                                                            </li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-download-2-fill me-2 align-middle text-muted"></i>Download</a>
-                                                                            </li>
-                                                                            <li class="dropdown-divider"></li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-delete-bin-5-line me-2 align-middle text-muted"></i>Delete</a>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <div class="avatar-sm">
-                                                                            <div
-                                                                                class="avatar-title bg-success-subtle text-success rounded fs-20">
-                                                                                <i class="ri-file-excel-fill"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="ms-3 flex-grow-1">
-                                                                            <h6 class="fs-15 mb-0"><a
-                                                                                    href="javascript:void(0);"
-                                                                                    class="text-body">Account-statement.xsl</a>
-                                                                            </h6>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>XSL File</td>
-                                                                <td>2.38 KB</td>
-                                                                <td>14 Nov 2021</td>
-                                                                <td>
-                                                                    <div class="dropdown">
-                                                                        <a href="javascript:void(0);"
-                                                                            class="btn btn-light btn-icon"
-                                                                            id="dropdownMenuLink5"
-                                                                            data-bs-toggle="dropdown"
-                                                                            aria-expanded="true">
-                                                                            <i class="ri-equalizer-fill"></i>
-                                                                        </a>
-                                                                        <ul class="dropdown-menu dropdown-menu-end"
-                                                                            aria-labelledby="dropdownMenuLink5">
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-eye-fill me-2 align-middle text-muted"></i>View</a>
-                                                                            </li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-download-2-fill me-2 align-middle text-muted"></i>Download</a>
-                                                                            </li>
-                                                                            <li class="dropdown-divider"></li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-delete-bin-5-line me-2 align-middle text-muted"></i>Delete</a>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <div class="avatar-sm">
-                                                                            <div
-                                                                                class="avatar-title bg-info-subtle text-info rounded fs-20">
-                                                                                <i class="ri-folder-line"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="ms-3 flex-grow-1">
-                                                                            <h6 class="fs-15 mb-0"><a
-                                                                                    href="javascript:void(0);"
-                                                                                    class="text-body">Project
-                                                                                    Screenshots Collection</a></h6>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>Floder File</td>
-                                                                <td>87.24 MB</td>
-                                                                <td>08 Nov 2021</td>
-                                                                <td>
-                                                                    <div class="dropdown">
-                                                                        <a href="javascript:void(0);"
-                                                                            class="btn btn-light btn-icon"
-                                                                            id="dropdownMenuLink6"
-                                                                            data-bs-toggle="dropdown"
-                                                                            aria-expanded="true">
-                                                                            <i class="ri-equalizer-fill"></i>
-                                                                        </a>
-                                                                        <ul class="dropdown-menu dropdown-menu-end"
-                                                                            aria-labelledby="dropdownMenuLink6">
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-eye-fill me-2 align-middle"></i>View</a>
-                                                                            </li>
-                                                                            <li>
-                                                                                <a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-download-2-fill me-2 align-middle"></i>Download</a>
-                                                                            </li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-delete-bin-5-line me-2 align-middle"></i>Delete</a>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <div class="avatar-sm">
-                                                                            <div
-                                                                                class="avatar-title bg-danger-subtle text-danger rounded fs-20">
-                                                                                <i class="ri-image-2-fill"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="ms-3 flex-grow-1">
-                                                                            <h6 class="fs-15 mb-0"><a
-                                                                                    href="javascript:void(0);"
-                                                                                    class="text-body">Velzon-logo.png</a>
-                                                                            </h6>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>PNG File</td>
-                                                                <td>879 KB</td>
-                                                                <td>02 Nov 2021</td>
-                                                                <td>
-                                                                    <div class="dropdown">
-                                                                        <a href="javascript:void(0);"
-                                                                            class="btn btn-light btn-icon"
-                                                                            id="dropdownMenuLink7"
-                                                                            data-bs-toggle="dropdown"
-                                                                            aria-expanded="true">
-                                                                            <i class="ri-equalizer-fill"></i>
-                                                                        </a>
-                                                                        <ul class="dropdown-menu dropdown-menu-end"
-                                                                            aria-labelledby="dropdownMenuLink7">
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-eye-fill me-2 align-middle"></i>View</a>
-                                                                            </li>
-                                                                            <li><a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-download-2-fill me-2 align-middle"></i>Download</a>
-                                                                            </li>
-                                                                            <li>
-                                                                                <a class="dropdown-item"
-                                                                                    href="javascript:void(0);"><i
-                                                                                        class="ri-delete-bin-5-line me-2 align-middle"></i>Delete</a>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
+                                                            <?php if (!empty($documents)): ?>
+                                                                <?php foreach ($documents as $doc): ?>
+                                                                    <tr>
+                                                                        <td><?= htmlspecialchars($doc->document_name) ?></td>
+                                                                        <td><?= htmlspecialchars(ucwords(str_replace('_', ' ', $doc->document_type))) ?>
+                                                                        </td>
+                                                                        <td><?= htmlspecialchars($doc->description) ?></td>
+                                                                        <td>
+                                                                            <?php if ($doc->document_type === 'certification' && $doc->certification_link): ?>
+                                                                                <a href="<?= htmlspecialchars($doc->certification_link) ?>"
+                                                                                    target="_blank">Certification Link</a>
+                                                                            <?php elseif ($doc->file_path): ?>
+                                                                                <a href="<?= base_url($doc->file_path) ?>"
+                                                                                    target="_blank">Download</a>
+                                                                            <?php else: ?>
+                                                                                -
+                                                                            <?php endif; ?>
+                                                                        </td>
+                                                                        <td><?= date('d M Y', strtotime($doc->uploaded_at)) ?>
+                                                                        </td>
+                                                                        <td>
+                                                                            <?php if ($doc->file_path): ?>
+                                                                                <a href="<?= base_url($doc->file_path) ?>"
+                                                                                    class="btn btn-sm btn-info"
+                                                                                    target="_blank">View</a>
+                                                                            <?php endif; ?>
+                                                                            <a href="<?= site_url('AdminController/delete_document/' . $doc->id . '/' . $teacher->id) ?>"
+                                                                                class="btn btn-sm btn-danger"
+                                                                                onclick="return confirm('Are you sure you want to delete this document?')">Delete</a>
+                                                                        </td>
+                                                                    </tr>
+                                                                <?php endforeach; ?>
+                                                            <?php else: ?>
+                                                                <tr>
+                                                                    <td colspan="6" class="text-center">No documents found.
+                                                                    </td>
+                                                                </tr>
+                                                            <?php endif; ?>
                                                         </tbody>
                                                     </table>
-                                                </div>
-                                                <div class="text-center mt-3">
-                                                    <a href="javascript:void(0);" class="text-info"><i
-                                                            class="mdi mdi-loading mdi-spin fs-20 align-middle me-2"></i>
-                                                        Load more </a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+
+
                             </div>
-                            <!--end tab-pane-->
                         </div>
                         <!--end tab-content-->
                     </div>
@@ -1003,10 +763,10 @@
 
                                 <input type="text" class="form-control"
                                     placeholder="Skills: PHP, HTML, CSS, JavaScript, Python" name="skill"
-                                    id="skillsInput1">
+                                    id="skillsInput1" required>
                             </div><!--end col-->
                             <div class="col-lg-12">
-                                <label for="DoneAt" class="form-label">Done At</label>
+                                <label for="DoneAt" class="form-label">Certified At</label>
                                 <input type="text" class="form-control" placeholder="From where you have studied"
                                     name="done_at" id="done_at">
                             </div><!--end col-->
@@ -1110,5 +870,111 @@
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
 
+    <!-- Document Upload Modal -->
+    <div class="modal fade" id="documentUploadModal" tabindex="-1" aria-labelledby="documentUploadModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="documentUploadModalLabel">Upload Document
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="<?= site_url('AdminController/upload_document') ?>" method="POST"
+                    enctype="multipart/form-data" id="documentUploadForm">
+                    <div class="modal-body">
+                        <input type="hidden" name="teacher_id" value="<?= $teacher->teacher_id ?>">
+                        <input type="hidden" name="table_teacher_id" value="<?= $teacher->id ?>">
+                        <div class="mb-3">
+                            <label for="document_name" class="form-label">Document
+                                Name</label>
+                            <input type="text" class="form-control" name="document_name" id="document_name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="document_type" class="form-label">Document
+                                Type</label>
+                            <select class="form-select" name="document_type" id="document_type" required
+                                onchange="toggleCertificationFields()">
+                                <option value="">Select Type</option>
+                                <option value="identification">Identification</option>
+                                <option value="passport">Passport</option>
+                                <option value="national_document">National Document</option>
+                                <option value="driving_licence">Driving Licence</option>
+                                <option value="resume">Resume</option>
+                                <option value="tax_identification_document">Tax
+                                    Identification Document</option>
+                                <option value="certification">Certification</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" name="description" id="description"></textarea>
+                        </div>
+                        <div class="mb-3" id="certificationFields" style="display:none;">
+                            <label class="form-label">Certification Upload or Link</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="cert_option" id="cert_upload"
+                                    value="upload" checked onclick="toggleCertOption('upload')">
+                                <label class="form-check-label" for="cert_upload">Upload
+                                    File</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="cert_option" id="cert_link"
+                                    value="link" onclick="toggleCertOption('link')">
+                                <label class="form-check-label" for="cert_link">Enter
+                                    Link</label>
+                            </div>
+                            <div class="mt-2" id="certUploadField">
+                                <input type="file" class="form-control" name="document_file"
+                                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.svg,.webp,.gif,.bmp,.tiff,.txt,.xls,.xlsx,.ppt,.pptx">
+                            </div>
+                            <div class="mt-2" id="certLinkField" style="display:none;">
+                                <input type="url" class="form-control" name="certification_link"
+                                    placeholder="Certification Link">
+                            </div>
+                        </div>
+                        <div class="mb-3" id="normalUploadField">
+                            <label for="document_file" class="form-label">Upload
+                                Document</label>
+                            <input type="file" class="form-control" name="document_file" id="document_file"
+                                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.svg,.webp,.gif,.bmp,.tiff,.txt,.xls,.xlsx,.ppt,.pptx">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<!-- end Model -->
+
 
     <?php include "footer.php"; ?>
+
+    <script>
+        function toggleCertificationFields() {
+            var type = document.getElementById('document_type').value;
+            var certFields = document.getElementById('certificationFields');
+            var normalUpload = document.getElementById('normalUploadField');
+            if (type === 'certification') {
+                certFields.style.display = '';
+                normalUpload.style.display = 'none';
+            } else {
+                certFields.style.display = 'none';
+                normalUpload.style.display = '';
+            }
+        }
+        function toggleCertOption(option) {
+            var uploadField = document.getElementById('certUploadField');
+            var linkField = document.getElementById('certLinkField');
+            if (option === 'upload') {
+                uploadField.style.display = '';
+                linkField.style.display = 'none';
+            } else {
+                uploadField.style.display = 'none';
+                linkField.style.display = '';
+            }
+        }
+    </script>

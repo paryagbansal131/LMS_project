@@ -37,4 +37,32 @@ class BlogModel extends CI_Model
         $this->db->where('id', $id);
         return $this->db->delete('blogs');
     }
+
+    public function get_unapproved_comments()
+    {
+        return $this->db->where('status', 'unposted')->order_by('created_at', 'DESC')->get('comments')->result();
+    }
+
+    public function approve_comment($id)
+    {
+        $this->db->where('id', $id);
+        return $this->db->update('comments', ['status' => 'approved']);
+    }
+
+    public function reject_comment($id)
+    {
+        $this->db->where('id', $id);
+        return $this->db->delete('comments');
+    }
+
+    public function get_unapproved_comments_by_blog($blog_id)
+    {
+        return $this->db->where('status', 'unposted')->where('blog_id', $blog_id)->order_by('created_at', 'DESC')->get('comments')->result();
+    }
+
+    public function get_unapproved_comments_by_blogs($blog_ids)
+    {
+        if (empty($blog_ids)) return [];
+        return $this->db->where('status', 'unposted')->where_in('blog_id', $blog_ids)->order_by('created_at', 'DESC')->get('comments')->result();
+    }
 }

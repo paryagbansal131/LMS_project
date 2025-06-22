@@ -162,6 +162,12 @@ class CourseModel extends CI_Model
         }
         return $this->db->count_all_results();
     }
+    public function count_courses_by_instructor($id)
+    {
+        $this->db->from($this->table);
+        $this->db->where('by_instructor', $id);
+        return $this->db->count_all_results();
+    }
 
     // UPDATE - Update course
     public function update_course($id, $data)
@@ -442,7 +448,7 @@ class CourseModel extends CI_Model
 
         return $query->row();
     }
- 
+
     public function get_chapters_for_listing($topic_id)
     {
         $this->db->from('chapters');
@@ -473,7 +479,7 @@ class CourseModel extends CI_Model
     {
         $this->db->select_max('chapter_order', 'max_order');
         $this->db->where('topic_id', $topic_id);
-        $this->db->where('parent_chapter_id IS NULL', null, false); // Important: only count main chapters
+        $this->db->where('parent_chapter_id IS NULL', null, false);
         $result = $this->db->get('chapters')->row();
         return ($result->max_order === null) ? 1 : $result->max_order + 1;
     }
