@@ -107,7 +107,7 @@ include "header.php";
                                                                 <h3>Chapter: <?= htmlspecialchars($chapter->name_chapter) ?>
                                                                 </h3>
                                                                 <div class="chapter-material">
-                                                                    <p><?= htmlspecialchars($chapter->material) ?></p>
+                                                                    <p><?=$chapter->material ?></p>
                                                                 </div>
                                                             </div>
                                                             <hr>
@@ -117,8 +117,8 @@ include "header.php";
                                                     <?php endif; ?>
 
                                                     <!--end card-body-->
-                                                    <p>Current Topic ID: <?= htmlspecialchars($topic_id) ?></p>
-                                                    <p>Current Course ID: <?= htmlspecialchars($course_id) ?></p>
+                                                    <p>Current Topic ID: <?= $topic_id ?></p>
+                                                    <p>Current Course ID: <?= $course_id ?></p>
                                                 </div>
                                             </div><!-- end card -->
                                         </div>

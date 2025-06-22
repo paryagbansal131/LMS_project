@@ -18,7 +18,6 @@ include "header.php";
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">Ecommerce</a></li>
                                 <li class="breadcrumb-item"><a href="courses_admin">Courses</a></li>
                                 <li class="breadcrumb-item active">Edit Course</li>
                             </ol>
@@ -47,7 +46,8 @@ include "header.php";
                 </div>
             <?php endif; ?>
 
-            <form action="<?= base_url() ?>CourseController/edit/<?=$course->id?>" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+            <form action="<?= base_url() ?>CourseController/edit/<?= $course->id ?>" method="POST"
+                enctype="multipart/form-data" class="needs-validation" novalidate>
                 <input type="hidden" name="course_id" value="<?= htmlspecialchars($course->id ?? '') ?>">
                 <div class="row">
                     <div class="col-lg-8">
@@ -76,6 +76,29 @@ include "header.php";
                                         <textarea name="about_course" class="form-control" rows="6"
                                             placeholder="Enter course description"> <?php echo htmlspecialchars($course->about_course ?? ''); ?>
                                         </textarea>
+                                    </div>
+                                </div>
+                                <!-- What You'll Learn Section -->
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="what-youll-learn-input">What You'll
+                                                Learn</label>
+                                            <textarea class="form-control" id="what-youll-learn-input"
+                                                name="what_youll_learn" rows="4"
+                                                placeholder="Enter what students will learn from this course"> <?php echo htmlspecialchars($course->learnings ?? ''); ?>
+                                            </textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Requirements this Course -->
+                                <div>
+                                    <label class="form-label" for="requirements">Requirements</label>
+                                    <div id="ckeditor-classic">
+                                        <textarea name="requirements" id="requirements" class="ckeditor" required>
+                                        <?= $course->requirements ?>
+                                    </textarea>
                                     </div>
                                 </div>
 
@@ -239,19 +262,7 @@ include "header.php";
                                         </div>
                                         <!-- end row -->
 
-                                        <!-- What You'll Learn Section -->
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <div class="mb-3">
-                                                    <label class="form-label" for="what-youll-learn-input">What You'll
-                                                        Learn</label>
-                                                    <textarea class="form-control" id="what-youll-learn-input"
-                                                        name="what_youll_learn" rows="4"
-                                                        placeholder="Enter what students will learn from this course"> <?php echo htmlspecialchars($course->learnings ?? ''); ?>
-                                                    </textarea>
-                                                </div>
-                                            </div>
-                                        </div>
+
                                         <!-- end row -->
                                     </div>
                                     <!-- end tab-pane -->
@@ -437,3 +448,20 @@ include "header.php";
     <!-- End Page-content -->
 
     <?php include "footer.php"; ?>
+    <script>
+
+        CKEDITOR.replace('about_course', {
+            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
+            filebrowserUploadMethod: 'form'
+        });
+
+        CKEDITOR.replace('what_youll_learn', {
+            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
+            filebrowserUploadMethod: 'form'
+        });
+
+        CKEDITOR.replace('requirements', {
+            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
+            filebrowserUploadMethod: 'form'
+        });
+    </script>

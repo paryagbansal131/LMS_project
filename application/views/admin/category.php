@@ -331,9 +331,8 @@
     </div>
 </div>
 
-<!-- Only minimal JavaScript for confirmation dialogs -->
 <script>
-// Optional: Auto-submit form when radio button changes (minimal JS)
+
 document.addEventListener('DOMContentLoaded', function() {
     const radios = document.querySelectorAll('input[name="sub_category"]');
     const parentSelect = document.getElementById('parent_id');

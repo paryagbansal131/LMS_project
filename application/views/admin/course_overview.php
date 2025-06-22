@@ -326,10 +326,7 @@ include "header.php";
                                                     <h5 class="fs-14">What You'll Learn:</h5>
                                                     <div class="learnings-content">
                                                         <?php if (!empty($course_data->learnings)): ?>
-                                                            <?php
-
-                                                            echo $course_data->learnings;
-                                                            ?>
+                                                            <?= $course_data->learnings ?>
                                                         <?php else: ?>
                                                             <p class="text-muted">Learning outcomes not specified.</p>
                                                         <?php endif; ?>
@@ -345,13 +342,11 @@ include "header.php";
                                                             $requirements = explode("\n", $course_data->requirements);
                                                             echo '<ul class="list-unstyled">';
                                                             foreach ($requirements as $requirement):
-                                                                $requirement = trim($requirement);
+
                                                                 if (!empty($requirement)):
                                                                     ?>
                                                                     <li class="py-1">
-                                                                        <i
-                                                                            class="mdi mdi-arrow-right me-1 text-primary align-middle"></i>
-                                                                        <?= htmlspecialchars($requirement) ?>
+                                                                        <?= $requirement ?>
                                                                     </li>
                                                                     <?php
                                                                 endif;
@@ -396,18 +391,48 @@ include "header.php";
                                                 <div class="tab-pane fade show active" id="nav-content" role="tabpanel"
                                                     aria-labelledby="nav-content-tab">
                                                     <div class="course-content">
-                                                        <?php if (!empty($course_data->content)): ?>
-                                                            <?= nl2br(htmlspecialchars($course_data->content)) ?>
+                                                        <?php if (!empty($chapter_tree)):
+                                                            foreach ($chapter_tree as $item): ?>
+                                                                <?php if (!empty($item['chapter'])): ?>
+                                                                    <div class="chapter-item">
+                                                                        <strong><?= $item['chapter']->chapter_order ?>.
+                                                                            <?= $item['chapter']->name_chapter ?></strong>
+                                                                    </div>
+                                                                    <hr>
+                                                                <?php endif; ?>
+                                                                <?php foreach ($item['subchapters'] as $sub): ?>
+                                                                    <div class="chapter-item" style="margin-left: 40px;">
+                                                                        <strong><?= $item['chapter']->chapter_order . '.' . $sub->sub_chapter_order; ?>.
+                                                                            <?= html_escape($sub->name_chapter); ?></strong>
+                                                                    </div>
+                                                                    <hr>
+                                                                <?php endforeach; ?>
+                                                            <?php endforeach; ?>
                                                         <?php else: ?>
-                                                            <p class="text-muted">Course content details not available.</p>
+                                                            <p class="text-muted">No chapters have been added to this course
+                                                                yet.</p>
                                                         <?php endif; ?>
                                                     </div>
                                                 </div>
+
                                                 <div class="tab-pane fade" id="nav-highlights" role="tabpanel"
                                                     aria-labelledby="nav-highlights-tab">
                                                     <div class="course-highlights">
                                                         <?php if (!empty($course_data->key_highlights)): ?>
-                                                            <?= nl2br(htmlspecialchars($course_data->key_highlights)) ?>
+                                                            <?php
+                                                            // Decode the JSON string to array
+                                                            $highlights = json_decode($course_data->key_highlights, true);
+                                                            ?>
+                                                            <?php if (is_array($highlights) && !empty($highlights)): ?>
+                                                                <ul>
+                                                                    <?php foreach ($highlights as $highlight): ?>
+                                                                        <li><?= htmlspecialchars($highlight) ?></li>
+                                                                    <?php endforeach; ?>
+                                                                </ul>
+                                                            <?php else: ?>
+                                                                <!-- Fallback if it's not JSON format -->
+                                                                <?= $course_data->key_highlights ?>
+                                                            <?php endif; ?>
                                                         <?php else: ?>
                                                             <p class="text-muted">Course highlights not available.</p>
                                                         <?php endif; ?>
@@ -547,7 +572,7 @@ include "header.php";
                 <!-- end col -->
             </div>
 
-            <!-- Additional CSS for better styling -->
+
             <style>
                 .course-content img,
                 .course-highlights img {

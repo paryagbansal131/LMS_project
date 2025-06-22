@@ -94,11 +94,15 @@
                                         </div>
                                         <div class="mb-3">
                                             <strong>About:</strong><br>
-                                            <span><?= nl2br(htmlspecialchars($course_data->about_course)) ?></span>
+                                            <span><?= $course_data->about_course ?></span>
                                         </div>
                                         <div class="mb-3">
                                             <strong>What You'll Learn:</strong><br>
-                                            <span><?= nl2br(htmlspecialchars($course_data->learnings)) ?></span>
+                                            <span><?=$course_data->learnings ?></span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <strong>Requirements:</strong><br>
+                                            <span><?=$course_data->requirements ?></span>
                                         </div>
                                         <div class="mb-3">
                                             <strong>Key Features:</strong><br>

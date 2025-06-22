@@ -447,7 +447,14 @@ class CourseModel extends CI_Model
     {
         $this->db->from('chapters');
         $this->db->where('topic_id', $topic_id);
-        // Order by the main chapter's number, then by the subchapter's number
+        $this->db->order_by('chapter_order', 'ASC');
+        $this->db->order_by('sub_chapter_order', 'ASC');
+        return $this->db->get()->result();
+    }
+    public function get_chapters_for_listing_by_course($course_id)
+    {
+        $this->db->from('chapters');
+        $this->db->where('course_id', $course_id);
         $this->db->order_by('chapter_order', 'ASC');
         $this->db->order_by('sub_chapter_order', 'ASC');
         return $this->db->get()->result();

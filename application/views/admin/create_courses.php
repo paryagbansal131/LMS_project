@@ -76,15 +76,20 @@
                                 <!-- What You'll Learn -->
                                 <div class="mb-3">
                                     <label class="form-label" for="what_youll_learn">What you'll learn</label>
-                                    <textarea name="what_youll_learn" id="what_youll_learn" class="ckeditor" required>
-       
-    </textarea>
+                                    <textarea name="what_youll_learn" id="what_youll_learn" class="ckeditor" required> </textarea>
                                 </div>
 
                                 <!-- About this Course -->
                                 <div class="mb-3">
                                     <label class="form-label" for="about_course">About this Course</label>
                                     <textarea name="about_course" id="about_course" class="ckeditor" required>
+                                        
+                                    </textarea>
+                                </div>
+                                <!-- Requirements this Course -->
+                                <div class="mb-3">
+                                    <label class="form-label" for="requirements">Requirements</label>
+                                    <textarea name="requirements" id="requirements" class="ckeditor" required>
                                         
                                     </textarea>
                                 </div>
@@ -522,15 +527,6 @@
     include "footer.php"
         ?>
     <script>
-        // document.addEventListener("DOMContentLoaded", function () {
-        // document.querySelectorAll('.ckeditor').forEach(editorEl => {
-        //     ClassicEditor
-        //         .create(editorEl)
-        //         .catch(error => {
-        //             console.error(error);
-        //         });
-        // });
-        // });
 
         CKEDITOR.replace('about_course', {
             filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
@@ -541,4 +537,9 @@
             filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
             filebrowserUploadMethod: 'form'
         });
+         CKEDITOR.replace('requirements', {
+            filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
+            filebrowserUploadMethod: 'form'
+        });
+
     </script>

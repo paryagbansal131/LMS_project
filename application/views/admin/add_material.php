@@ -66,16 +66,11 @@ include "header.php";
                                         </div>
                                         <div class="col-lg-12 mt-3">
                                             <div class="card">
-                                                <div class="card-header">
-                                                    <label class="form-label text-muted" for="material">Material:
-                                                    </label>
-                                                </div><!-- end card header -->
-                                                <div class="card-body">
-                                                    <!-- Quill Editor Container -->
-                                                    <div id="material" class="snow-editor" style="height: 300px;"></div>
-                                                    <!-- Hidden input to store editor content - MOVED OUTSIDE the editor div -->
-                                                    <input type="hidden" name="book_material" id="material_content">
-                                                </div><!-- end card-body -->
+                                                <label class="form-label text-muted" for="book_material">Material:
+                                                </label>
+                                                <textarea class="form-control" id="book_material" name="book_material" rows="4" class="ckeditor" required
+                                                    placeholder="Enter what students will learn from this course">
+                                                    </textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -97,9 +92,9 @@ include "header.php";
                                             <select id="chapter_formatting" name="chapter_formatting"
                                                 class="form-select">
                                                 <option selected>Choose..</option>
-                                                <option value="">one</option>
-                                                <option value="">one</option>
-                                                <option value="">one</option>
+                                                <option value="one">one</option>
+                                                <option value="two">two</option>
+                                                <option value="three">three</option>
                                             </select>
                                         </div>
                                         <div class=" col-md-6 form-check form-check-dark mb-3 mt-3">
@@ -161,12 +156,12 @@ include "header.php";
                                     </label>
                                 </div>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group" id="parentChapterSection" style="display: none;">
                                 <label for="parent_chapter_id">Parent Chapter</label>
-                                <select name="parent_chapter_id" class="form-control">
-                                    <option value="">— None (This is a Main Chapter) —</option>
-                                    <?php if (!empty($main_chapters)): ?>
-                                        <?php foreach ($main_chapters as $chapter): ?>
+                                <select name="parent_chapter_id" class="form-control" id="parent_chapter_id">
+                                    <option value=""> >— None (This is a Main Chapter) —< </option>
+                                            <?php if (!empty($main_chapters)): ?>
+                                                <?php foreach ($main_chapters as $chapter): ?>
                                             <option value="<?= $chapter->id; ?>">
                                                 Chapter <?= $chapter->chapter_order; ?>:
                                                 <?= html_escape($chapter->name_chapter); ?>
@@ -174,15 +169,14 @@ include "header.php";
                                         <?php endforeach; ?>
                                     <?php endif; ?>
                                 </select>
-                                <small class="form-text text-muted">Select a parent to make this a sub-topic (e.g.,
-                                    2.1).</small>
                             </div>
                             <div class="col-12 mb-3">
                                 <div class="text-end">
                                     <button type="submit" name="add_material" value="1" class="btn btn-primary">Add this
                                         material</button>
                                     <div class="col-1 mb-3 text-end">
-                                        <a href="<?= base_url() ?>list_chapters/<?= $topic->id ?>" class="btn btn-primary w-100"><i
+                                        <a href="<?= base_url() ?>list_chapters/<?= $topic->id ?>"
+                                            class="btn btn-primary w-100"><i
                                                 class="ri-arroe-fill align-bottom ms-1"></i> Book </a>
                                     </div>
                                 </div>
@@ -201,55 +195,29 @@ include "header.php";
     include "footer.php";
     ?>
     <script>
-        // Store the Quill editor instance
-        var materialEditor;
+        CKEDITOR.replace('book_material', {
+            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
+            filebrowserUploadMethod: 'form'
+        });
 
-        document.addEventListener("DOMContentLoaded", function () {
 
-            // Initialize Quill editor on the div with id="material"
-            materialEditor = new Quill('#material', {
-                theme: 'snow',
-                modules: {
-                    toolbar: [
-                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                        ['bold', 'italic', 'underline', 'strike'],
-                        [{ 'color': [] }, { 'background': [] }],
-                        [{ 'font': [] }],
-                        [{ 'align': [] }],
-                        ['blockquote', 'code-block'],
-                        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                        [{ 'script': 'sub' }, { 'script': 'super' }],
-                        [{ 'indent': '-1' }, { 'indent': '+1' }],
-                        ['link', 'image', 'video'],
-                        ['clean']
-                    ]
-                },
-                placeholder: 'Write your material content here...'
-            });
+        document.addEventListener('DOMContentLoaded', function () {
+            const checkbox = document.getElementById('gridCheck');
+            const parentSelect = document.getElementById('parent_chapter_id');
+            const parentSection = document.getElementById('parentChapterSection');
 
-            // Update hidden input whenever content changes (real-time sync)
-            materialEditor.on('text-change', function () {
-                document.getElementById('material_content').value = materialEditor.root.innerHTML;
-            });
-
-            // Handle form submission - Find the parent form and add event listener
-            var form = document.querySelector('#material').closest('form');
-            if (form) {
-                form.addEventListener('submit', function (e) {
-                    // Ensure the hidden input has the latest content
-                    var content = materialEditor.root.innerHTML;
-                    document.getElementById('material_content').value = content;
-
-                    // Optional: Validate content is not empty
-                    if (materialEditor.getText().trim().length === 0) {
-                        e.preventDefault();
-                        alert('Please enter some material content before submitting.');
-                        return false;
-                    }
-
-                    console.log('Submitting book_material:', content);
-                });
+            function toggleParentSection() {
+                if (checkbox.checked) {
+                    parentSection.style.display = '';
+                } else {
+                    parentSection.style.display = 'none';
+                    parentSelect.value = '';
+                }
             }
 
+            checkbox.addEventListener('change', toggleParentSection);
+
+            // Initial state on page load
+            toggleParentSection();
         });
     </script>

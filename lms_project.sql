@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 22, 2025 at 01:50 PM
+-- Generation Time: Jun 22, 2025 at 04:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -178,7 +178,13 @@ INSERT INTO `chapters` (`id`, `course_id`, `topic_id`, `parent_chapter_id`, `nam
 (23, 10, 29, NULL, 'teacher book 1', '<p>material going here and i am writing</p>', '1', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (24, 10, 29, 23, 'teacher book 1', '<p>1.1</p>', '1', 1, NULL, NULL, NULL, NULL, NULL, NULL),
 (25, 12, 30, NULL, 'teacher book 1', '<p>futdtd rd</p>', '1', NULL, NULL, NULL, 'Choose..', 'on', 'Choose...', ''),
-(26, 12, 30, 25, 'subfityf', '<p>gy</p>', '1', 1, NULL, NULL, 'Choose..', 'on', 'Choose...', '');
+(26, 12, 30, 25, 'subfityf', '<p>gy</p>', '1', 1, NULL, NULL, 'Choose..', 'on', 'Choose...', ''),
+(31, 13, 31, NULL, 'book 1', '<p>content&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505993751891.png\" style=\"height:227px; width:400px\" /></p>\r\n', '1', NULL, NULL, NULL, 'one', 'on', 'one', '74125'),
+(32, 0, 0, NULL, 'book 1', NULL, '1', NULL, NULL, NULL, 'two', NULL, NULL, '74125'),
+(33, 0, 0, NULL, 'book 1', NULL, '2', NULL, NULL, NULL, 'two', NULL, NULL, '74125'),
+(36, 13, 35, NULL, 'book 1.1', '<p>content&nbsp;</p>\r\n', '1', NULL, NULL, NULL, '', NULL, NULL, ''),
+(38, 13, 31, 31, 'book 1.1', '<p>buciwuc x</p>\r\n', '1', 1, '1', NULL, 'two', 'on', 'two', '74127'),
+(39, 13, 31, 36, 'book 2', '<p>conte uy sdc</p>\r\n', '2', NULL, NULL, NULL, '', 'on', 'one', '74129');
 
 -- --------------------------------------------------------
 
@@ -221,7 +227,8 @@ CREATE TABLE `courses` (
 --
 
 INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
-(12, 'Et exercitationem ei', 'Consequat Qui moles', NULL, NULL, '2025-06-22', 'Darline Williams', 'Music', '', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:205px; width:500px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '700', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"Lifetime access\",\"Certificate of completion\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '1973-01-18 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL);
+(12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '22', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'PendingApproval', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
+(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', NULL, NULL, '2025-06-22', 'Darline Williams', 'Music', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"249 downloadable resources\",\"Access on mobile and TV\",\"Certificate of completion\",\"Quizzes and Assignments\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, '', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
 
 -- --------------------------------------------------------
 
@@ -510,7 +517,8 @@ INSERT INTO `topic` (`id`, `course_id`, `topic_name`, `topic_order`) VALUES
 (27, 7, 'zcddd ad mater ', 1),
 (28, 9, 'nerual network in deeep see', 1),
 (29, 10, 'teacher course topic 1', 1),
-(30, 12, 'corse topic 1', 1);
+(30, 12, 'corse topic 1', 1),
+(31, 13, 'course 2 topic 1', 1);
 
 --
 -- Indexes for dumped tables
@@ -632,13 +640,13 @@ ALTER TABLE `category`
 -- AUTO_INCREMENT for table `chapters`
 --
 ALTER TABLE `chapters`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
 
 --
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `login_log`
@@ -686,7 +694,7 @@ ALTER TABLE `teacher_experiance`
 -- AUTO_INCREMENT for table `topic`
 --
 ALTER TABLE `topic`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

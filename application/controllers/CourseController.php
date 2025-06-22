@@ -84,7 +84,8 @@ class CourseController extends CI_Controller
                 'in_category' => $this->input->post('category'),
 
                 // No form field for requirements - keep empty or remove
-                'requirements' => '',
+
+                'requirements' => $this->input->post('requirements'),
 
                 // Form: name="what_youll_learn" -> DB: learnings
                 'learnings' => $this->input->post('what_youll_learn'),
@@ -146,9 +147,9 @@ class CourseController extends CI_Controller
             redirect('create_courses_admin');
         }
 
-        $data['categories'] = $this->CategoryModel->getAllCategories(); 
+        $data['categories'] = $this->CategoryModel->getAllCategories();
 
-        $this->load->view('admin/create_courses',$data);
+        $this->load->view('admin/create_courses', $data);
     }
 
     // READ - Only show active courses
@@ -184,21 +185,41 @@ class CourseController extends CI_Controller
         // Load the course model
         $this->load->model('CourseModel');
 
-        // Get course data
         $course_data = $this->CourseModel->get_course_by_id($course_id);
+        $chapters = $this->CourseModel->get_chapters_for_listing_by_course($course_id);
 
+        // Check if course exists
         if (empty($course_data)) {
             show_error('Course not found', 404);
             return;
         }
 
+        $chapter_tree = [];
+        foreach ($chapters as $chapter) {
+            if ($chapter->parent_chapter_id === NULL) {
+                $chapter_tree[$chapter->id] = [
+                    'chapter' => $chapter,
+                    'subchapters' => []
+                ];
+            } else {
+                if (!isset($chapter_tree[$chapter->parent_chapter_id])) {
+                    $chapter_tree[$chapter->parent_chapter_id] = [
+                        'chapter' => null,
+                        'subchapters' => []
+                    ];
+                }
+                $chapter_tree[$chapter->parent_chapter_id]['subchapters'][] = $chapter;
+            }
+        }
+
         // Prepare data for the view
         $data = array(
             'course_data' => $course_data,
-            'enrollment_count' => 0, // Set default or get from database
-            'course_reviews' => array(), // Set default or get from database
+            'chapter_tree' => $chapter_tree,
+            'enrollment_count' => 0,
+            'course_reviews' => array(),
             'total_reviews' => 0,
-            'course_images' => array(), // Additional course images
+            'course_images' => array(),
             'page_title' => 'Course Overview - ' . $course_data->title
         );
 
@@ -233,7 +254,7 @@ class CourseController extends CI_Controller
         // Handle form submission
         if ($this->input->post('update_course')) {
 
-            
+
 
             // Handle thumbnail upload
             $thumbnail = $data['course']->thumbnail_img; // Keep existing thumbnail by default
@@ -294,7 +315,7 @@ class CourseController extends CI_Controller
 
                 // Learning content
                 'learnings' => $this->input->post('what_youll_learn') ? $this->input->post('what_youll_learn') : '',
-                'requirements' => '', // Not in form - keep empty or existing
+                'requirements' => $this->input->post('requirements') ? $this->input->post('requirements') : '',
                 'Content' => '', // Not in form - keep empty or existing
 
                 // Pricing
@@ -334,7 +355,7 @@ class CourseController extends CI_Controller
             }
         } else {
             // Just loading the edit form - no POST data
-        $this->load->view('admin/course_edit', $data);
+            $this->load->view('admin/course_edit', $data);
         }
     }
 
@@ -446,7 +467,7 @@ class CourseController extends CI_Controller
 
             if ($result) {
                 $this->session->set_flashdata('success', 'Topic added successfully!');
-                redirect("add_topic_admin/". $data['course_id']);
+                redirect("add_topic_admin/" . $data['course_id']);
             } else {
                 $this->session->set_flashdata('error', 'Failed to add topic.');
                 redirect(base_url("add_topic_admin/$course_id"));
@@ -525,7 +546,7 @@ class CourseController extends CI_Controller
             } else {
                 $this->session->set_flashdata('error', 'Failed to add chapter.');
             }
-            redirect(base_url('list_chapters/' . $insert_data['topic_id']));
+            redirect(base_url("list_chapters/$topic_id"));
         }
         $this->load->view('admin/add_material', $data);
     }
@@ -562,8 +583,8 @@ class CourseController extends CI_Controller
 
         if (isset($_POST['update_material'])) {
             $update_data = [
-                'name_chapter' => $this->input->post('name_chapter'),
-                'material' => $this->input->post('material'),
+                'name_chapter' => $this->input->post('book_name'),
+                'material' => $this->input->post('book_material'),
                 'chapter_formatting' => $this->input->post('chapter_formatting'),
                 'custom_type' => $this->input->post('custom_type'),
                 'availability' => $this->input->post('availability'),
@@ -589,7 +610,7 @@ class CourseController extends CI_Controller
             redirect('your_default_course_page'); // Fallback redirect
         }
     }
-  
+
     private function get_next_chapter_order($topic_id)
     {
         $this->db->select_max('chapter_order');
