@@ -505,5 +505,30 @@ class CourseModel extends CI_Model
         return $query->result();
     }
 
+    // Get paginated courses for admin, with optional status filter
+    public function get_courses_paginated_admin($limit, $offset, $status = null)
+    {
+        $this->db->select('*');
+        $this->db->from($this->table);
+        if ($status !== null && $status !== 'all') {
+            $this->db->where('status', $status);
+        }
+        $this->db->order_by('created_at', 'DESC');
+        $this->db->limit($limit, $offset);
+        $query = $this->db->get();
+        return $query->result();
+    }
+
+    // // Remove any previous get_courses_paginated definition, only keep this:
+    // public function get_courses_paginated($limit, $offset, $status = null)
+    // {
+    //     return $this->get_courses_paginated_admin($limit, $offset, $status);
+    // }
+
+    // Count all courses for admin pagination
+    public function count_all_courses()
+    {
+        return $this->db->count_all($this->table);
+    }
+
 }
-?>

@@ -139,8 +139,10 @@ $route['pass_reset_admin'] = 'AdminController/password_reset';
 $route['password_reset_admin'] = 'AdminController/password_reset';
 // admin user student management
 $route['user_manage_student'] = 'AdminController/user_manage_student';
+$route['edit_student_admin/(:any)'] = 'AdminController/edit_student/$1';
 $route['admin/block_student/(:num)'] = 'AdminController/block_student/$1';
 $route['admin/student_overview_admin/(:num)'] = 'AdminController/student_overview_admin/$1';
+$route['AdminController/update_student/(:num)'] = 'AdminController/update_student/$1';
 
 
 

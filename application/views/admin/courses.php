@@ -295,27 +295,29 @@ include "header.php";
                 <div class="col-sm-6">
                     <div>
                         <p class="mb-sm-0 text-muted">
-                            Showing <span class="fw-semibold">1</span> to <span class="fw-semibold">10</span>
-                            of <span class="fw-semibold text-decoration-underline"><?= count($courses) ?></span> entries
+                            Showing <span class="fw-semibold">
+                                <?= ($current_page - 1) * 12 + 1 ?>
+                            </span> to <span class="fw-semibold">
+                                <?= min($current_page * 12, $total_courses) ?>
+                            </span>
+                            of <span class="fw-semibold text-decoration-underline">
+                                <?= $total_courses ?>
+                            </span> entries
                         </p>
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <ul class="pagination pagination-separated justify-content-center justify-content-sm-end mb-sm-0">
-                        <li class="page-item disabled">
-                            <a href="#" class="page-link">Previous</a>
+                        <li class="page-item <?= $current_page == 1 ? 'disabled' : '' ?>">
+                            <a href="?page=<?= $current_page - 1 ?>" class="page-link">Previous</a>
                         </li>
-                        <li class="page-item active">
-                            <a href="#" class="page-link">1</a>
-                        </li>
-                        <li class="page-item">
-                            <a href="#" class="page-link">2</a>
-                        </li>
-                        <li class="page-item">
-                            <a href="#" class="page-link">3</a>
-                        </li>
-                        <li class="page-item">
-                            <a href="#" class="page-link">Next</a>
+                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                            <li class="page-item <?= $i == $current_page ? 'active' : '' ?>">
+                                <a href="?page=<?= $i ?>" class="page-link"><?= $i ?></a>
+                            </li>
+                        <?php endfor; ?>
+                        <li class="page-item <?= $current_page == $total_pages ? 'disabled' : '' ?>">
+                            <a href="?page=<?= $current_page + 1 ?>" class="page-link">Next</a>
                         </li>
                     </ul>
                 </div>

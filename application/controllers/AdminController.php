@@ -176,31 +176,18 @@ class AdminController extends CI_Controller
 // READ - View All Teachers
     public function view_teachers()
     {
-        $data = $this->data;
-
-        // Get search parameters
-        $search = $this->input->get('search');
-        $status = $this->input->get('status');
-        $page = $this->input->get('page') ? intval($this->input->get('page')) : 1;
-        $limit = 10;
+        $this->load->model('AdminModel');
+        $limit = 12;
+        $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
+        if ($page < 1) $page = 1;
         $offset = ($page - 1) * $limit;
-
-        // Get teachers with pagination and filters
-        $filters = array();
-        if ($search) {
-            $filters['search'] = $search;
-        }
-        if ($status) {
-            $filters['status'] = $status;
-        }
-
-        $data['teachers'] = $this->AdminModel->getTeachers($filters, $limit, $offset);
-        $data['total_teachers'] = $this->AdminModel->countTeachers($filters);
+        $total_teachers = $this->AdminModel->count_all_teachers();
+        $total_pages = ceil($total_teachers / $limit);
+        $data = $this->data;
+        $data['teachers'] = $this->AdminModel->get_teachers_paginated($limit, $offset);
         $data['current_page'] = $page;
-        $data['total_pages'] = ceil($data['total_teachers'] / $limit);
-        $data['search'] = $search;
-        $data['status_filter'] = $status;
-
+        $data['total_pages'] = $total_pages;
+        $data['total_teachers'] = $total_teachers;
         $this->load->view('admin/user_manage_teacher', $data);
     }
     public function instructor_overwiew($id)
@@ -1129,11 +1116,11 @@ class AdminController extends CI_Controller
 
         if (($success_count > 0) == $skill_count) {
             $this->session->set_flashdata('success', $success_count . ' skill(s) added successfully!');
-            redirect('AdminController/instructor_overwiew/' . $table_teacher_id . '?tab=skills');
+            redirect('AdminController/instructor_overwiew/' . $table_teacher_id );
         } else {
             $this->session->set_flashdata('error', 'Failed to add skill!');
             $data['title'] = 'Add New Skill';
-            redirect('AdminController/instructor_overwiew/' . $table_teacher_id . '?tab=skills');
+            redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
         }
     }
 
@@ -1178,10 +1165,10 @@ class AdminController extends CI_Controller
 
             if ($this->QualificationModel->create_qualification($data)) {
                 $this->session->set_flashdata('success', 'Qualification created successfully');
-                redirect('AdminController/instructor_overwiew/' . $teacher->id . '?tab=qualifications');
+                redirect('AdminController/instructor_overwiew/' . $teacher->id);
             } else {
                 $this->session->set_flashdata('error', 'Failed to create qualification');
-                redirect('AdminController/instructor_overwiew/' . $teacher->id . '?tab=qualifications');
+                redirect('AdminController/instructor_overwiew/' . $teacher->id );
             }
         }
     }
@@ -1209,7 +1196,17 @@ class AdminController extends CI_Controller
 
     public function user_manage_student()
     {
-        $data['students'] = $this->StudentModel->getAllStudents();
+        $this->load->model('StudentModel');
+        $limit = 12;
+        $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
+        if ($page < 1) $page = 1;
+        $offset = ($page - 1) * $limit;
+        $total_students = $this->StudentModel->count_all_students();
+        $total_pages = ceil($total_students / $limit);
+        $data['students'] = $this->StudentModel->get_students_paginated($limit, $offset);
+        $data['current_page'] = $page;
+        $data['total_pages'] = $total_pages;
+        $data['total_students'] = $total_students;
         $this->load->view('admin/user_manage_student', $data);
     }
     public function block_student($id)
@@ -1286,6 +1283,87 @@ class AdminController extends CI_Controller
         $this->DocumentModel->delete_document($id);
         $this->session->set_flashdata('success', 'Document deleted successfully!');
         redirect('AdminController/instructor_overwiew/' . $teacher_id );
+    }
+
+    public function edit_student($id)
+    {
+        $this->load->model('StudentModel');
+        $student = $this->StudentModel->get_student_by_id($id);
+        if (!$student) {
+            $this->session->set_flashdata('error', 'Student not found.');
+            redirect('user_manage_student');
+        }
+        $data = $this->data;
+        $data['student'] = $student;
+        $this->load->view('admin/student_edit', $data);
+    }
+
+    public function update_student($id)
+    {
+        $this->load->model('StudentModel');
+        $student = $this->StudentModel->get_student_by_id($id);
+        if (!$student) {
+            $this->session->set_flashdata('error', 'Student not found.');
+            redirect('user_manage_student');
+        }
+        $update_data = [
+            'std_id' => $this->input->post('std_id'),
+            'f_name' => $this->input->post('f_name'),
+            'l_name' => $this->input->post('l_name'),
+            'username' => $this->input->post('username'),
+            'phone' => $this->input->post('phone'),
+            'email' => $this->input->post('email'),
+            'dob' => $this->input->post('dob'),
+            'description' => $this->input->post('description'),
+            'city' => $this->input->post('city'),
+            'address' => $this->input->post('address'),
+            'pincode' => $this->input->post('pincode'),
+            'state' => $this->input->post('state'),
+            'status' => $this->input->post('status'),
+            'courses_in' => $this->input->post('courses_in'),
+            'facebook_link' => $this->input->post('facebook_link'),
+            'twitter_link' => $this->input->post('twitter_link'),
+            'linked_in_link' => $this->input->post('linked_in_link'),
+            'insta_link' => $this->input->post('insta_link'),
+            'website' => $this->input->post('website'),
+            'github_link' => $this->input->post('github_link'),
+            'updated_at' => date('Y-m-d H:i:s'),
+        ];
+        // Password update (optional)
+        if ($this->input->post('password')) {
+            $update_data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
+        }
+        // Profile image upload
+        if (!empty($_FILES['profile_image']['name'])) {
+            $config['upload_path'] = './uploads/profile/';
+            $config['allowed_types'] = 'gif|jpg|jpeg|png';
+            $config['max_size'] = 2048;
+            $config['file_name'] = 'student_' . $id . '_' . time();
+            $this->load->library('upload', $config);
+            if (!is_dir($config['upload_path'])) {
+                mkdir($config['upload_path'], 0777, true);
+            }
+            $this->upload->initialize($config);
+            if ($this->upload->do_upload('profile_image')) {
+                $upload_data = $this->upload->data();
+                $update_data['profile_image'] = 'uploads/profile/' . $upload_data['file_name'];
+                // Optionally delete old image
+                if (!empty($student->profile_image) && file_exists('./' . $student->profile_image)) {
+                    unlink('./' . $student->profile_image);
+                }
+            } else {
+                $this->session->set_flashdata('error', 'Profile image upload failed: ' . $this->upload->display_errors());
+                redirect('edit_student_admin/' . $id);
+                return;
+            }
+        }
+        $result = $this->StudentModel->update_student($id, $update_data);
+        if ($result) {
+            $this->session->set_flashdata('success', 'Student updated successfully!');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to update student.');
+        }
+        redirect('edit_student_admin/' . $id);
     }
 
 }

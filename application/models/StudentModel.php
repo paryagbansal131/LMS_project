@@ -7,8 +7,7 @@ class StudentModel extends CI_Model
     public function __construct()
     {
         parent::__construct();
-        $this->load->database('mcb');
-        $this->load->database('students');
+        $this->second_db = $this->load->database('second_db', TRUE);
     }
 
     /**
@@ -25,27 +24,27 @@ class StudentModel extends CI_Model
 
     public function getAllStudents()
     {
-        return $this->db->get('students')->result();
+        return $this->second_db->get('students')->result();
     }
 
     public function getStudentById($id)
     {
-        return $this->db->where('id', $id)->get('students')->row();
+        return $this->second_db->where('id', $id)->get('students')->row();
     }
 
     public function getStudentByStudentId($std_id)
     {
-        return $this->db->where('std_id', $std_id)->get('students')->row();
+        return $this->second_db->where('std_id', $std_id)->get('students')->row();
     }
 
     public function getStudentByUsername($username)
     {
-        return $this->db->where('username', $username)->get('students')->row();
+        return $this->second_db->where('username', $username)->get('students')->row();
     }
 
     public function getStudentByEmail($email)
     {
-        return $this->db->where('email', $email)->get('students')->row();
+        return $this->second_db->where('email', $email)->get('students')->row();
     }
 
     public function addStudent($data)
@@ -72,9 +71,9 @@ class StudentModel extends CI_Model
             'Description' => $data['description'] ?? ''
         ];
 
-        $this->db->insert('students', $student_data);
-        if ($this->db->affected_rows() > 0) {
-            return $this->db->insert_id();
+        $this->second_db->insert('students', $student_data);
+        if ($this->second_db->affected_rows() > 0) {
+            return $this->second_db->insert_id();
         }
         return FALSE;
     }
@@ -82,16 +81,16 @@ class StudentModel extends CI_Model
 
     public function deleteStudent($id)
     {
-        $this->db->where('id', $id);
-        $this->db->delete('students');
-        return ($this->db->affected_rows() > 0);
+        $this->second_db->where('id', $id);
+        $this->second_db->delete('students');
+        return ($this->second_db->affected_rows() > 0);
     }
 
 
     public function updateStudentPassword($student_id, $old_password, $new_password)
     {
         // First get the student to verify the old password
-        $student = $this->db->where('id', $student_id)->get('students')->row();
+        $student = $this->second_db->where('id', $student_id)->get('students')->row();
         if (!$student) {
             return FALSE;
         }
@@ -102,19 +101,35 @@ class StudentModel extends CI_Model
         }
 
         // Hash the new password and update it
-        $this->db->where('id', $student_id);
-        $this->db->update('students', ['password' => password_hash($new_password, PASSWORD_BCRYPT)]);
+        $this->second_db->where('id', $student_id);
+        $this->second_db->update('students', ['password' => password_hash($new_password, PASSWORD_BCRYPT)]);
 
-        return ($this->db->affected_rows() > 0);
+        return ($this->second_db->affected_rows() > 0);
     }
 
 
     public function get_student_by_id($id) {
-        return $this->db->get_where('students', ['id' => $id])->row();
+        return $this->second_db->get_where('students', ['id' => $id])->row();
     }
 
     public function update_student_status($id, $status) {
-        $this->db->where('id', $id);
-        return $this->db->update('students', ['status' => $status]);
+        $this->second_db->where('id', $id);
+        return $this->second_db->update('students', ['status' => $status]);
+    }
+
+    public function update_student($id, $data)
+    {
+        $this->second_db->where('id', $id);
+        return $this->second_db->update('students', $data);
+    }
+
+    public function get_students_paginated($limit, $offset)
+    {
+        return $this->second_db->limit($limit, $offset)->get('students')->result();
+    }
+
+    public function count_all_students()
+    {
+        return $this->second_db->count_all('students');
     }
 }

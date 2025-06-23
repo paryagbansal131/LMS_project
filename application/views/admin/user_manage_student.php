@@ -48,13 +48,15 @@ include "header.php";
                                         <h5 class="mb-1 text-primary">
                                             <?= htmlspecialchars($student->f_name . ' ' . $student->l_name) ?>
                                         </h5>
-                                        <div class="mb-1"><span class="badge <?= $status_class ?>">
-                                                <?= ucfirst($student->status) ?> </span></div>
+                                        <!-- <div class="mb-1"><span class="badge bg-info">
+                                        < ?= $student->status ?> </span></div> -->
                                         <div class="mb-1 text-muted">Email: <?= htmlspecialchars($student->email) ?></div>
                                         <div class="mb-1 text-muted">Phone: <?= htmlspecialchars($student->phone) ?></div>
                                         <div class="d-flex gap-2 mt-2">
                                             <a href="<?= base_url('admin/student_overview_admin/' . $student->id) ?>"
                                                 class="btn btn-sm btn-outline-primary">View Details</a>
+                                            <a href="<?= base_url('edit_student_admin/' . $student->id) ?>"
+                                                class="btn btn-sm btn-outline-info">Edit</a>
                                             <a href="<?= base_url('admin/block_student/' . $student->id) ?>"
                                                 class="btn btn-sm btn-outline-warning"
                                                 onclick="return confirm('Are you sure you want to toggle this student\'s status?')">
@@ -71,6 +73,38 @@ include "header.php";
                         <div class="alert alert-info text-center">No students found.</div>
                     </div>
                 <?php endif; ?>
+            </div>
+            <!-- Pagination -->
+            <div class="row g-0 text-center text-sm-start align-items-center mb-4 mt-2">
+                <div class="col-sm-6">
+                    <div>
+                        <p class="mb-sm-0 text-muted">
+                            Showing <span class="fw-semibold">
+                                <?= ($current_page - 1) * 12 + 1 ?>
+                            </span> to <span class="fw-semibold">
+                                <?= min($current_page * 12, $total_students) ?>
+                            </span>
+                            of <span class="fw-semibold text-decoration-underline">
+                                <?= $total_students ?>
+                            </span> entries
+                        </p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <ul class="pagination pagination-separated justify-content-center justify-content-sm-end mb-sm-0">
+                        <li class="page-item <?= $current_page == 1 ? 'disabled' : '' ?>">
+                            <a href="?page=<?= $current_page - 1 ?>" class="page-link">Previous</a>
+                        </li>
+                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                            <li class="page-item <?= $i == $current_page ? 'active' : '' ?>">
+                                <a href="?page=<?= $i ?>" class="page-link"><?= $i ?></a>
+                            </li>
+                        <?php endfor; ?>
+                        <li class="page-item <?= $current_page == $total_pages ? 'disabled' : '' ?>">
+                            <a href="?page=<?= $current_page + 1 ?>" class="page-link">Next</a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>

@@ -629,4 +629,13 @@ class AdminModel extends CI_Model
         return false;
     }
 
+    public function get_teachers_paginated($limit, $offset)
+    {
+        return $this->db->limit($limit, $offset)->get('teachers')->result();
+    }
+    public function count_all_teachers()
+    {
+        return $this->db->count_all('teachers');
+    }
+
 }

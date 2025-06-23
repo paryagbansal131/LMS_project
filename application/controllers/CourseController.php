@@ -155,21 +155,52 @@ class CourseController extends CI_Controller
     // READ - Only show active courses
     public function list()
     {
-        $data['courses'] = $this->CourseModel->get_active_courses();
+        $this->load->model('CourseModel');
+        $limit = 12;
+        $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
+        if ($page < 1) $page = 1;
+        $offset = ($page - 1) * $limit;
+        $total_courses = $this->CourseModel->count_courses('active');
+        $total_pages = ceil($total_courses / $limit);
+        $data['courses'] = $this->CourseModel->get_courses_paginated($limit, $offset, 'active');
+        $data['current_page'] = $page;
+        $data['total_pages'] = $total_pages;
+        $data['total_courses'] = $total_courses;
         $this->load->view('admin/courses', $data);
     }
 
     // READ - Show all courses including inactive (for admin panel)
     public function list_all()
     {
-        $data['courses'] = $this->CourseModel->get_all_courses();
+        $this->load->model('CourseModel');
+        $limit = 12;
+        $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
+        if ($page < 1) $page = 1;
+        $offset = ($page - 1) * $limit;
+        $total_courses = $this->CourseModel->count_all_courses();
+        $total_pages = ceil($total_courses / $limit);
+        $data['courses'] = $this->CourseModel->get_courses_paginated_admin($limit, $offset);
+        $data['current_page'] = $page;
+        $data['total_pages'] = $total_pages;
+        $data['total_courses'] = $total_courses;
+        
         $this->load->view('admin/courses', $data);
     }
 
     // READ - Show only inactive courses (for admin panel)
     public function list_inactive()
     {
-        $data['courses'] = $this->CourseModel->get_inactive_courses();
+        $this->load->model('CourseModel');
+        $limit = 12;
+        $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
+        if ($page < 1) $page = 1;
+        $offset = ($page - 1) * $limit;
+        $total_courses = $this->CourseModel->count_courses('inactive');
+        $total_pages = ceil($total_courses / $limit);
+        $data['courses'] = $this->CourseModel->get_courses_paginated($limit, $offset, 'inactive');
+        $data['current_page'] = $page;
+        $data['total_pages'] = $total_pages;
+        $data['total_courses'] = $total_courses;
         $this->load->view('admin/courses', $data);
     }
 
