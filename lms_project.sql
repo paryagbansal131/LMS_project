@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 22, 2025 at 09:43 PM
+-- Generation Time: Jun 23, 2025 at 01:41 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -83,7 +83,7 @@ CREATE TABLE `blogs` (
 
 INSERT INTO `blogs` (`id`, `blog_title`, `upload_date`, `uploaded_by`, `about`, `requirements`, `category`, `comments`, `what_you_learn`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`) VALUES
 (1, 'Mastering HTML Basics', '2025-06-01', 'Amit Sharma', 'This comprehensive blog introduces the foundational building blocks of the web — HTML. It covers essential tags, structure, formatting techniques, and practical examples to help readers build web pages from scratch. Beginners can expect a smooth learning curve with simple explanations and demos.', 'Basic understanding of computers, any modern web browser, and a willingness to experiment with code. No prior coding experience is required.', 'Web Development', '3', 'By the end of this blog, you will be able to structure a full webpage using HTML5, apply semantic tags properly, and validate your HTML using best practices and tools.', NULL, NULL, NULL, 0, NULL),
-(3, 'Getting Started with JavaScript', '2025-06-03', 'Rahul Mehta', 'Dive into the core programming language of the web. This blog covers JavaScript syntax, variables, data types, functions, loops, and basic DOM manipulation. Real-world code examples are included to help you build interactivity on web pages.', 'Basic HTML and CSS knowledge, code editor, and a browser with developer tools.', 'Web Development', NULL, 'Learn how to write JavaScript functions, handle events, modify the DOM, and create simple interactive features like form validation and content toggling.', '', '', '', 0, ''),
+(3, 'Getting Started with JavaScript', '2025-06-03', 'paryag.bansal.131', 'Dive into the core programming language of the web. This blog covers JavaScript syntax, variables, data types, functions, loops, and basic DOM manipulation. Real-world code examples are included to help you build interactivity on web pages.', 'Basic HTML and CSS knowledge, code editor, and a browser with developer tools.', 'Web Development', NULL, 'Learn how to write JavaScript functions, handle events, modify the DOM, and create simple interactive features like form validation and content toggling.', '', '', '', 0, ''),
 (4, 'Top 10 Python Projects for Beginners', '2025-06-04', 'Sneha Rao', 'This post outlines 10 exciting Python projects that can help beginners move from theory to hands-on experience. Each project focuses on practical skills such as file handling, API usage, and GUI development.', 'Python installed, basic syntax understanding, willingness to work on mini-projects and debug errors independently.', 'cat2', '7', 'You will build a calculator, to-do list, number guessing game, weather app using API, and gain experience with libraries like Tkinter and Requests.', NULL, NULL, NULL, 0, NULL),
 (5, 'UI/UX Trends in 2025', '2025-06-05', 'Neha Singh', 'Explore the evolving world of UI/UX design with a forecast into 2025 trends. This blog covers neumorphism, voice-enabled interfaces, micro-interactions, and AI-assisted design tools.', 'A basic understanding of design tools like Figma or Adobe XD and an interest in visual storytelling and usability.', 'Designing', '4', 'You will learn about cutting-edge trends, designing for accessibility, and practical tips to enhance user engagement through better interfaces.', NULL, NULL, NULL, 0, NULL),
 (7, 'Understanding Git & GitHub', '2025-06-07', 'Divya Gupta', 'Version control is essential in modern development. This blog explains how to use Git for tracking code changes and GitHub for collaboration. Real-life examples demonstrate how branches, pull requests, and merges work.', 'Git installed, GitHub account, command-line familiarity, and access to a sample repository.', 'DevOps', '3', 'You will be able to commit code, manage branches, resolve merge conflicts, and contribute to open-source projects using pull requests.', NULL, NULL, NULL, 0, NULL),
@@ -92,13 +92,15 @@ INSERT INTO `blogs` (`id`, `blog_title`, `upload_date`, `uploaded_by`, `about`, 
 (10, 'Freelancing as a Developer', '2025-06-10', 'Saurabh Yadav', 'The gig economy is booming, and developers are in demand. This post outlines how to start freelancing, where to find clients, and how to handle payments and client relationships professionally.', 'Basic portfolio site, internet access, PayPal or UPI payment setup, and confidence to communicate with clients.', 'Business', '6', 'You will learn to market your services, write proposals, negotiate contracts, and build long-term client relationships.', NULL, NULL, NULL, 0, NULL),
 (11, 'Introduction to Cloud Computing', '2025-06-11', 'Amit Sharma', 'An introductory blog covering cloud service models, providers, and use-cases. It breaks down complex concepts into beginner-friendly explanations.', 'Internet connection, curiosity about cloud platforms, and some familiarity with basic IT infrastructure.', 'Cloud Computing', '2', 'You will understand the difference between SaaS, PaaS, and IaaS, and explore real-world examples from AWS, Azure, and GCP.', NULL, NULL, NULL, 0, NULL),
 (12, 'How to Use Canva for Content Creation', '2025-06-12', 'Priya Verma', 'A beginner’s tutorial to create stunning visual content using Canva. Covers templates, brand kits, and export formats for social media and marketing.', 'A free Canva account, images or logos you may want to upload, and creative ideas for your brand.', 'Designing', '3', 'You will learn to use drag-and-drop tools, collaborate with teams, and create videos, posters, and infographics.', NULL, NULL, NULL, 0, NULL),
-(13, 'Top Interview Questions for Web Developers', '2025-06-13', 'Rahul Mehta', 'This post compiles frequently asked interview questions categorized into HTML, CSS, JS, PHP, and MySQL. It also gives sample answers and coding tasks.', 'A resume, basic preparation, experience in web development tools, and understanding of MVC architecture.', 'Career Prep', '4', 'You will review conceptual questions, code samples, and behavioral answers to boost your interview performance.', NULL, NULL, NULL, 0, NULL),
+(13, 'Top Interview Questions for Web Developers', '2025-06-13', '4', 'This post compiles frequently asked interview questions categorized into HTML, CSS, JS, PHP, and MySQL. It also gives sample answers and coding tasks.', 'A resume, basic preparation, experience in web development tools, and understanding of MVC architecture.', 'Career Prep', '4', 'You will review conceptual questions, code samples, and behavioral answers to boost your interview performance.', NULL, NULL, NULL, 0, NULL),
 (14, 'Database Normalization Explained', '2025-06-14', 'Divya Gupta', 'This blog post explains database normalization with examples and diagrams. It helps developers understand how to avoid redundancy and maintain data integrity.', 'MySQL or PostgreSQL setup, access to ER modeling tools, and basic DBMS knowledge.', 'Database Systems', '3', 'You will learn how to apply 1NF, 2NF, and 3NF rules, identify repeating groups, and restructure poorly designed schemas.', NULL, NULL, NULL, 0, NULL),
-(15, 'Digital Marketing 101', '2025-06-15', 'Sneha Rao', 'A complete beginner guide to digital marketing, including social media strategies, email marketing, PPC, and Google Analytics setup.', 'Email address, basic Excel knowledge, Canva for design, and internet access.', 'Marketing', '5', 'You will learn to create customer personas, set marketing goals, schedule content, and track conversion metrics effectively.', NULL, NULL, NULL, 0, NULL),
-(16, 'blog title', '2025-06-12', 'Paryag Bansal', 'cssdcss sd', 's ds d ', 'cs', 'sdsd', 'svdv', NULL, NULL, NULL, 0, NULL),
+(15, 'Digital Marketing 101', '2025-06-15', '4', 'A complete beginner guide to digital marketing, including social media strategies, email marketing, PPC, and Google Analytics setup.', 'Email address, basic Excel knowledge, Canva for design, and internet access.', 'Marketing', '5', 'You will learn to create customer personas, set marketing goals, schedule content, and track conversion metrics effectively.', NULL, NULL, NULL, 0, NULL),
+(16, 'blog title', '2025-06-12', 'Paryag Bansal', 'cssdcss sd', 's ds d ', 'cs', NULL, 'svdv', NULL, NULL, NULL, 0, NULL),
 (17, 'Blog 1', '2025-06-22', '2', 'this is very interesting blog and here you want to see about', 'no requirement\'s for this just buy and done', 'categoryy', NULL, 'learnings are full of fun ', 'meta title of this blog', 'blog-7-slugg', 'meta-keywordssss', 1, 'meta description '),
-(18, 'Ea nihil voluptas ad', '1991-10-25', 'Proident corrupti ', 'Nemo voluptatibus as', 'Dolor sit ullamco e', 'Est id debitis duis ', NULL, 'Vel do ut qui ipsam ', 'Ipsum ullam id labo', 'Iure rem aliqua Et ', 'Delectus aut tempor', 3, 'Mollit placeat quas'),
-(20, 'Getting Started with JavaScript', '2025-06-24', '4', 'about this blog', 'required by this course', 'category testinggggg 1', NULL, 'what i learn', 'course-9-meta', 'blog-1-slugg', 'Sit velit fuga Do', 1, '77959b kjnid soicosm');
+(18, 'Ea nihil voluptas ad', '1991-10-25', '4', 'Nemo voluptatibus as', 'Dolor sit ullamco e', 'Est id debitis duis ', NULL, 'Vel do ut qui ipsam ', 'Ipsum ullam id labo', 'Iure rem aliqua Et ', 'Delectus aut tempor', 3, 'Mollit placeat quas'),
+(20, 'Getting Started with JavaScript', '2025-06-24', '4', 'about this blog', 'required by this course', 'category testinggggg 1', NULL, 'what i learn', 'course-9-meta', 'blog-1-slugg', 'Sit velit fuga Do', 1, '77959b kjnid soicosm'),
+(21, 'Eos cillum aliquid d', '2025-06-23', '1', 'Illo consequatur tot', 'Dolores voluptas aut', 'cat1', NULL, 'Sit nihil exercitati', 'Soluta nihil esse co', 'Expedita cupidatat i', 'Maxime dolor quia eo', 27, 'Ex omnis repellendus'),
+(22, 'Enim id ex aspernatu', '2025-06-23', '1', 'Explicabo Id non fu', 'Quia ducimus dignis', 'home Select', NULL, 'Sapiente esse molest', 'Consequatur Volupta', 'Soluta quis voluptat', 'Voluptas corporis re', 53, 'Exercitationem hic d');
 
 -- --------------------------------------------------------
 
@@ -197,13 +199,14 @@ INSERT INTO `chapters` (`id`, `course_id`, `topic_id`, `parent_chapter_id`, `nam
 CREATE TABLE `comments` (
   `id` int(11) NOT NULL,
   `blog_id` int(11) NOT NULL,
+  `blog_title` varchar(255) NOT NULL,
   `user_name` varchar(100) NOT NULL,
   `email` varchar(255) DEFAULT NULL,
   `website` varchar(255) DEFAULT NULL,
   `title` varchar(255) DEFAULT NULL,
   `phone` varchar(50) DEFAULT NULL,
   `comment` text NOT NULL,
-  `status` enum('unposted','approved') DEFAULT 'unposted',
+  `status` enum('unposted','approved','posted') DEFAULT 'unposted',
   `created_at` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -211,8 +214,17 @@ CREATE TABLE `comments` (
 -- Dumping data for table `comments`
 --
 
-INSERT INTO `comments` (`id`, `blog_id`, `user_name`, `email`, `website`, `title`, `phone`, `comment`, `status`, `created_at`) VALUES
-(1, 20, 'toxan', 'rezasoh@mailinator.com', NULL, 'Quaerat eum dolore r', '+1 (538) 381-2744', 'Doloremque consequat', 'unposted', '2025-06-22 21:34:54');
+INSERT INTO `comments` (`id`, `blog_id`, `blog_title`, `user_name`, `email`, `website`, `title`, `phone`, `comment`, `status`, `created_at`) VALUES
+(1, 20, '', 'toxan', 'rezasoh@mailinator.com', NULL, 'Quaerat eum dolore r', '+1 (538) 381-2744', 'Doloremque consequat', 'posted', '2025-06-22 21:34:54'),
+(2, 20, '', 'fuhomeku', 'kasinu@mailinator.com', NULL, 'Et ullamco aut esse', '+1 (709) 404-1709', 'Sit dolor similique ', 'approved', '2025-06-23 05:42:44'),
+(4, 20, 'Getting Started with JavaScript', 'ryjacogano', 'tupoq@mailinator.com', NULL, 'Magni velit dolor l', '+1 (882) 733-8973', 'Sint magnam est hic ', 'unposted', '2025-06-23 06:29:38'),
+(9, 20, 'Getting Started with JavaScript', 'koqagyzece', 'xaso@mailinator.com', NULL, 'Unde est corrupti ', '+1 (298) 932-5298', 'Ut sunt possimus e', 'unposted', '2025-06-23 06:41:47'),
+(10, 15, 'Digital Marketing 101', 'fipymirabo', 'kyzurykir@mailinator.com', NULL, 'Minim assumenda enim', '+1 (364) 969-1302', 'Dolor animi dolorem', 'unposted', '2025-06-23 06:42:20'),
+(12, 15, 'Digital Marketing 101', 'nowebelog', 'vywijap@mailinator.com', NULL, 'Ut in omnis optio v', '+1 (442) 901-9626', 'Aut duis cillum aut ', 'unposted', '2025-06-23 06:52:40'),
+(13, 13, 'Top Interview Questions for Web Developers', 'noxyqoryc', 'picameryve@mailinator.com', NULL, 'Voluptate quo quas l', '+1 (767) 963-2881', 'Facere tempora simil', 'unposted', '2025-06-23 06:54:03'),
+(14, 21, 'Eos cillum aliquid d', 'jadyg', 'kaza@mailinator.com', NULL, 'Corporis non laboris', '+1 (567) 569-1788', 'Consequuntur aute id', 'approved', '2025-06-23 09:40:12'),
+(15, 21, 'Eos cillum aliquid d', 'kivizynapu', 'baloki@mailinator.com', NULL, 'Laborum Quis beatae', '+1 (518) 102-7151', 'Dolores eum rerum el', 'unposted', '2025-06-23 09:56:25'),
+(16, 17, 'Blog 1', 'jobadyk', 'zymolyrexy@mailinator.com', NULL, 'Eligendi ut consequa', '+1 (495) 241-8884', 'Deleniti placeat qu', 'unposted', '2025-06-23 11:34:09');
 
 -- --------------------------------------------------------
 
@@ -255,8 +267,8 @@ CREATE TABLE `courses` (
 --
 
 INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
-(12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '22', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'PendingApproval', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
-(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '3', NULL, '2025-06-22', '3', 'Music', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"249 downloadable resources\",\"Access on mobile and TV\",\"Certificate of completion\",\"Quizzes and Assignments\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
+(12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '22', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
+(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '3', NULL, '2025-06-22', '2', 'Music', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"249 downloadable resources\",\"Access on mobile and TV\",\"Certificate of completion\",\"Quizzes and Assignments\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
 
 -- --------------------------------------------------------
 
@@ -313,6 +325,60 @@ INSERT INTO `login_log` (`id`, `user_id`, `user_type`, `login_time`, `logout_tim
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `permissions`
+--
+
+CREATE TABLE `permissions` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `rating`
+--
+
+CREATE TABLE `rating` (
+  `id` int(11) NOT NULL,
+  `rating_title` varchar(255) DEFAULT NULL,
+  `rated_to` varchar(255) DEFAULT NULL,
+  `rated_by` varchar(255) DEFAULT NULL,
+  `rated_to_id` varchar(255) DEFAULT NULL,
+  `rated_by_id` varchar(255) DEFAULT NULL,
+  `description` longtext DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `roles`
+--
+
+CREATE TABLE `roles` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `role_permissions`
+--
+
+CREATE TABLE `role_permissions` (
+  `role_id` int(11) NOT NULL,
+  `permission_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `students`
 --
 
@@ -348,7 +414,7 @@ CREATE TABLE `students` (
 --
 
 INSERT INTO `students` (`id`, `std_id`, `f_name`, `l_name`, `username`, `password`, `phone`, `email`, `dob`, `description`, `city`, `address`, `pincode`, `state`, `status`, `created_at`, `updated_at`, `courses_in`, `facebook_link`, `twitter_link`, `linked_in_link`, `insta_link`, `website`, `github_link`) VALUES
-(1, 'STU20250269', 'Paryag ', 'Bansal', 'paryag.bansal.131', '$2y$10$QTg7H/5dlv9lkrQK3A.6P.MWIaF9yf1h/W7EVSpuo2o9/gM8l8/eK', '8054030031', 'paryag.bansal131_student@gmail.com', '2025-06-19', 'this is the student about section don\'t worry its dynamic and most valued', 'Nabha', 'purani nabhi', '147201', 'punjab', 'active', '2025-06-09 19:21:10', '2025-06-18 18:20:16', '74', 'facebook.com.oin', 'twitter.vcm', 'linkdin.sdfs', 'instagrammmm.s', 'website.vzx.in', 'githubbb.ino ');
+(1, 'Illo iure odit nemo ', 'Daryl', 'Mcdowell', 'zopog', '$2y$10$CdeRxFxs3MlAe7kGCxfTiOn.XIemZRwyfMnPgqvwuho0HSU80bJQu', '+1 (442) 773-2522', 'paryag.bansal131_student@gmail.com', '2006-11-17', 'Ipsam et nemo nesciu', 'Explicabo Neque vol', 'Nihil qui ab harum p', 'Voluptatem labore si', 'Sequi dolor reiciend', NULL, '2025-06-09 19:21:10', '2025-06-23 09:47:50', 'Facilis fuga Est it', 'Nisi sit debitis as', 'Sunt harum aliquam ', 'Vero cumque aliquid ', 'Labore at culpa ill', 'https://www.dasiqalocyjis.com.au', 'Totam maiores nostru');
 
 -- --------------------------------------------------------
 
@@ -429,10 +495,9 @@ CREATE TABLE `teachers` (
 --
 
 INSERT INTO `teachers` (`id`, `f_name`, `l_name`, `email`, `phone`, `current_addr`, `permanent_addr`, `profile_pic`, `linked_in_link`, `qualification`, `uploaded_resume`, `experience`, `rating`, `emergency_contact`, `reference_code`, `website`, `x_link`, `insta_link`, `github`, `description`, `achievements`, `specialties`, `status`, `marital_status`, `last_activity`, `teacher_id`, `username`, `password`, `subject_specialization`, `state`, `zip_code`, `dob`, `date_of_joining`, `designation`, `created_at`, `updated_at`, `best_instructor`, `thumbnail_img`) VALUES
-(1, 'arun', 'jetli', 'dagek54337@evvgo.com', '8054030031', 'Purani Nabhi', 'Nabha', NULL, '', '', 'uploads/resumes/resume_jetli91_1749332683.pdf', '', '3', '7408521369', '10 years', 'https://paryagbansal131.xyz', '', NULL, '', 'this me ', 'trophies', 'php ', 'active', 'married', NULL, 'jetli91', 'arun.jetli', '$2y$10$bvpRPOlhPkc2omdNZGdD7eJfr1vBUDp7lV9oMFcN5jxxEBgGFwQAy', 'Coloud computing, ada, swimming', 'Punjab', NULL, '2025-02-10', '2025-06-23', 'Administrator', '2025-06-07 18:14:43', '2025-06-09 14:19:39', NULL, NULL),
-(2, 'Paryag', 'Bansal', 'paryag.bansal131@gmail.com', '8054030031', 'nabhi, nabha', 'nabha', 'uploads/profile/teacher_394_1749363010.png', 'linked in ', '', NULL, '', '3', '7418529631', '12 years', 'https://paryagbansal131.xyz', 'x link here', 'instagrammmm.sccs', 'githubbifew', 'i am here and i want you to be there description', 'kam krna hh', 'maths', 'active', 'unmarried', NULL, '394', 'paryag.bansal.131', '$2y$10$yTXeopks9kCKmTZn6hQoKuhmvW9/qVTqYwrnZh0CekW39GVzKo7Qq', 'pp, php, java, python , engish', 'punjab', '147201', '2025-06-26', '2025-06-09', 'senior teacher', '2025-06-08 02:40:10', '2025-06-22 19:25:06', '1', NULL),
-(3, 'Paryag', 'Bansal', 'paryag.bansal131+teacher@gmail.com', '8054030031', 'Purani nabhi, Nabha, Patiala, 147201', 'Purani nabhi, Nabha, Patiala, 147201', 'uploads/profile/teacher_2022394_1749477794.png', 'https://lindedddd.innn', '10, 12, diploma', 'uploads/resumes/resume_2022394_1749477794.pdf', '1  ', '5', '9646800831', 'Pb131pb', 'https://paryagbansal131.xyz', 'https://twitter.pe ', NULL, '', 'Brief and deep study of myself is going on and new skill dvelopment ', 'attended tpc ', 'Good speaker, Good Guy', 'active', 'unmarried', NULL, '2022394', 'paryag.bansal', '$2y$10$1lbw24nJeY.YVexk5FixYe1PKLuoxRrQGlf8aF5gTCTfSZDdjyXI.', 'Don\'t, Know, till, now, but. finding', 'Punjab', NULL, '2006-11-17', '2022-08-08', 'Head Of department', '2025-06-09 10:33:14', '2025-06-21 16:22:54', NULL, NULL),
-(4, 'Paryag p', 'teacherx', 'paryag.bansal_teacher@gmail.com', '', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '', '', NULL, NULL, 'active', NULL, NULL, 'TCH20250062', 'paryag.bansal131', '$2y$10$aaZoIhsqpzEGspeGZFz5I.1V3J2Cqm1gm4aYXVup78p64ZWGkRGue', '', '', NULL, '2025-06-22', NULL, 'Teacher', '2025-06-22 16:01:04', '2025-06-22 16:01:04', NULL, NULL);
+(1, 'arun', 'jetli', 'dagek54337@evvgo.com', '8054030031', 'Purani Nabhi', 'Nabha', NULL, '', '', 'uploads/resumes/resume_jetli91_1749332683.pdf', '', '3', '7408521369', '10 years', 'https://paryagbansal131.xyz', '', NULL, '', 'this me ', 'trophies', 'php ', 'active', 'married', NULL, 'jetli91', 'arun.jetli', '$2y$10$bvpRPOlhPkc2omdNZGdD7eJfr1vBUDp7lV9oMFcN5jxxEBgGFwQAy', 'Coloud computing, ada, swimming', 'Punjab', NULL, '2025-02-10', '2025-06-23', 'Administrator', '2025-06-07 18:14:43', '2025-06-23 05:22:15', NULL, NULL),
+(2, 'Paryag', 'Bansal', 'paryag.bansal131@gmail.com', '8054030031', 'nabhi, nabha', 'nabha', 'uploads/profile/teacher_394_1749363010.png', 'linked in ', '', NULL, '', '3', '7418529631', '12 years', 'https://paryagbansal131.xyz', 'x link here', 'instagrammmm.sccs', 'githubbifew', 'i am here and i want you to be there description', 'kam krna hh', 'maths', 'active', '', NULL, '394', 'paryag.bansal.131', '$2y$10$ub25kbUSf0PHcmhbSdavBOf5G1NSdkrazYQ3QDVkWdMhtPDeZ1Ifa', 'pp, php, java, python , engish', 'punjab', '147201', '2025-06-26', '2025-06-09', 'senior teacher', '2025-06-08 02:40:10', '2025-06-23 11:14:15', '1', NULL),
+(3, 'Paryag', 'Bansal', 'paryag.bansal131+teacher@gmail.com', '8054030031', 'Purani nabhi, Nabha, Patiala, 147201', 'Purani nabhi, Nabha, Patiala, 147201', 'uploads/profile/teacher_2022394_1749477794.png', 'https://lindedddd.innn', '10, 12, diploma', 'uploads/resumes/resume_2022394_1749477794.pdf', '1  ', '5', '9646800831', 'Pb131pb', 'https://paryagbansal131.xyz', 'https://twitter.pe ', NULL, '', 'Brief and deep study of myself is going on and new skill dvelopment ', 'attended tpc ', 'Good speaker, Good Guy', 'active', 'unmarried', NULL, '2022394', 'paryag.bansal', '$2y$10$yTXeopks9kCKmTZn6hQoKuhmvW9/qVTqYwrnZh0CekW39GVzKo7Qq', 'Don\'t, Know, till, now, but. finding', 'Punjab', NULL, '2006-11-17', '2022-08-08', 'Head Of department', '2025-06-09 10:33:14', '2025-06-23 09:28:54', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -459,7 +524,9 @@ CREATE TABLE `teachers_qualifications` (
 INSERT INTO `teachers_qualifications` (`id`, `teacher_id`, `school`, `degree`, `field_of_study`, `start_date`, `end_date`, `grade`, `description`) VALUES
 (2, 394, 'SUMPS', '10th', 'matric', '2025-06-05', '2026-12-03', 'A+', 'descccc'),
 (3, 2022394, 'SUMPS', '102th', 'matric', '2025-06-01', '2025-06-30', 'A+', 'xcfvf'),
-(4, 2022394, 'SUMPS', '12th', 'pplus 2', '2025-06-02', '2025-06-18', 'A+', '');
+(4, 2022394, 'SUMPS', '12th', 'pplus 2', '2025-06-02', '2025-06-18', 'A+', ''),
+(6, 0, 'Iure ex quam modi eu', 'Consequatur Qui id ', 'Ipsa rem illo minim', '2004-02-18', '1983-08-17', 'Est incididunt et ve', 'Esse possimus magna'),
+(7, 0, 'Beatae sit natus nis', 'In nihil nesciunt o', 'Proident est vitae ', '2022-05-30', '1976-08-11', 'Perspiciatis id et ', 'Cum saepe aspernatur');
 
 -- --------------------------------------------------------
 
@@ -488,7 +555,11 @@ INSERT INTO `teachers_skills` (`id`, `teacher_id`, `skill`, `done_at`) VALUES
 (15, '394', 'hindi', 'thapar college nabha'),
 (16, '2022394', 'science', ''),
 (17, '2022394', 'english', ''),
-(18, '2022394', 'pubjabi', '');
+(18, '2022394', 'pubjabi', ''),
+(20, 'jetli91', 'science', ''),
+(21, 'jetli91', 'english', ''),
+(22, 'jetli91', 'pubjabi', ''),
+(23, 'jetli91', 'hindi', '');
 
 -- --------------------------------------------------------
 
@@ -523,13 +594,15 @@ CREATE TABLE `teacher_experiance` (
 --
 
 INSERT INTO `teacher_experiance` (`id`, `teacher_id`, `position`, `career_break`, `break_location`, `break_start_date`, `break_end_date`, `break_description`, `job_title`, `emloyment_type`, `company`, `job_start_date`, `job_end_date`, `location`, `location_type`, `description`, `profile_header`, `how_find`, `added_on`) VALUES
-(2, '394', NULL, '1', 'naba', '2025-06-12', '2025-06-04', 'bhyujnmkiol', 'jobbreak1', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (3, 'jetli91', 'dhnc', NULL, NULL, NULL, NULL, NULL, 'Head', 'ful-time', 'nabha.cic', '2025-06-10', '2025-06-28', 'nah', 'reote', 'mknjbvgfcdxszaqweryuomk44bud ', 'headerrr', 'refer', '2025-06-09'),
 (5, '2022394', 'heist planner', NULL, NULL, NULL, NULL, NULL, 'jailbreak1', NULL, 'jail breakers', '2025-06-01', '2025-06-05', 'pakistan', NULL, NULL, 'header fo rjail break', 'Referal', NULL),
 (10, '2022394', 'Engineer', NULL, NULL, NULL, NULL, NULL, 'job1', NULL, 'companyy', '2025-07-10', '2025-07-12', 'pakistan', NULL, NULL, 'header fo rjail break', 'Referal', NULL),
 (12, '394', 'heist planner', NULL, NULL, NULL, NULL, NULL, 'job1', NULL, 'companyy', '2025-06-26', '2025-07-10', 'pakistan', NULL, NULL, 'header fo rjail break', '2', NULL),
 (13, '2022394', NULL, '1', 'naba', '2025-06-03', '2025-06-09', '', 'jobbreak1', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(14, '2022394', 'Engineer', NULL, NULL, NULL, NULL, NULL, 'jobbreak1', NULL, 'jail breakers', '2025-06-17', '2047-08-29', 'pakistan', NULL, NULL, 'header fo rjail break', 'Referal', NULL);
+(14, '2022394', 'Engineer', NULL, NULL, NULL, NULL, NULL, 'jobbreak1', NULL, 'jail breakers', '2025-06-17', '2047-08-29', 'pakistan', NULL, NULL, 'header fo rjail break', 'Referal', NULL),
+(15, 'jetli91', NULL, '1', 'Aut aut nisi velit l', '1986-08-22', '2004-03-10', 'Quam rerum dolore ex', 'Nemo quia non ut qui', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(16, 'jetli91', 'Est quis vero offici', NULL, NULL, NULL, NULL, NULL, 'Illo reprehenderit m', NULL, 'Webster Gallagher LLC', '2010-06-22', '2022-11-16', 'Omnis consectetur do', NULL, NULL, 'Eius blanditiis accu', 'How you got that job', NULL),
+(18, '394', NULL, '1', 'Sit proident proide', '2000-10-03', '1983-01-24', 'Minus fugiat incidu', 'Autem unde velit dol', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -571,6 +644,17 @@ INSERT INTO `topic` (`id`, `course_id`, `topic_name`, `topic_order`) VALUES
 (29, 10, 'teacher course topic 1', 1),
 (30, 12, 'corse topic 1', 1),
 (31, 13, 'course 2 topic 1', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_roles`
+--
+
+CREATE TABLE `user_roles` (
+  `user_id` int(11) NOT NULL,
+  `role_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Indexes for dumped tables
@@ -632,6 +716,33 @@ ALTER TABLE `login_log`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `permissions`
+--
+ALTER TABLE `permissions`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`);
+
+--
+-- Indexes for table `rating`
+--
+ALTER TABLE `rating`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `roles`
+--
+ALTER TABLE `roles`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`);
+
+--
+-- Indexes for table `role_permissions`
+--
+ALTER TABLE `role_permissions`
+  ADD PRIMARY KEY (`role_id`,`permission_id`),
+  ADD KEY `permission_id` (`permission_id`);
+
+--
 -- Indexes for table `students`
 --
 ALTER TABLE `students`
@@ -681,6 +792,13 @@ ALTER TABLE `topic`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `user_roles`
+--
+ALTER TABLE `user_roles`
+  ADD PRIMARY KEY (`user_id`,`role_id`),
+  ADD KEY `role_id` (`role_id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -694,7 +812,7 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `blogs`
 --
 ALTER TABLE `blogs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `category`
@@ -712,7 +830,7 @@ ALTER TABLE `chapters`
 -- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `courses`
@@ -731,6 +849,24 @@ ALTER TABLE `documents`
 --
 ALTER TABLE `login_log`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `permissions`
+--
+ALTER TABLE `permissions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `rating`
+--
+ALTER TABLE `rating`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `roles`
+--
+ALTER TABLE `roles`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `students`
@@ -754,19 +890,19 @@ ALTER TABLE `teachers`
 -- AUTO_INCREMENT for table `teachers_qualifications`
 --
 ALTER TABLE `teachers_qualifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `teachers_skills`
 --
 ALTER TABLE `teachers_skills`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `teacher_experiance`
 --
 ALTER TABLE `teacher_experiance`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `topic`
@@ -783,6 +919,20 @@ ALTER TABLE `topic`
 --
 ALTER TABLE `comments`
   ADD CONSTRAINT `comments_ibfk_1` FOREIGN KEY (`blog_id`) REFERENCES `blogs` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `role_permissions`
+--
+ALTER TABLE `role_permissions`
+  ADD CONSTRAINT `role_permissions_ibfk_1` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `role_permissions_ibfk_2` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `user_roles`
+--
+ALTER TABLE `user_roles`
+  ADD CONSTRAINT `user_roles_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `admin` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `user_roles_ibfk_2` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
