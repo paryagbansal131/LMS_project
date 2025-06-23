@@ -36,6 +36,7 @@
                                 <table class="table table-bordered">
                                     <thead>
                                         <tr>
+                                            <th>Blog id</th>
                                             <th>Blog Title</th>
                                             <th>User Name</th>
                                             <th>Comment</th>
@@ -48,6 +49,7 @@
                                             <?php foreach ($comments as $comment): ?>
                                                 <tr>
                                                     <td><?= htmlspecialchars($comment->blog_id) // Optionally fetch blog title ?></td>
+                                                    <td><?= htmlspecialchars($comment->blog_title) // Optionally fetch blog title ?></td>
                                                     <td><?= htmlspecialchars($comment->user_name) ?></td>
                                                     <td><?= htmlspecialchars($comment->comment) ?></td>
                                                     <td><?= date('d M Y H:i', strtotime($comment->created_at)) ?></td>

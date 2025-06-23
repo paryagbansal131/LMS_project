@@ -20,6 +20,8 @@ class BlogController extends CI_Controller
     public function view($id = 1 )
     {
         $data['blog'] = $this->BlogModel->get_blog($id);
+        $data['count_comments'] = $this->BlogModel->count_comments_by_blog_id($id);
+
         $this->load->view('admin/blog-single', $data);
     }
 
@@ -91,9 +93,9 @@ class BlogController extends CI_Controller
         $blogs = $this->BlogModel->get_all_blogs();
         $blog_ids = [];
         foreach ($blogs as $blog) {
-            if ($blog->uploaded_by == $admin_username) {
+            // if ($blog->uploaded_by == $admin_username) {
                 $blog_ids[] = $blog->id;
-            }
+            // }
         }
         if ($blog_id && in_array($blog_id, $blog_ids)) {
             $comments = $this->BlogModel->get_unapproved_comments_by_blog($blog_id);

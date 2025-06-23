@@ -42,11 +42,20 @@ class BlogModel extends CI_Model
     {
         return $this->db->where('status', 'unposted')->order_by('created_at', 'DESC')->get('comments')->result();
     }
-
+    public function count_comments_by_blog_id($id)
+    {
+        $this->db->from('comments');
+        $this->db->where('blog_id', $id);
+        return $this->db->count_all_results();
+    }    
+    public function insert_comment($data)
+    {
+        return $this->db->insert('comments', $data);
+    }
     public function approve_comment($id)
     {
         $this->db->where('id', $id);
-        return $this->db->update('comments', ['status' => 'approved']);
+        return $this->db->update('comments', ['status' => 'posted']);
     }
 
     public function reject_comment($id)
