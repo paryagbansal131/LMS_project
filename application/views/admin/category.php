@@ -357,4 +357,18 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<?php if ($this->session->flashdata('success') && !isset($edit_category)): ?>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var newCategory = document.getElementById('categoryName') ? document.getElementById('categoryName').value : '';
+        if (window.opener && newCategory) {
+            setTimeout(function() {
+                window.opener.postMessage({category: newCategory}, '*');
+                window.close();
+            }, 300); // slight delay to ensure message is sent before close
+        }
+    });
+</script>
+<?php endif; ?>
+
 <?php include "footer.php"; ?>

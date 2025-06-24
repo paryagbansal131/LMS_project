@@ -51,7 +51,21 @@ include "header.php";
                     </form>
                 </div>
             </div>
+            <?php if ($this->session->flashdata('success')): ?>
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <?php echo $this->session->flashdata('success'); ?>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        <?php endif; ?>
 
+                        <?php if ($this->session->flashdata('info')): ?>
+                            <div class="alert alert-dismissible fade show"
+                                style="background-color: #e0e7ff; color: #4b0082;" role="alert">
+                                <i class="ri-information-line me-2 fs-5"></i>
+                                <?php echo $this->session->flashdata('info'); ?>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        <?php endif; ?>
             <div class="row">
                 <div class="col-lg-12">
                     <div>

@@ -258,21 +258,8 @@ include "header.php";
                                         <div class="col-md-12">
                                             <div class="mb-3">
                                                 <label for="skillsInput" class="form-label">Skills</label>
-                                                <select class="form-control" name="skillsInput[]" data-choices data-choices-text-unique-true multiple id="skillsInput">
-                                                    <option value="illustrator">Illustrator</option>
-                                                    <option value="photoshop">Photoshop</option>
-                                                    <option value="css">CSS</option>
-                                                    <option value="html">HTML</option>
-                                                    <option value="javascript">Javascript</option>
-                                                    <option value="python">Python</option>
-                                                    <option value="php">PHP</option>
-                                                    <?php if (isset($all_skills)) foreach ($all_skills as $skill): ?>
-                                                        <?php if (!in_array(strtolower($skill['skill']), ['illustrator','photoshop','css','html','javascript','python','php'])): ?>
-                                                            <option value="<?= htmlspecialchars($skill['skill']) ?>" <?= (isset($teacher_skills) && in_array($skill['skill'], $teacher_skills)) ? 'selected' : '' ?>><?= htmlspecialchars($skill['skill']) ?></option>
-                                                        <?php endif; ?>
-                                                    <?php endforeach; ?>
-                                                </select>
-                                                <small class="form-text text-muted">Type to add new skills or select from the list.</small>
+                                                <input type="text" class="form-control" name="skillsInput" id="skillsInput" placeholder="e.g., maths, english, communication" value="<?= isset($skillsInput) ? htmlspecialchars($skillsInput) : '' ?>">
+                                                <small class="form-text text-muted">Enter skills separated by commas.</small>
                                             </div>
                                         </div>
                                     </div>
@@ -645,13 +632,6 @@ include "header.php";
         document.querySelector('button[type="reset"]').addEventListener('click', function(e) {
             e.preventDefault();
             document.getElementById('teacherRegistrationForm').reset();
-            // Reset Choices.js or similar if used
-            if (window.Choices) {
-                var skillsInput = document.getElementById('skillsInput');
-                if (skillsInput && skillsInput.choices) {
-                    skillsInput.choices.clearStore();
-                }
-            }
         });
     });
 </script>

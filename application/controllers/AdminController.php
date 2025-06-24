@@ -303,9 +303,6 @@ class AdminController extends CI_Controller
     public function profile_teacher()
     {
         $data = $this->data;
-        $data['teachers'] = $this->AdminModel->getTeachers();
-
-        // Check if form is submitted
         if (isset($_POST['teacher_add'])) {
             // Prepare teacher data
             $teacher_data = array(
@@ -330,7 +327,6 @@ class AdminController extends CI_Controller
                 'qualification' => $this->input->post('qualification'),
                 'experience' => $this->input->post('experience'),
                 'achievements' => $this->input->post('achievements'),
-                // 'rating' => $this->input->post('rating'),
                 'status' => $this->input->post('status') ? $this->input->post('status') : 'active',
                 'reference_code' => $this->input->post('reference_code'),
                 'linked_in_link' => $this->input->post('linked_in_link'),
@@ -339,7 +335,6 @@ class AdminController extends CI_Controller
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
             );
-
             // Handle profile image upload
             if (!empty($_FILES['profile_pic']['name'])) {
                 $profile_pic = $this->uploadProfileImage($teacher_data['teacher_id']);
@@ -347,7 +342,6 @@ class AdminController extends CI_Controller
                     $teacher_data['profile_pic'] = $profile_pic;
                 }
             }
-
             // Handle resume upload
             if (!empty($_FILES['uploaded_resume']['name'])) {
                 $resume = $this->uploadResume($teacher_data['teacher_id']);
@@ -355,18 +349,28 @@ class AdminController extends CI_Controller
                     $teacher_data['uploaded_resume'] = $resume;
                 }
             }
-
             // Insert teacher record
             $result = $this->AdminModel->addTeacher($teacher_data);
-
             if ($result) {
+                // Insert skills
+                $skills_string = $this->input->post('skillsInput');
+                $skills_array = preg_split('/[,;|]+/', $skills_string);
+                foreach ($skills_array as $skill) {
+                    $skill = trim($skill);
+                    if ($skill !== '') {
+                        $this->SkillModel->insert_skill([
+                            'teacher_id' => $teacher_data['teacher_id'],
+                            'skill' => $skill,
+                            'done_at' => date('Y-m-d H:i:s')
+                        ]);
+                    }
+                }
                 $this->session->set_flashdata('success', 'Teacher registered successfully!');
-                redirect('AdminController/profile_teacher');
+                redirect('AdminController/view_teachers');
             } else {
                 $this->session->set_flashdata('error', 'Failed to register teacher. Please try again.');
             }
         }
-
         $this->load->view('admin/teacher_create', $data);
     }
     // UPDATE - Edit Teacher
@@ -1565,21 +1569,16 @@ class AdminController extends CI_Controller
             redirect('AdminController/view_teachers');
         }
         $this->load->model('SkillModel');
-        $this->load->model('QualificationModel');
         $data = $this->data;
         $teacher = $this->AdminModel->getTeacherById($id);
         if (!$teacher) {
             $this->session->set_flashdata('error', 'Teacher not found.');
             redirect('AdminController/view_teachers');
         }
-        // Fetch teacher's skills, qualifications, etc.
         $teacher_skills = array_map(function($s) { return $s->skill; }, $this->SkillModel->get_skills_by_teacher($teacher->teacher_id));
-        $all_skills = $this->SkillModel->get_unique_skills();
         $data['teacher'] = $teacher;
         $data['teacher_skills'] = $teacher_skills;
-        $data['all_skills'] = $all_skills;
-        // Handle form submission
-        if ($this->input->post('teacher_add') || $this->input->post('teacher_update')) {
+        if ($this->input->post('update_teacher')) {
             $update_data = array(
                 'f_name' => $this->input->post('f_name'),
                 'l_name' => $this->input->post('l_name'),
@@ -1601,38 +1600,35 @@ class AdminController extends CI_Controller
                 'qualification' => $this->input->post('qualification'),
                 'experience' => $this->input->post('experience'),
                 'achievements' => $this->input->post('achievements'),
-                'status' => $this->input->post('status'),
                 'reference_code' => $this->input->post('reference_code'),
                 'linked_in_link' => $this->input->post('linked_in_link'),
                 'x_link' => $this->input->post('x_link'),
                 'description' => $this->input->post('description'),
                 'updated_at' => date('Y-m-d H:i:s')
             );
-            // Handle password update if provided
             if ($this->input->post('password')) {
                 $update_data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
             }
-            // Handle profile image upload
             if (!empty($_FILES['profile_pic']['name'])) {
                 $profile_pic = $this->uploadProfileImage($update_data['teacher_id']);
                 if ($profile_pic) {
                     $update_data['profile_pic'] = $profile_pic;
                 }
             }
-            // Handle resume upload
             if (!empty($_FILES['uploaded_resume']['name'])) {
                 $resume = $this->uploadResume($update_data['teacher_id']);
                 if ($resume) {
                     $update_data['uploaded_resume'] = $resume;
                 }
             }
-            // Update teacher
             $this->AdminModel->updateTeacher($id, $update_data);
             // Update skills
-            $skills = $this->input->post('skillsInput');
-            if (is_array($skills)) {
-                $this->SkillModel->delete_skills_by_teacher($update_data['teacher_id']);
-                foreach ($skills as $skill) {
+            $skills_string = $this->input->post('skillsInput');
+            $skills_array = preg_split('/[,;|]+/', $skills_string);
+            $this->SkillModel->delete_skills_by_teacher($update_data['teacher_id']);
+            foreach ($skills_array as $skill) {
+                $skill = trim($skill);
+                if ($skill !== '') {
                     $this->SkillModel->insert_skill([
                         'teacher_id' => $update_data['teacher_id'],
                         'skill' => $skill,
@@ -1641,9 +1637,9 @@ class AdminController extends CI_Controller
                 }
             }
             $this->session->set_flashdata('success', 'Teacher updated successfully!');
-            redirect('AdminController/view_teachers');
+            redirect("edit_teacher_admin/$id");
         }
-        $this->load->view('admin/teacher_create', $data);
+        $this->load->view('admin/edit_teacher', $data);
     }
 
 }

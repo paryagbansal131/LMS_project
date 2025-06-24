@@ -211,6 +211,11 @@
                             </div>
                             <div class="card-body">
                                 <div class="mb-3">
+                                <p class="text-muted mb-2">
+                                    <a href="<?= base_url() ?>create_category" target="_blank"
+                                        class="float-end text-decoration-underline">Add New</a>
+                                    Select course category
+                                </p>
                                     <label for="choices-categories-input" class="form-label">Categories</label>
                                     <select class="form-select" name="category" data-choices data-choices-search-false required
                                         id="choices-categories-input">
@@ -551,6 +556,26 @@
          CKEDITOR.replace('requirements', {
             filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
             filebrowserUploadMethod: 'form'
+        });
+
+        // Listen for message from add category window
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.category) {
+                // AJAX to reload categories
+                fetch('<?= base_url('CourseController/get_categories_ajax') ?>')
+                    .then(response => response.json())
+                    .then(data => {
+                        var select = document.getElementById('choices-categories-input');
+                        if (!select) return;
+                        select.innerHTML = '<option value="">Select Category</option>';
+                        data.forEach(function(cat) {
+                            var selected = (cat.category_name === event.data.category) ? 'selected' : '';
+                            select.innerHTML += `<option value="${cat.category_name}" ${selected}>${cat.category_name}</option>`;
+                        });
+                        // Optionally, trigger change event if needed
+                        select.dispatchEvent(new Event('change'));
+                    });
+            }
         });
 
     </script>

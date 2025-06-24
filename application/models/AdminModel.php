@@ -660,17 +660,7 @@ class AdminModel extends CI_Model
     public function getTeachersAdvanced($filters = array(), $limit = null, $offset = null) {
         $this->db->select('teachers.*');
         $this->db->from('teachers');
-        // Filter by skills (if provided)
-        if (isset($filters['skills']) && !empty($filters['skills'])) {
-            $this->db->join('teachers_skills', 'teachers.teacher_id = teachers_skills.teacher_id');
-            $this->db->where_in('teachers_skills.skill', $filters['skills']);
-            $this->db->group_by('teachers.id');
-        }
-        // Filter by teacher_id (if provided)
-        if (isset($filters['teacher_id']) && !empty($filters['teacher_id'])) {
-            $this->db->like('teachers.teacher_id', $filters['teacher_id']);
-        }
-        // General search (name, email, etc.)
+        // Dynamic search
         if (isset($filters['search']) && !empty($filters['search'])) {
             $search = $filters['search'];
             $this->db->group_start();
@@ -681,6 +671,12 @@ class AdminModel extends CI_Model
             $this->db->or_like('teachers.username', $search);
             $this->db->or_like('teachers.subject_specialization', $search);
             $this->db->or_like('teachers.designation', $search);
+            // If search is numeric or contains numbers, search teacher_id
+            if (preg_match('/\d/', $search)) {
+                $this->db->or_like('teachers.teacher_id', $search);
+            }
+            // Join with skills for skill search
+            $this->db->or_where("teachers.teacher_id IN (SELECT teacher_id FROM teachers_skills WHERE skill LIKE '%" . $this->db->escape_like_str($search) . "%')");
             $this->db->group_end();
         }
         $this->db->order_by('teachers.created_at', 'DESC');
