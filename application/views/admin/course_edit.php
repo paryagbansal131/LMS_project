@@ -226,8 +226,8 @@ include "header.php";
                                                     <label class="form-label" for="selling-price-input">Selling
                                                         Price</label>
                                                     <div class="input-group has-validation mb-3">
-                                                        <span class="input-group-text"
-                                                            id="selling-price-addon">Rs</span>
+                                                        <!-- <span class="input-group-text"
+                                                            id="selling-price-addon">Rs</span> -->
                                                         <input type="text" class="form-control" id="selling-price-input"
                                                             name="selling_price"
                                                             value="<?= htmlspecialchars($course->selling_price ?? '') ?>"
@@ -242,7 +242,7 @@ include "header.php";
                                                     <label class="form-label" for="actual-price-input">Actual
                                                         Price</label>
                                                     <div class="input-group mb-3">
-                                                        <span class="input-group-text" id="actual-price-addon">Rs</span>
+                                                        <!-- <span class="input-group-text" id="actual-price-addon">Rs</span> -->
                                                         <input type="text" class="form-control" id="actual-price-input"
                                                             name="cost"
                                                             value="<?= htmlspecialchars($course->actual_price ?? '') ?>"
@@ -383,18 +383,26 @@ include "header.php";
                                 <p class="text-muted mb-3">Select the key features of this course</p>
 
                                 <?php
+                                $icons = [
+                                    "ri-video-line me-1 text-primary",
+                                    "ri-article-line me-1 text-success",
+                                    "ri-download-line me-1 text-info",
+                                    "ri-medal-line me-1 text-danger",
+                                    "ri-infinity-line me-1 text-secondary",
+                                    "ri-questionnaire-line me-1 text-dark",
+                                    "ri-customer-service-line me-1 text-info",
+                                    "ri-group-line me-1 text-success",
+                                    "ri-eye-line me-1 text-warning",
+                                    "ri-price-tag-3-line me-1 text-primary",
+                                    "ri-refund-2-line me-1 text-danger",
+                                    "ri-translate-2 me-1 text-secondary"
+                                ];
                                 $available_features = [
                                     "54.5 hours on-demand video",
                                     "3 articles",
                                     "Mobile access",
                                     "Certificate of completion",
                                     "Lifetime access",
-                                    "Full lifetime access",
-                                    "Access on mobile and TV",
-                                    "Assignments",
-                                    "Closed captions",
-                                    "30-Day Money-Back Guarantee",
-                                    "249 downloadable resources",
                                     "Quizzes and Assignments",
                                     "Instructor Q&A Support",
                                     "Student community access",
@@ -404,15 +412,16 @@ include "header.php";
                                     "Multilingual subtitles"
                                 ];
 
-                                foreach ($available_features as $feature):
+                                foreach ($available_features as $i => $feature):
                                     $is_checked = in_array($feature, $existing_key_features) ? 'checked' : '';
+                                    $icon = isset($icons[$i]) ? $icons[$i] : '';
                                     ?>
                                     <div class="form-check mb-2">
                                         <input type="checkbox" class="form-check-input"
-                                            id="feature_<?php echo md5($feature); ?>" name="key_features[]"
-                                            value="<?php echo htmlspecialchars($feature); ?>" <?php echo $is_checked; ?>>
-                                        <label class="form-check-label" for="feature_<?php echo md5($feature); ?>">
-                                            <?php echo htmlspecialchars($feature); ?>
+                                            id="feature_<?= $i ?>" name="key_features[]"
+                                            value="<?= htmlspecialchars($feature) ?>" <?= $is_checked ?>>
+                                        <label class="form-check-label" for="feature_<?= $i ?>">
+                                            <i class="<?= $icon ?>"></i> <?= htmlspecialchars($feature) ?>
                                         </label>
                                     </div>
                                 <?php endforeach; ?>

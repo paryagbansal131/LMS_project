@@ -398,7 +398,7 @@ include "header.php";
                                                         <li class="nav-item">
                                                             <a class="nav-link" id="nav-trailer-tab" data-bs-toggle="tab"
                                                                 href="#nav-trailer" role="tab" aria-controls="nav-trailer"
-                                                                aria-selected="false">Trailer</a>
+                                                                aria-selected="false">Introduction Video</a>
                                                         </li>
                                                     <?php endif; ?>
                                                 </ul>

@@ -72,7 +72,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="text" class="form-control form-control-icon"
                                                         id="f_name" name="f_name" placeholder="Enter first name"
-                                                        required>
+                                                        required value="<?= isset($teacher) ? htmlspecialchars($teacher->f_name) : '' ?>">
                                                     <i class="ri-user-line"></i>
                                                 </div>
                                             </div>
@@ -84,7 +84,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="text" class="form-control form-control-icon"
                                                         id="l_name" name="l_name" placeholder="Enter last name"
-                                                        required>
+                                                        required value="<?= isset($teacher) ? htmlspecialchars($teacher->l_name) : '' ?>">
                                                     <i class="ri-user-line"></i>
                                                 </div>
                                             </div>
@@ -96,7 +96,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="text" name="teacher_id"
                                                         class="form-control form-control-icon" id="teacher_id"
-                                                        placeholder="Enter teacher ID" required>
+                                                        placeholder="Enter teacher ID" required value="<?= isset($teacher) ? htmlspecialchars($teacher->teacher_id) : '' ?>">
                                                     <i class="ri-user-settings-line"></i>
                                                 </div>
                                             </div>
@@ -109,7 +109,7 @@ include "header.php";
                                                 <label for="dob" class="form-label">Date of Birth</label>
                                                 <div class="form-icon">
                                                     <input type="date" class="form-control form-control-icon" name="dob"
-                                                        id="dob">
+                                                        id="dob" value="<?= isset($teacher) ? htmlspecialchars($teacher->dob) : '' ?>">
                                                     <i class="ri-calendar-line"></i>
                                                 </div>
                                             </div>
@@ -117,7 +117,7 @@ include "header.php";
                                         <div class="col-md-6">
                                             <div class="mb-3">
                                                 <label for="marital_status" class="form-label">Marital Status</label>
-                                                <select class="form-select" name="marital_status" id="marital_status">
+                                                <select class="form-select" name="marital_status" id="marital_status" value="<?= isset($teacher) ? htmlspecialchars($teacher->marital_status) : '' ?>">
                                                     <option value="">Select Marital Status</option>
                                                     <option value="married">Married</option>
                                                     <option value="unmarried">Unmarried</option>
@@ -142,7 +142,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="email" name="email"
                                                         class="form-control form-control-icon" id="email"
-                                                        placeholder="example@gmail.com" required>
+                                                        placeholder="example@gmail.com" required value="<?= isset($teacher) ? htmlspecialchars($teacher->email) : '' ?>">
                                                     <i class="ri-mail-unread-line"></i>
                                                 </div>
                                             </div>
@@ -154,7 +154,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="tel" name="phone"
                                                         class="form-control form-control-icon" id="phone"
-                                                        placeholder="9876543210" required>
+                                                        placeholder="9876543210" required value="<?= isset($teacher) ? htmlspecialchars($teacher->phone) : '' ?>">
                                                     <i class="ri-phone-line"></i>
                                                 </div>
                                             </div>
@@ -169,7 +169,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="tel" name="emergency_contact"
                                                         class="form-control form-control-icon" id="emergency_contact"
-                                                        placeholder="Emergency contact number">
+                                                        placeholder="Emergency contact number" value="<?= isset($teacher) ? htmlspecialchars($teacher->emergency_contact) : '' ?>">
                                                     <i class="ri-phone-line"></i>
                                                 </div>
                                             </div>
@@ -180,7 +180,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="url" name="website"
                                                         class="form-control form-control-icon" id="website"
-                                                        placeholder="https://your-website.com">
+                                                        placeholder="https://your-website.com" value="<?= isset($teacher) ? htmlspecialchars($teacher->website) : '' ?>">
                                                     <i class="ri-global-line"></i>
                                                 </div>
                                             </div>
@@ -192,14 +192,14 @@ include "header.php";
                                             <div class="mb-3">
                                                 <label for="current_addr" class="form-label">Current Address</label>
                                                 <textarea class="form-control" name="current_addr" id="current_addr"
-                                                    rows="2" placeholder="Enter current address"></textarea>
+                                                    rows="2" placeholder="Enter current address"><?= isset($teacher) ? htmlspecialchars($teacher->current_addr) : '' ?></textarea>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="mb-3">
                                                 <label for="permanent_addr" class="form-label">Permanent Address</label>
                                                 <textarea class="form-control" name="permanent_addr" id="permanent_addr"
-                                                    rows="2" placeholder="Enter permanent address"></textarea>
+                                                    rows="2" placeholder="Enter permanent address"><?= isset($teacher) ? htmlspecialchars($teacher->permanent_addr) : '' ?></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -208,7 +208,7 @@ include "header.php";
                                         <label for="state" class="form-label">State</label>
                                         <div class="form-icon">
                                             <input type="text" class="form-control form-control-icon" name="state"
-                                                id="state" placeholder="Enter state">
+                                                id="state" placeholder="Enter state" value="<?= isset($teacher) ? htmlspecialchars($teacher->state) : '' ?>">
                                             <i class="ri-map-pin-line"></i>
                                         </div>
                                     </div>
@@ -226,7 +226,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="text" name="designation"
                                                         class="form-control form-control-icon" id="designation"
-                                                        placeholder="e.g., Senior Teacher, HOD">
+                                                        placeholder="e.g., Senior Teacher, HOD" value="<?= isset($teacher) ? htmlspecialchars($teacher->designation) : '' ?>">
                                                     <i class="ri-award-line"></i>
                                                 </div>
                                             </div>
@@ -236,7 +236,7 @@ include "header.php";
                                                 <label for="date_of_joining" class="form-label">Date of Joining</label>
                                                 <div class="form-icon">
                                                     <input type="date" class="form-control form-control-icon"
-                                                        name="date_of_joining" id="date_of_joining">
+                                                        name="date_of_joining" id="date_of_joining" value="<?= isset($teacher) ? htmlspecialchars($teacher->date_of_joining) : '' ?>">
                                                     <i class="ri-calendar-line"></i>
                                                 </div>
                                             </div>
@@ -250,7 +250,7 @@ include "header.php";
                                                     Specialization</label>
                                                 <textarea class="form-control" name="subject_specialization"
                                                     id="subject_specialization" rows="2"
-                                                    placeholder="e.g., Mathematics, Physics, Computer Science"></textarea>
+                                                    placeholder="e.g., Mathematics, Physics, Computer Science"><?= isset($teacher) ? htmlspecialchars($teacher->subject_specialization) : '' ?></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -258,16 +258,21 @@ include "header.php";
                                         <div class="col-md-12">
                                             <div class="mb-3">
                                                 <label for="skillsInput" class="form-label">Skills</label>
-                                                <select class="form-control" name="skillsInput" data-choices
-                                                    data-choices-text-unique-true multiple id="skillsInput">
+                                                <select class="form-control" name="skillsInput[]" data-choices data-choices-text-unique-true multiple id="skillsInput">
                                                     <option value="illustrator">Illustrator</option>
                                                     <option value="photoshop">Photoshop</option>
                                                     <option value="css">CSS</option>
                                                     <option value="html">HTML</option>
-                                                    <option value="javascript" selected>Javascript</option>
+                                                    <option value="javascript">Javascript</option>
                                                     <option value="python">Python</option>
                                                     <option value="php">PHP</option>
+                                                    <?php if (isset($all_skills)) foreach ($all_skills as $skill): ?>
+                                                        <?php if (!in_array(strtolower($skill['skill']), ['illustrator','photoshop','css','html','javascript','python','php'])): ?>
+                                                            <option value="<?= htmlspecialchars($skill['skill']) ?>" <?= (isset($teacher_skills) && in_array($skill['skill'], $teacher_skills)) ? 'selected' : '' ?>><?= htmlspecialchars($skill['skill']) ?></option>
+                                                        <?php endif; ?>
+                                                    <?php endforeach; ?>
                                                 </select>
+                                                <small class="form-text text-muted">Type to add new skills or select from the list.</small>
                                             </div>
                                         </div>
                                     </div>
@@ -279,7 +284,7 @@ include "header.php";
                                                     Specialties</label>
                                                 <textarea class="form-control" name="specialties" id="specialties"
                                                     rows="2"
-                                                    placeholder="Any additional skills or specialties"></textarea>
+                                                    placeholder="Any additional skills or specialties"><?= isset($teacher) ? htmlspecialchars($teacher->specialties) : '' ?></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -290,7 +295,7 @@ include "header.php";
                                                 <label for="qualification" class="form-label">Qualification</label>
                                                 <textarea class="form-control" name="qualification" id="qualification"
                                                     rows="3"
-                                                    placeholder="Highest Educational qualifications and degrees"></textarea>
+                                                    placeholder="Highest Educational qualifications and degrees"><?= isset($teacher) ? htmlspecialchars($teacher->qualification) : '' ?></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -301,7 +306,7 @@ include "header.php";
                                                 <label for="experience" class="form-label">Experience</label>
                                                 <textarea class="form-control" name="experience" id="experience"
                                                     rows="3"
-                                                    placeholder="Previous teaching experience. Like 1 year/ 3 year"></textarea>
+                                                    placeholder="Previous teaching experience. Like 1 year/ 3 year"><?= isset($teacher) ? htmlspecialchars($teacher->experience) : '' ?></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -312,7 +317,7 @@ include "header.php";
                                                 <label for="achievements" class="form-label">Achievements</label>
                                                 <textarea class="form-control" name="achievements" id="achievements"
                                                     rows="3"
-                                                    placeholder="Awards, recognitions, and notable achievements"></textarea>
+                                                    placeholder="Awards, recognitions, and notable achievements"><?= isset($teacher) ? htmlspecialchars($teacher->achievements) : '' ?></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -333,7 +338,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="text" name="username"
                                                         class="form-control form-control-icon" id="username"
-                                                        placeholder="Enter username" required>
+                                                        placeholder="Enter username" required value="<?= isset($teacher) ? htmlspecialchars($teacher->username) : '' ?>">
                                                     <i class="ri-user-settings-line"></i>
                                                 </div>
                                             </div>
@@ -359,7 +364,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="text" name="reference_code"
                                                         class="form-control form-control-icon" id="reference_code"
-                                                        placeholder="Enter reference code">
+                                                        placeholder="Enter reference code" value="<?= isset($teacher) ? htmlspecialchars($teacher->reference_code) : '' ?>">
                                                     <i class="ri-key-line"></i>
                                                 </div>
                                             </div>
@@ -370,7 +375,7 @@ include "header.php";
                                                 <div class="form-icon">
                                                     <input type="url" name="linked_in_link"
                                                         class="form-control form-control-icon" id="linked_in_link"
-                                                        placeholder="LinkedIn profile URL">
+                                                        placeholder="LinkedIn profile URL" value="<?= isset($teacher) ? htmlspecialchars($teacher->linked_in_link) : '' ?>">
                                                     <i class="ri-linkedin-line"></i>
                                                 </div>
                                             </div>
@@ -381,7 +386,7 @@ include "header.php";
                                         <label for="x_link" class="form-label">X (Twitter) Profile</label>
                                         <div class="form-icon">
                                             <input type="url" name="x_link" class="form-control form-control-icon"
-                                                id="x_link" placeholder="X (Twitter) profile URL">
+                                                id="x_link" placeholder="X (Twitter) profile URL" value="<?= isset($teacher) ? htmlspecialchars($teacher->x_link) : '' ?>">
                                             <i class="ri-twitter-x-line"></i>
                                         </div>
                                     </div>
@@ -395,7 +400,7 @@ include "header.php";
                                     <div class="mb-3">
                                         <label for="description" class="form-label">Description</label>
                                         <textarea class="form-control" name="description" id="description" rows="4"
-                                            placeholder="Brief description about the teacher, teaching style, interests, etc."></textarea>
+                                            placeholder="Brief description about the teacher, teaching style, interests, etc."><?= isset($teacher) ? htmlspecialchars($teacher->description) : '' ?></textarea>
                                     </div>
 
                                     <div class="mb-3">
@@ -633,6 +638,18 @@ include "header.php";
             if (currentAddr.value && !permanentAddr.value) {
                 if (confirm('Copy current address to permanent address?')) {
                     permanentAddr.value = currentAddr.value;
+                }
+            }
+        });
+
+        document.querySelector('button[type="reset"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('teacherRegistrationForm').reset();
+            // Reset Choices.js or similar if used
+            if (window.Choices) {
+                var skillsInput = document.getElementById('skillsInput');
+                if (skillsInput && skillsInput.choices) {
+                    skillsInput.choices.clearStore();
                 }
             }
         });

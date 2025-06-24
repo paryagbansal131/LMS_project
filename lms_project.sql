@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 24, 2025 at 05:35 AM
+-- Generation Time: Jun 24, 2025 at 02:34 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -75,16 +75,16 @@ CREATE TABLE `backup_codes` (
 --
 
 INSERT INTO `backup_codes` (`id`, `user_id`, `user_type`, `code`, `is_used`, `used_at`, `created_at`) VALUES
-(81, 7, 'admin', '90G9PDTN', 0, NULL, '2025-06-24 01:44:32'),
-(82, 7, 'admin', 'QU8ASA5R', 0, NULL, '2025-06-24 01:44:32'),
-(83, 7, 'admin', 'C1BZI712', 0, NULL, '2025-06-24 01:44:32'),
-(84, 7, 'admin', '5GD110Y8', 0, NULL, '2025-06-24 01:44:32'),
-(85, 7, 'admin', 'FRBK8S1W', 0, NULL, '2025-06-24 01:44:32'),
-(86, 7, 'admin', '0ZQO13I5', 0, NULL, '2025-06-24 01:44:32'),
-(87, 7, 'admin', '3A3OUM93', 0, NULL, '2025-06-24 01:44:32'),
-(88, 7, 'admin', 'NYVKO2FL', 0, NULL, '2025-06-24 01:44:32'),
-(89, 7, 'admin', 'C85IC9BI', 0, NULL, '2025-06-24 01:44:32'),
-(90, 7, 'admin', 'CJTRP95M', 0, NULL, '2025-06-24 01:44:32');
+(91, 7, 'admin', '3KM9NPLI', 0, NULL, '2025-06-24 11:52:59'),
+(92, 7, 'admin', 'ANOASDL7', 0, NULL, '2025-06-24 11:52:59'),
+(93, 7, 'admin', 'W3P6WYWE', 0, NULL, '2025-06-24 11:52:59'),
+(94, 7, 'admin', 'H8OBQDS5', 0, NULL, '2025-06-24 11:52:59'),
+(95, 7, 'admin', 'N0LG6EEI', 0, NULL, '2025-06-24 11:52:59'),
+(96, 7, 'admin', '2CB7ERZG', 0, NULL, '2025-06-24 11:52:59'),
+(97, 7, 'admin', 'BXQ199M9', 0, NULL, '2025-06-24 11:52:59'),
+(98, 7, 'admin', '0QT55Z2V', 0, NULL, '2025-06-24 11:52:59'),
+(99, 7, 'admin', '85A4NNS9', 0, NULL, '2025-06-24 11:52:59'),
+(100, 7, 'admin', 'LM4RYWZ3', 0, NULL, '2025-06-24 11:52:59');
 
 -- --------------------------------------------------------
 
@@ -106,33 +106,38 @@ CREATE TABLE `blogs` (
   `slug` varchar(255) DEFAULT NULL,
   `meta_keywords` text DEFAULT NULL,
   `order` int(11) DEFAULT 0,
-  `meta_description` text DEFAULT NULL
+  `meta_description` text DEFAULT NULL,
+  `featured_image` varchar(255) DEFAULT NULL,
+  `learn_image_1` varchar(255) DEFAULT NULL,
+  `learn_image_2` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `blogs`
 --
 
-INSERT INTO `blogs` (`id`, `blog_title`, `upload_date`, `uploaded_by`, `about`, `requirements`, `category`, `comments`, `what_you_learn`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`) VALUES
-(1, 'Mastering HTML Basics', '2025-06-01', 'Amit Sharma', 'This comprehensive blog introduces the foundational building blocks of the web — HTML. It covers essential tags, structure, formatting techniques, and practical examples to help readers build web pages from scratch. Beginners can expect a smooth learning curve with simple explanations and demos.', 'Basic understanding of computers, any modern web browser, and a willingness to experiment with code. No prior coding experience is required.', 'Web Development', '3', 'By the end of this blog, you will be able to structure a full webpage using HTML5, apply semantic tags properly, and validate your HTML using best practices and tools.', NULL, NULL, NULL, 0, NULL),
-(3, 'Getting Started with JavaScript', '2025-06-03', 'paryag.bansal.131', 'Dive into the core programming language of the web. This blog covers JavaScript syntax, variables, data types, functions, loops, and basic DOM manipulation. Real-world code examples are included to help you build interactivity on web pages.', 'Basic HTML and CSS knowledge, code editor, and a browser with developer tools.', 'Web Development', NULL, 'Learn how to write JavaScript functions, handle events, modify the DOM, and create simple interactive features like form validation and content toggling.', '', '', '', 0, ''),
-(4, 'Top 10 Python Projects for Beginners', '2025-06-04', 'Sneha Rao', 'This post outlines 10 exciting Python projects that can help beginners move from theory to hands-on experience. Each project focuses on practical skills such as file handling, API usage, and GUI development.', 'Python installed, basic syntax understanding, willingness to work on mini-projects and debug errors independently.', 'cat2', '7', 'You will build a calculator, to-do list, number guessing game, weather app using API, and gain experience with libraries like Tkinter and Requests.', NULL, NULL, NULL, 0, NULL),
-(5, 'UI/UX Trends in 2025', '2025-06-05', 'Neha Singh', 'Explore the evolving world of UI/UX design with a forecast into 2025 trends. This blog covers neumorphism, voice-enabled interfaces, micro-interactions, and AI-assisted design tools.', 'A basic understanding of design tools like Figma or Adobe XD and an interest in visual storytelling and usability.', 'Designing', '4', 'You will learn about cutting-edge trends, designing for accessibility, and practical tips to enhance user engagement through better interfaces.', NULL, NULL, NULL, 0, NULL),
-(7, 'Understanding Git & GitHub', '2025-06-07', 'Divya Gupta', 'Version control is essential in modern development. This blog explains how to use Git for tracking code changes and GitHub for collaboration. Real-life examples demonstrate how branches, pull requests, and merges work.', 'Git installed, GitHub account, command-line familiarity, and access to a sample repository.', 'DevOps', '3', 'You will be able to commit code, manage branches, resolve merge conflicts, and contribute to open-source projects using pull requests.', NULL, NULL, NULL, 0, NULL),
-(8, 'SEO for Beginners: Rank Your Website', '2025-06-08', 'Ravi Kapoor', 'SEO can make or break your website. This article explains the basics of SEO, from keyword research to on-page optimization, backlinks, and how to use Google tools effectively.', 'A website or blog, basic writing skills, access to tools like Google Search Console, and keyword planners.', 'cat2', '5', 'Learn to analyze site structure, improve page load speed, write SEO-friendly content, and track keyword rankings.', NULL, NULL, NULL, 0, NULL),
-(9, 'Creating REST APIs with PHP', '2025-06-09', 'Anjali Mishra', 'REST APIs are the backbone of modern web applications. This blog shows how to create a RESTful API using PHP and MySQL with routing, JSON response formatting, and token-based authentication.', 'XAMPP/LAMP setup, PHP and MySQL installed, Postman or API testing tool, and understanding of CRUD operations.', 'Backend Development', '4', 'You will build API endpoints, return JSON responses, validate user input, and apply authentication logic.', NULL, NULL, NULL, 0, NULL),
-(10, 'Freelancing as a Developer', '2025-06-10', 'Saurabh Yadav', 'The gig economy is booming, and developers are in demand. This post outlines how to start freelancing, where to find clients, and how to handle payments and client relationships professionally.', 'Basic portfolio site, internet access, PayPal or UPI payment setup, and confidence to communicate with clients.', 'Business', '6', 'You will learn to market your services, write proposals, negotiate contracts, and build long-term client relationships.', NULL, NULL, NULL, 0, NULL),
-(11, 'Introduction to Cloud Computing', '2025-06-11', 'Amit Sharma', 'An introductory blog covering cloud service models, providers, and use-cases. It breaks down complex concepts into beginner-friendly explanations.', 'Internet connection, curiosity about cloud platforms, and some familiarity with basic IT infrastructure.', 'Cloud Computing', '2', 'You will understand the difference between SaaS, PaaS, and IaaS, and explore real-world examples from AWS, Azure, and GCP.', NULL, NULL, NULL, 0, NULL),
-(12, 'How to Use Canva for Content Creation', '2025-06-12', 'Priya Verma', 'A beginner’s tutorial to create stunning visual content using Canva. Covers templates, brand kits, and export formats for social media and marketing.', 'A free Canva account, images or logos you may want to upload, and creative ideas for your brand.', 'Designing', '3', 'You will learn to use drag-and-drop tools, collaborate with teams, and create videos, posters, and infographics.', NULL, NULL, NULL, 0, NULL),
-(13, 'Top Interview Questions for Web Developers', '2025-06-13', '4', 'This post compiles frequently asked interview questions categorized into HTML, CSS, JS, PHP, and MySQL. It also gives sample answers and coding tasks.', 'A resume, basic preparation, experience in web development tools, and understanding of MVC architecture.', 'Career Prep', '4', 'You will review conceptual questions, code samples, and behavioral answers to boost your interview performance.', NULL, NULL, NULL, 0, NULL),
-(14, 'Database Normalization Explained', '2025-06-14', 'Divya Gupta', 'This blog post explains database normalization with examples and diagrams. It helps developers understand how to avoid redundancy and maintain data integrity.', 'MySQL or PostgreSQL setup, access to ER modeling tools, and basic DBMS knowledge.', 'Database Systems', '3', 'You will learn how to apply 1NF, 2NF, and 3NF rules, identify repeating groups, and restructure poorly designed schemas.', NULL, NULL, NULL, 0, NULL),
-(15, 'Digital Marketing 101', '2025-06-15', '4', 'A complete beginner guide to digital marketing, including social media strategies, email marketing, PPC, and Google Analytics setup.', 'Email address, basic Excel knowledge, Canva for design, and internet access.', 'Marketing', '5', 'You will learn to create customer personas, set marketing goals, schedule content, and track conversion metrics effectively.', NULL, NULL, NULL, 0, NULL),
-(16, 'blog title', '2025-06-12', 'Paryag Bansal', 'cssdcss sd', 's ds d ', 'cs', NULL, 'svdv', NULL, NULL, NULL, 0, NULL),
-(17, 'Blog 1', '2025-06-22', '2', 'this is very interesting blog and here you want to see about', 'no requirement\'s for this just buy and done', 'categoryy', NULL, 'learnings are full of fun ', 'meta title of this blog', 'blog-7-slugg', 'meta-keywordssss', 1, 'meta description '),
-(18, 'Ea nihil voluptas ad', '1991-10-25', '4', 'Nemo voluptatibus as', 'Dolor sit ullamco e', 'Est id debitis duis ', NULL, 'Vel do ut qui ipsam ', 'Ipsum ullam id labo', 'Iure rem aliqua Et ', 'Delectus aut tempor', 3, 'Mollit placeat quas'),
-(20, 'Getting Started with JavaScript', '2025-06-24', '4', 'about this blog', 'required by this course', 'category testinggggg 1', NULL, 'what i learn', 'course-9-meta', 'blog-1-slugg', 'Sit velit fuga Do', 1, '77959b kjnid soicosm'),
-(21, 'Eos cillum aliquid d', '2025-06-23', '1', 'Illo consequatur tot', 'Dolores voluptas aut', 'cat1', NULL, 'Sit nihil exercitati', 'Soluta nihil esse co', 'Expedita cupidatat i', 'Maxime dolor quia eo', 27, 'Ex omnis repellendus'),
-(22, 'Enim id ex aspernatu', '2025-06-23', '1', 'Explicabo Id non fu', 'Quia ducimus dignis', 'home Select', NULL, 'Sapiente esse molest', 'Consequatur Volupta', 'Soluta quis voluptat', 'Voluptas corporis re', 53, 'Exercitationem hic d');
+INSERT INTO `blogs` (`id`, `blog_title`, `upload_date`, `uploaded_by`, `about`, `requirements`, `category`, `comments`, `what_you_learn`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `featured_image`, `learn_image_1`, `learn_image_2`) VALUES
+(1, 'Mastering HTML Basics', '2025-06-01', 'Amit Sharma', 'This comprehensive blog introduces the foundational building blocks of the web — HTML. It covers essential tags, structure, formatting techniques, and practical examples to help readers build web pages from scratch. Beginners can expect a smooth learning curve with simple explanations and demos.', 'Basic understanding of computers, any modern web browser, and a willingness to experiment with code. No prior coding experience is required.', 'Web Development', '3', 'By the end of this blog, you will be able to structure a full webpage using HTML5, apply semantic tags properly, and validate your HTML using best practices and tools.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(3, 'Getting Started with JavaScript', '2025-06-03', 'paryag.bansal.131', 'Dive into the core programming language of the web. This blog covers JavaScript syntax, variables, data types, functions, loops, and basic DOM manipulation. Real-world code examples are included to help you build interactivity on web pages.', 'Basic HTML and CSS knowledge, code editor, and a browser with developer tools.', 'Web Development', NULL, 'Learn how to write JavaScript functions, handle events, modify the DOM, and create simple interactive features like form validation and content toggling.', '', '', '', 0, '', NULL, NULL, NULL),
+(4, 'Top 10 Python Projects for Beginners', '2025-06-04', 'Sneha Rao', 'This post outlines 10 exciting Python projects that can help beginners move from theory to hands-on experience. Each project focuses on practical skills such as file handling, API usage, and GUI development.', 'Python installed, basic syntax understanding, willingness to work on mini-projects and debug errors independently.', 'cat2', '7', 'You will build a calculator, to-do list, number guessing game, weather app using API, and gain experience with libraries like Tkinter and Requests.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(5, 'UI/UX Trends in 2025', '2025-06-05', 'Neha Singh', 'Explore the evolving world of UI/UX design with a forecast into 2025 trends. This blog covers neumorphism, voice-enabled interfaces, micro-interactions, and AI-assisted design tools.', 'A basic understanding of design tools like Figma or Adobe XD and an interest in visual storytelling and usability.', 'Designing', '4', 'You will learn about cutting-edge trends, designing for accessibility, and practical tips to enhance user engagement through better interfaces.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(7, 'Understanding Git & GitHub', '2025-06-07', 'Divya Gupta', 'Version control is essential in modern development. This blog explains how to use Git for tracking code changes and GitHub for collaboration. Real-life examples demonstrate how branches, pull requests, and merges work.', 'Git installed, GitHub account, command-line familiarity, and access to a sample repository.', 'DevOps', '3', 'You will be able to commit code, manage branches, resolve merge conflicts, and contribute to open-source projects using pull requests.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(8, 'SEO for Beginners: Rank Your Website', '2025-06-08', 'Ravi Kapoor', 'SEO can make or break your website. This article explains the basics of SEO, from keyword research to on-page optimization, backlinks, and how to use Google tools effectively.', 'A website or blog, basic writing skills, access to tools like Google Search Console, and keyword planners.', 'cat2', '5', 'Learn to analyze site structure, improve page load speed, write SEO-friendly content, and track keyword rankings.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(9, 'Creating REST APIs with PHP', '2025-06-09', 'Anjali Mishra', 'REST APIs are the backbone of modern web applications. This blog shows how to create a RESTful API using PHP and MySQL with routing, JSON response formatting, and token-based authentication.', 'XAMPP/LAMP setup, PHP and MySQL installed, Postman or API testing tool, and understanding of CRUD operations.', 'Backend Development', '4', 'You will build API endpoints, return JSON responses, validate user input, and apply authentication logic.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(10, 'Freelancing as a Developer', '2025-06-10', 'Saurabh Yadav', 'The gig economy is booming, and developers are in demand. This post outlines how to start freelancing, where to find clients, and how to handle payments and client relationships professionally.', 'Basic portfolio site, internet access, PayPal or UPI payment setup, and confidence to communicate with clients.', 'Business', '6', 'You will learn to market your services, write proposals, negotiate contracts, and build long-term client relationships.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(11, 'Introduction to Cloud Computing', '2025-06-11', 'Amit Sharma', 'An introductory blog covering cloud service models, providers, and use-cases. It breaks down complex concepts into beginner-friendly explanations.', 'Internet connection, curiosity about cloud platforms, and some familiarity with basic IT infrastructure.', 'Cloud Computing', '2', 'You will understand the difference between SaaS, PaaS, and IaaS, and explore real-world examples from AWS, Azure, and GCP.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(12, 'How to Use Canva for Content Creation', '2025-06-12', 'Priya Verma', 'A beginner’s tutorial to create stunning visual content using Canva. Covers templates, brand kits, and export formats for social media and marketing.', 'A free Canva account, images or logos you may want to upload, and creative ideas for your brand.', 'Designing', '3', 'You will learn to use drag-and-drop tools, collaborate with teams, and create videos, posters, and infographics.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(13, 'Top Interview Questions for Web Developers', '2025-06-13', '4', 'This post compiles frequently asked interview questions categorized into HTML, CSS, JS, PHP, and MySQL. It also gives sample answers and coding tasks.', 'A resume, basic preparation, experience in web development tools, and understanding of MVC architecture.', 'Career Prep', '4', 'You will review conceptual questions, code samples, and behavioral answers to boost your interview performance.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(14, 'Database Normalization Explained', '2025-06-14', 'Divya Gupta', 'This blog post explains database normalization with examples and diagrams. It helps developers understand how to avoid redundancy and maintain data integrity.', 'MySQL or PostgreSQL setup, access to ER modeling tools, and basic DBMS knowledge.', 'Database Systems', '3', 'You will learn how to apply 1NF, 2NF, and 3NF rules, identify repeating groups, and restructure poorly designed schemas.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(15, 'Digital Marketing 101', '2025-06-15', '4', 'A complete beginner guide to digital marketing, including social media strategies, email marketing, PPC, and Google Analytics setup.', 'Email address, basic Excel knowledge, Canva for design, and internet access.', 'Marketing', '5', 'You will learn to create customer personas, set marketing goals, schedule content, and track conversion metrics effectively.', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(16, 'blog title', '2025-06-12', 'Paryag Bansal', 'cssdcss sd', 's ds d ', 'cs', NULL, 'svdv', NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL),
+(17, 'Blog 1', '2025-06-22', '2', '\"\\\"this is very interesting blog and here you want to see about\\\"\"', '[\"[\\\"no requirement\\\"]\"]', 'cat31', NULL, '[\"[\\\"learnings are full of fun\",\"iuhifwuhiwh iw weiwhincuhw\\\"]\"]', 'meta title of this blog', 'blog-7-slugg', 'meta-keywordssss', 1, 'meta description ', 'b4b264b80ce2f9b501df70b24a6321f5.png', '13d40de100c4cd778b89ad09ac700d68.png', 'f21e40004ad9cf37af14e851aa22b3f1.png'),
+(18, 'Ea nihil voluptas ad', '1991-10-25', '4', 'Nemo voluptatibus as', 'Dolor sit ullamco e', 'Est id debitis duis ', NULL, 'Vel do ut qui ipsam ', 'Ipsum ullam id labo', 'Iure rem aliqua Et ', 'Delectus aut tempor', 3, 'Mollit placeat quas', NULL, NULL, NULL),
+(20, 'Getting Started with JavaScript', '2025-06-24', '4', 'about this blog', 'required by this course', 'category testinggggg 1', NULL, 'what i learn', 'course-9-meta', 'blog-1-slugg', 'Sit velit fuga Do', 1, '77959b kjnid soicosm', NULL, NULL, NULL),
+(21, 'Eos cillum aliquid d', '2025-06-23', '1', '\"Illo consequatur tot\"', '[\"Dolores voluptas aut\",\"i8wgyfnu\",\"kjhwcniwheifuw\",\"iuhw8ef w\"]', 'cat1', NULL, '[\"Sit nihil exercitati\",\"inicreh uhf iwfusifuhi h inhis\"]', 'Soluta nihil esse co', 'Expedita cupidatat i', 'Maxime dolor quia eo', 27, 'Ex omnis repellendus', 'c7708d1f5a433024b16f18124bdfc2b9.png', NULL, NULL),
+(22, 'Enim id ex aspernatu', '2025-06-23', '1', 'Explicabo Id non fu', 'Quia ducimus dignis', 'home Select', NULL, 'Sapiente esse molest', 'Consequatur Volupta', 'Soluta quis voluptat', 'Voluptas corporis re', 53, 'Exercitationem hic d', NULL, NULL, NULL),
+(23, 'Deserunt fugiat nih', '2025-06-25', '2', 'Consequatur quia in wjh wehw uei hwiue w9ush ', '[\"Impedit qui ea quis\",\"nbiucwhin ojidjw\",\"mbuwyeybdmhw9edi\",\"owiuweij\"]', 'cat test', NULL, '[\"Temporibus necessita\",\"uujnwe icuhw icuhwi\",\"iuheweh\",\"ojdowij w9 adutf\"]', 'Inventore magni laud', 'Accusamus voluptatem', 'Et exercitation ad s', 59, 'Sunt voluptate sit', '1e92729bc5a7de79af89afa4676a5f10.png', NULL, NULL),
+(24, 'Nam accusantium sunt', '2002-08-27', 'Quae ab deserunt rat', '\"Omnis ea aliquam qui\"', '[\"Non veritatis incidi\",\"iniwu 8wehw\"]', 'cat2', NULL, '[\"Error sed quis quia\",\"jnciwuhi uw\",\"ijcwu hw8e\",\"ij9h7we6t\"]', 'Rerum officia quia a', 'Fugiat quis eum hic', 'Nobis tempor rerum c', 7, 'Id id et eligendi mo', 'da68a645e4c09aae375069e56a71803a.png', '50ece655c144db8f6af1327e27fa1f96.png', '51029f579fda131a50ab2a0dc061c353.png');
 
 -- --------------------------------------------------------
 
@@ -167,7 +172,8 @@ INSERT INTO `category` (`id`, `category_name`, `sub_category`, `link`, `icon`, `
 (9, 'cat32', '0', NULL, ' ri-home-4-line', NULL, '2025-06-20 10:16:08', NULL, NULL, NULL, 0, NULL),
 (13, 'catt', '0', NULL, NULL, NULL, '2025-06-19 08:12:09', NULL, NULL, NULL, 0, NULL),
 (14, 'home Select', '0', NULL, ' ri-home-4-line', NULL, '2025-06-20 10:12:38', NULL, NULL, NULL, 0, NULL),
-(15, 'category testinggggg 1', '0', NULL, ' ri-chat-quote-line', NULL, '2025-06-21 17:05:18', 'meta title of this category', 'category-1-slugg', 'meta-keywordssss', 1, 'description and indijife');
+(15, 'category testinggggg 1', '0', NULL, ' ri-chat-quote-line', NULL, '2025-06-21 17:05:18', 'meta title of this category', 'category-1-slugg', 'meta-keywordssss', 1, 'description and indijife'),
+(16, 'Bianca Rios', '0', NULL, 'Jennifer Cardenas', NULL, '2025-06-24 11:59:11', 'Sit enim ut porro s', 'Fugiat ipsam esse ex', 'Culpa distinctio V', 98, 'Excepteur maiores vo');
 
 -- --------------------------------------------------------
 
@@ -255,8 +261,10 @@ INSERT INTO `comments` (`id`, `blog_id`, `blog_title`, `user_name`, `email`, `we
 (12, 15, 'Digital Marketing 101', 'nowebelog', 'vywijap@mailinator.com', NULL, 'Ut in omnis optio v', '+1 (442) 901-9626', 'Aut duis cillum aut ', 'unposted', '2025-06-23 06:52:40'),
 (13, 13, 'Top Interview Questions for Web Developers', 'noxyqoryc', 'picameryve@mailinator.com', NULL, 'Voluptate quo quas l', '+1 (767) 963-2881', 'Facere tempora simil', 'unposted', '2025-06-23 06:54:03'),
 (14, 21, 'Eos cillum aliquid d', 'jadyg', 'kaza@mailinator.com', NULL, 'Corporis non laboris', '+1 (567) 569-1788', 'Consequuntur aute id', 'approved', '2025-06-23 09:40:12'),
-(15, 21, 'Eos cillum aliquid d', 'kivizynapu', 'baloki@mailinator.com', NULL, 'Laborum Quis beatae', '+1 (518) 102-7151', 'Dolores eum rerum el', 'unposted', '2025-06-23 09:56:25'),
-(16, 17, 'Blog 1', 'jobadyk', 'zymolyrexy@mailinator.com', NULL, 'Eligendi ut consequa', '+1 (495) 241-8884', 'Deleniti placeat qu', 'unposted', '2025-06-23 11:34:09');
+(15, 21, 'Eos cillum aliquid d', 'kivizynapu', 'baloki@mailinator.com', NULL, 'Laborum Quis beatae', '+1 (518) 102-7151', 'Dolores eum rerum el', 'approved', '2025-06-23 09:56:25'),
+(16, 17, 'Blog 1', 'jobadyk', 'zymolyrexy@mailinator.com', NULL, 'Eligendi ut consequa', '+1 (495) 241-8884', 'Deleniti placeat qu', 'unposted', '2025-06-23 11:34:09'),
+(17, 23, 'Deserunt fugiat nih', 'ladiculo', 'juse@mailinator.com', NULL, 'Eaque cupiditate mag', '+1 (867) 191-1537', 'Consequatur sunt la', 'unposted', '2025-06-24 12:30:46'),
+(18, 23, 'Deserunt fugiat nih', 'nixogah', 'wykupanytu@mailinator.com', NULL, 'Rerum placeat quisq', '+1 (191) 416-5288', 'Voluptatem exercitat', 'approved', '2025-06-24 12:41:04');
 
 -- --------------------------------------------------------
 
@@ -301,7 +309,7 @@ CREATE TABLE `courses` (
 
 INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `currency`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
 (12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '3', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'USD', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
-(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '0', NULL, '2025-06-24', '2', '', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'GBP', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
+(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '0', NULL, '2025-06-24', '2', 'cat32', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'USD', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
 
 -- --------------------------------------------------------
 
@@ -771,7 +779,6 @@ CREATE TABLE `two_factor_auth` (
   `user_id` int(11) NOT NULL,
   `user_type` enum('admin','teacher','student') NOT NULL,
   `is_enabled` tinyint(1) DEFAULT 0,
-  `backup_codes` text DEFAULT NULL,
   `last_used` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
@@ -781,8 +788,8 @@ CREATE TABLE `two_factor_auth` (
 -- Dumping data for table `two_factor_auth`
 --
 
-INSERT INTO `two_factor_auth` (`id`, `user_id`, `user_type`, `is_enabled`, `backup_codes`, `last_used`, `created_at`, `updated_at`) VALUES
-(1, 7, 'admin', 1, NULL, NULL, '2025-06-24 00:51:02', '2025-06-23 22:21:45');
+INSERT INTO `two_factor_auth` (`id`, `user_id`, `user_type`, `is_enabled`, `last_used`, `created_at`, `updated_at`) VALUES
+(1, 7, 'admin', 1, NULL, '2025-06-24 00:51:02', '2025-06-24 08:24:22');
 
 -- --------------------------------------------------------
 
@@ -985,19 +992,19 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `backup_codes`
 --
 ALTER TABLE `backup_codes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
 
 --
 -- AUTO_INCREMENT for table `blogs`
 --
 ALTER TABLE `blogs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `chapters`
@@ -1009,7 +1016,7 @@ ALTER TABLE `chapters`
 -- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `courses`

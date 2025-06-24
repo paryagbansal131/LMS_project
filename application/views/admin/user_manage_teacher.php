@@ -31,38 +31,24 @@ include "header.php";
             <!-- search & add new button row -->
             <div class="card">
                 <div class="card-body">
-                    <div class="row g-2">
-                        <div class="col-sm-4">
-                            <div class="search-box">
-                                <input type="text" class="form-control" id="searchMemberList"
-                                    placeholder="Search for name or designation...">
-                                <i class="ri-search-line search-icon"></i>
+                    <form method="get" id="teacherSearchForm">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="ri-search-line"></i></span>
+                                    <input type="text" class="form-control" name="search" id="searchUnified"
+                                        placeholder="Search by name, teacher ID, or skills..." value="<?= htmlspecialchars($search) ?>">
+                                        <button type="submit" class="btn btn-primary">Search</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-auto ms-auto">
+                                <div class="list-grid-nav hstack gap-1">
+                                    <a href="<?= base_url('add_teacher_admin') ?>" class="btn btn-success w-100"><i class="ri-user-3-fill align-bottom mx-1"></i>Add Teacher</a>
+                                    <a href="<?= base_url('teacher_review_approvals') ?>" class="btn btn-primary  w-100">Approve Reviews</a>
+                                </div>
                             </div>
                         </div>
-                        <!--end col-->
-                        <div class="col-sm-auto ms-auto">
-                            <div class="list-grid-nav hstack gap-1">
-
-                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink1">
-                                    <li><a class="dropdown-item" href="#">All</a></li>
-                                    <li><a class="dropdown-item" href="#">Last Week</a></li>
-                                    <li><a class="dropdown-item" href="#">Last Month</a></li>
-                                    <li><a class="dropdown-item" href="#">Last Year</a></li>
-                                </ul>
-                                <!-- <button class="btn btn-success addMembers-modal" data-bs-toggle="modal"
-                                    data-bs-target="#addmemberModal"><i class="ri-add-fill me-1 align-bottom"></i><a
-                                        href="< ?= base_url() ?>add_teacher_admin">Admin</a></button> -->
-                                <a href="<?= base_url() ?>add_teacher_admin" class="btn btn-success w-100"><i
-                                        class="ri-user-3-fill align-bottom mx-1"></i>Add Teacher</a>
-
-                                <a href="<?= base_url('teacher_review_approvals') ?>"
-                                    class="btn  btn-primary">Reviews Approval</a>
-
-                            </div>
-                        </div>
-                        <!--end col-->
-                    </div>
-                    <!--end row-->
+                    </form>
                 </div>
             </div>
 
@@ -135,8 +121,9 @@ include "header.php";
                                                     <div
                                                         class="card-footer bg-white border-0 rounded-bottom text-center pb-4 pt-3">
                                                         <a href="<?= base_url() ?>view_instructor_admin/<?= $teacher->id ?>"
-                                                            class="btn btn-primary w-75 mb-2"><i
+                                                            class="btn btn-primary w-50 mb-2"><i
                                                                 class="ri-user-3-fill align-bottom ms-1"></i> View Profile</a>
+                                                        <a href="<?= base_url('edit_teacher_admin/' . $teacher->id) ?>" class="btn btn-warning w-25 mb-2"><i class="ri-edit-2-line"></i> Edit</a>
                                                         <div class="d-flex justify-content-center gap-2">
                                                             <?php if ($teacher->status == 'active'): ?>
                                                                 <a href="<?= base_url('AdminController/update_teacher_status/' . $teacher->id . '/inactive') ?>"
@@ -151,10 +138,10 @@ include "header.php";
                                             </div><!-- end col -->
                                         <?php endforeach; ?>
                                     <?php else: ?>
-                                        <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop"
-                                            colors="primary:#405189,secondary:#0ab39c"
-                                            style="width:72px;height:72px"></lord-icon>
-                                        <h5 class="mt-4">Sorry! No Result Found</h5>
+                                        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px;">
+                                            <lord-icon src="https://cdn.lordicon.com/msoeawqm.json" trigger="loop" colors="primary:#405189,secondary:#0ab39c" style="width:72px;height:72px"></lord-icon>
+                                            <h5 class="mt-4 text-center">Sorry! No Result Found</h5>
+                                        </div>
                                     <?php endif; ?>
                                 </div>
 

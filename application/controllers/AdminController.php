@@ -186,17 +186,41 @@ class AdminController extends CI_Controller
     public function view_teachers()
     {
         $this->load->model('AdminModel');
+        $this->load->model('SkillModel');
         $limit = 12;
         $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
         if ($page < 1) $page = 1;
         $offset = ($page - 1) * $limit;
-        $total_teachers = $this->AdminModel->count_all_teachers();
+
+        // Get filters from GET
+        $filters = [];
+        $filters['teacher_id'] = $this->input->get('teacher_id', true);
+        $filters['search'] = $this->input->get('search', true);
+        $skills = $this->input->get('skills', true);
+        if (!empty($skills)) {
+            // If skills is a comma-separated string, convert to array
+            if (is_string($skills)) {
+                $filters['skills'] = explode(',', $skills);
+            } else if (is_array($skills)) {
+                $filters['skills'] = $skills;
+            }
+        }
+
+        // Get teachers with advanced filter
+        $teachers = $this->AdminModel->getTeachersAdvanced($filters, $limit, $offset);
+        // For pagination, count total filtered teachers
+        $total_teachers = count($teachers); // For filtered, you may want to use a count query
         $total_pages = ceil($total_teachers / $limit);
+
         $data = $this->data;
-        $data['teachers'] = $this->AdminModel->get_teachers_paginated($limit, $offset);
+        $data['teachers'] = $teachers;
         $data['current_page'] = $page;
         $data['total_pages'] = $total_pages;
         $data['total_teachers'] = $total_teachers;
+        $data['all_skills'] = $this->SkillModel->get_unique_skills();
+        $data['selected_skills'] = $filters['skills'] ?? [];
+        $data['selected_teacher_id'] = $filters['teacher_id'] ?? '';
+        $data['search'] = $filters['search'] ?? '';
         $this->load->view('admin/user_manage_teacher', $data);
     }
     public function instructor_overwiew($id)
@@ -1532,6 +1556,94 @@ class AdminController extends CI_Controller
         $this->TeacherModel->rejectReview($review_id);
         $this->session->set_flashdata('success', 'Review rejected.');
         redirect('AdminController/teacher_review_approvals');
+    }
+
+    public function edit_teacher_admin($id = null)
+    {
+        if (!$id) {
+            $this->session->set_flashdata('error', 'Invalid teacher ID.');
+            redirect('AdminController/view_teachers');
+        }
+        $this->load->model('SkillModel');
+        $this->load->model('QualificationModel');
+        $data = $this->data;
+        $teacher = $this->AdminModel->getTeacherById($id);
+        if (!$teacher) {
+            $this->session->set_flashdata('error', 'Teacher not found.');
+            redirect('AdminController/view_teachers');
+        }
+        // Fetch teacher's skills, qualifications, etc.
+        $teacher_skills = array_map(function($s) { return $s->skill; }, $this->SkillModel->get_skills_by_teacher($teacher->teacher_id));
+        $all_skills = $this->SkillModel->get_unique_skills();
+        $data['teacher'] = $teacher;
+        $data['teacher_skills'] = $teacher_skills;
+        $data['all_skills'] = $all_skills;
+        // Handle form submission
+        if ($this->input->post('teacher_add') || $this->input->post('teacher_update')) {
+            $update_data = array(
+                'f_name' => $this->input->post('f_name'),
+                'l_name' => $this->input->post('l_name'),
+                'teacher_id' => $this->input->post('teacher_id'),
+                'email' => $this->input->post('email'),
+                'phone' => $this->input->post('phone'),
+                'username' => $this->input->post('username'),
+                'dob' => $this->input->post('dob'),
+                'marital_status' => $this->input->post('marital_status'),
+                'emergency_contact' => $this->input->post('emergency_contact'),
+                'website' => $this->input->post('website'),
+                'current_addr' => $this->input->post('current_addr'),
+                'permanent_addr' => $this->input->post('permanent_addr'),
+                'state' => $this->input->post('state'),
+                'designation' => $this->input->post('designation'),
+                'date_of_joining' => $this->input->post('date_of_joining'),
+                'subject_specialization' => $this->input->post('subject_specialization'),
+                'specialties' => $this->input->post('specialties'),
+                'qualification' => $this->input->post('qualification'),
+                'experience' => $this->input->post('experience'),
+                'achievements' => $this->input->post('achievements'),
+                'status' => $this->input->post('status'),
+                'reference_code' => $this->input->post('reference_code'),
+                'linked_in_link' => $this->input->post('linked_in_link'),
+                'x_link' => $this->input->post('x_link'),
+                'description' => $this->input->post('description'),
+                'updated_at' => date('Y-m-d H:i:s')
+            );
+            // Handle password update if provided
+            if ($this->input->post('password')) {
+                $update_data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
+            }
+            // Handle profile image upload
+            if (!empty($_FILES['profile_pic']['name'])) {
+                $profile_pic = $this->uploadProfileImage($update_data['teacher_id']);
+                if ($profile_pic) {
+                    $update_data['profile_pic'] = $profile_pic;
+                }
+            }
+            // Handle resume upload
+            if (!empty($_FILES['uploaded_resume']['name'])) {
+                $resume = $this->uploadResume($update_data['teacher_id']);
+                if ($resume) {
+                    $update_data['uploaded_resume'] = $resume;
+                }
+            }
+            // Update teacher
+            $this->AdminModel->updateTeacher($id, $update_data);
+            // Update skills
+            $skills = $this->input->post('skillsInput');
+            if (is_array($skills)) {
+                $this->SkillModel->delete_skills_by_teacher($update_data['teacher_id']);
+                foreach ($skills as $skill) {
+                    $this->SkillModel->insert_skill([
+                        'teacher_id' => $update_data['teacher_id'],
+                        'skill' => $skill,
+                        'done_at' => date('Y-m-d H:i:s')
+                    ]);
+                }
+            }
+            $this->session->set_flashdata('success', 'Teacher updated successfully!');
+            redirect('AdminController/view_teachers');
+        }
+        $this->load->view('admin/teacher_create', $data);
     }
 
 }

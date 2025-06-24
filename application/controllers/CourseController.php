@@ -148,7 +148,7 @@ class CourseController extends CI_Controller
             redirect('create_courses_admin');
         }
 
-        $data['categories'] = $this->CategoryModel->getAllCategories();
+        $data['all_categories'] = $this->CategoryModel->getAllCategories();
 
         $this->load->view('admin/create_courses', $data);
     }

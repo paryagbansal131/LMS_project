@@ -214,21 +214,14 @@
                                     <label for="choices-categories-input" class="form-label">Categories</label>
                                     <select class="form-select" name="category" data-choices data-choices-search-false required
                                         id="choices-categories-input">
-                                        <option value="Designing" selected>Designing</option>
-                                        <option value="Development">Development</option>
-                                        <option value="Marketing">Marketing</option>
-                                        <option value="Business">Business</option>
-                                        <option value="Photography">Photography</option>
-                                        <option value="Finance & Accounting">Finance & Accounting</option>
-                                        <option value="IT & Software">IT & Software</option>
-                                        <option value="Personal Development">Personal Development</option>
-                                        <option value="Health & Fitness">Health & Fitness</option>
-                                        <option value="Teaching & Academics">Teaching & Academics</option>
-                                        <option value="Music">Music</option>
-                                        <option value="Language Learning">Language Learning</option>
-                                        <option value="Lifestyle">Lifestyle</option>
-                                        <option value="Engineering">Engineering</option>
-                                        <option value="Science">Science</option>
+                                        <?php if (!empty($all_categories)): ?>
+                                            <?php foreach ($all_categories as $cat): ?>
+                                                <option value="<?= $cat->category_name ?>" <?= ($cat == $cat->category_name) ? 'selected' : '' ?>>
+                                                    <?= $cat->category_name ?>
+                                                </option>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
+                                        
                                     </select>
 
                                 </div>

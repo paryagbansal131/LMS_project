@@ -106,6 +106,7 @@ $route['view_instructor_admin/(:any)'] = 'AdminController/instructor_overwiew/$1
 $route['instructor_experience_admin/(:any)'] = 'AdminController/instructor_experience/$1';
 $route['delete_experience_admin/(:any)'] = 'AdminController/delete_teacher_experience/$1';
 // $route['users_instructor_admin'] = 'AdminController/users_teacher';
+$route['edit_teacher_admin/(:any)'] = 'AdminController/edit_teacher_admin/$1';
 $route['add_teacher_admin'] = 'AdminController/profile_teacher';
 $route['teacher_review_approvals'] = 'AdminController/teacher_review_approvals';
 

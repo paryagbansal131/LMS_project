@@ -638,4 +638,57 @@ class AdminModel extends CI_Model
         return $this->db->count_all('teachers');
     }
 
+    /**
+     * Get all unique skills from teachers_skills table
+     */
+    public function getAllSkills() {
+        $this->db->distinct();
+        $this->db->select('skill');
+        $this->db->from('teachers_skills');
+        $this->db->order_by('skill', 'ASC');
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+    /**
+     * Get teachers filtered by skills and/or teacher_id
+     * @param array $filters (keys: 'skills', 'teacher_id', 'search', ...)
+     * @param int|null $limit
+     * @param int|null $offset
+     * @return array
+     */
+    public function getTeachersAdvanced($filters = array(), $limit = null, $offset = null) {
+        $this->db->select('teachers.*');
+        $this->db->from('teachers');
+        // Filter by skills (if provided)
+        if (isset($filters['skills']) && !empty($filters['skills'])) {
+            $this->db->join('teachers_skills', 'teachers.teacher_id = teachers_skills.teacher_id');
+            $this->db->where_in('teachers_skills.skill', $filters['skills']);
+            $this->db->group_by('teachers.id');
+        }
+        // Filter by teacher_id (if provided)
+        if (isset($filters['teacher_id']) && !empty($filters['teacher_id'])) {
+            $this->db->like('teachers.teacher_id', $filters['teacher_id']);
+        }
+        // General search (name, email, etc.)
+        if (isset($filters['search']) && !empty($filters['search'])) {
+            $search = $filters['search'];
+            $this->db->group_start();
+            $this->db->like('teachers.f_name', $search);
+            $this->db->or_like('teachers.l_name', $search);
+            $this->db->or_like('teachers.email', $search);
+            $this->db->or_like('teachers.phone', $search);
+            $this->db->or_like('teachers.username', $search);
+            $this->db->or_like('teachers.subject_specialization', $search);
+            $this->db->or_like('teachers.designation', $search);
+            $this->db->group_end();
+        }
+        $this->db->order_by('teachers.created_at', 'DESC');
+        if ($limit !== null) {
+            $this->db->limit($limit, $offset);
+        }
+        $query = $this->db->get();
+        return $query->result();
+    }
+
 }

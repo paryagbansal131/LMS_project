@@ -86,5 +86,20 @@ class SkillModel extends CI_Model {
     return $this->db->where('teacher_id', $teacher_id)->count_all_results('teachers_skills');
 }
 
+    // Get all unique skills (for dropdown)
+    public function get_unique_skills() {
+        $this->db->distinct();
+        $this->db->select('skill');
+        $this->db->from('teachers_skills');
+        $this->db->order_by('skill', 'ASC');
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+    // Delete all skills for a teacher
+    public function delete_skills_by_teacher($teacher_id) {
+        $this->db->where('teacher_id', $teacher_id);
+        return $this->db->delete('teachers_skills');
+    }
 
 }
