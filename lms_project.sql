@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 24, 2025 at 04:29 AM
+-- Generation Time: Jun 24, 2025 at 05:35 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -279,6 +279,7 @@ CREATE TABLE `courses` (
   `Content` longtext DEFAULT NULL,
   `selling_price` varchar(255) DEFAULT NULL,
   `actual_price` varchar(255) DEFAULT NULL,
+  `currency` varchar(10) DEFAULT 'USD',
   `course_trailer` longtext DEFAULT NULL,
   `key_highlights` longtext DEFAULT NULL,
   `status` varchar(20) DEFAULT NULL,
@@ -294,14 +295,13 @@ CREATE TABLE `courses` (
   `top_course` varchar(150) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-
 --
 -- Dumping data for table `courses`
 --
 
-INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
-(12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '3', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
-(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '0', NULL, '2025-06-24', '2', '', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
+INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `currency`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
+(12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '3', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'USD', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
+(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '0', NULL, '2025-06-24', '2', '', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'GBP', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
 
 -- --------------------------------------------------------
 
@@ -847,8 +847,6 @@ ALTER TABLE `comments`
 ALTER TABLE `courses`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
-
-ALTER TABLE `courses` ADD COLUMN `currency` VARCHAR(10) DEFAULT 'USD' AFTER `actual_price`;
 
 --
 -- Indexes for table `documents`
