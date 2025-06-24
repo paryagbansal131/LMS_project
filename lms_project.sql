@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 24, 2025 at 02:34 PM
+-- Generation Time: Jun 24, 2025 at 08:41 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -173,7 +173,8 @@ INSERT INTO `category` (`id`, `category_name`, `sub_category`, `link`, `icon`, `
 (13, 'catt', '0', NULL, NULL, NULL, '2025-06-19 08:12:09', NULL, NULL, NULL, 0, NULL),
 (14, 'home Select', '0', NULL, ' ri-home-4-line', NULL, '2025-06-20 10:12:38', NULL, NULL, NULL, 0, NULL),
 (15, 'category testinggggg 1', '0', NULL, ' ri-chat-quote-line', NULL, '2025-06-21 17:05:18', 'meta title of this category', 'category-1-slugg', 'meta-keywordssss', 1, 'description and indijife'),
-(16, 'Bianca Rios', '0', NULL, 'Jennifer Cardenas', NULL, '2025-06-24 11:59:11', 'Sit enim ut porro s', 'Fugiat ipsam esse ex', 'Culpa distinctio V', 98, 'Excepteur maiores vo');
+(20, 'Allegra Huff', '0', NULL, 'Basia Owen', NULL, '2025-06-24 16:25:53', 'Molestiae reprehende', 'Ut laboriosam offic', 'Quisquam aliquip adi', 21, 'Maxime illum do ill'),
+(21, 'Vaughan Dixon', '0', NULL, 'Lani Rowland', NULL, '2025-06-24 16:33:13', 'Aliqua Eos illo lib', 'Quisquam aute aliqui', 'Dolore anim qui quo ', 42, 'Nam nulla laborum qu');
 
 -- --------------------------------------------------------
 
@@ -309,7 +310,7 @@ CREATE TABLE `courses` (
 
 INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `currency`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
 (12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '3', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'USD', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
-(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '0', NULL, '2025-06-24', '2', 'cat32', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'USD', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
+(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '0', NULL, '2025-06-24', '2', 'cat32', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'USD', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"3 articles\",\"Mobile access\",\"Lifetime access\",\"Quizzes and Assignments\",\"Student community access\",\"Free preview available\",\"Discount offers available\",\"30-day money-back guarantee\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
 
 -- --------------------------------------------------------
 
@@ -362,6 +363,40 @@ INSERT INTO `login_log` (`id`, `user_id`, `user_type`, `login_time`, `logout_tim
 (3, '1', 'admin', '2025-06-07 12:52:05', NULL, '::1', 'Unknown', NULL),
 (4, '1', 'admin', '2025-06-07 14:23:04', NULL, '::1', 'Unknown', NULL),
 (5, '1', 'admin', '2025-06-07 14:27:58', '2025-06-07 16:10:01', '::1', 'Unknown', '197.93 minutes');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `orders`
+--
+
+CREATE TABLE `orders` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `course_id` int(10) UNSIGNED NOT NULL,
+  `course_name` varchar(255) NOT NULL,
+  `course_price` decimal(10,2) NOT NULL,
+  `order_id` varchar(64) DEFAULT NULL,
+  `payment_id` varchar(64) DEFAULT NULL,
+  `processing_id` varchar(64) DEFAULT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 0,
+  `cart_created_at` datetime DEFAULT NULL,
+  `last_status_change` datetime DEFAULT NULL,
+  `total_amount` decimal(10,2) DEFAULT NULL,
+  `payment_method` varchar(64) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`id`, `user_id`, `course_id`, `course_name`, `course_price`, `order_id`, `payment_id`, `processing_id`, `status`, `cart_created_at`, `last_status_change`, `total_amount`, `payment_method`, `created_at`, `updated_at`) VALUES
+(1, 1, 12, 'Et exercitationem ei', 277.00, 'ORD1750789040417', 'PAY1750789040217', 'PROC1750789040841', 1, '2025-06-24 20:16:27', '2025-06-24 20:17:20', 277.00, 'UPI', '2025-06-24 20:16:27', '2025-06-24 20:17:20'),
+(3, 1, 13, 'Ea qui adipisicing q', 453.00, 'ORD1750789795461', 'PAY1750789795277', 'PROC1750789795924', 1, '2025-06-24 20:25:34', '2025-06-24 20:29:55', 453.00, 'UPI', '2025-06-24 20:25:34', '2025-06-24 20:29:55'),
+(4, 1, 13, 'Ea qui adipisicing q', 453.00, 'ORD1750790018799', 'PAY1750790018209', 'PROC1750790018746', 1, '2025-06-24 20:33:01', '2025-06-24 20:33:38', 730.00, 'UPI', '2025-06-24 20:33:01', '2025-06-24 20:33:38'),
+(5, 1, 12, 'Et exercitationem ei', 277.00, 'ORD1750790018799', 'PAY1750790018209', 'PROC1750790018746', 1, '2025-06-24 20:33:12', '2025-06-24 20:33:38', 730.00, 'UPI', '2025-06-24 20:33:12', '2025-06-24 20:33:38');
 
 -- --------------------------------------------------------
 
@@ -601,8 +636,8 @@ CREATE TABLE `teachers` (
 
 INSERT INTO `teachers` (`id`, `f_name`, `l_name`, `email`, `phone`, `current_addr`, `permanent_addr`, `profile_pic`, `linked_in_link`, `qualification`, `uploaded_resume`, `experience`, `rating`, `emergency_contact`, `reference_code`, `website`, `x_link`, `insta_link`, `github`, `description`, `achievements`, `specialties`, `status`, `marital_status`, `last_activity`, `teacher_id`, `username`, `password`, `subject_specialization`, `state`, `zip_code`, `dob`, `date_of_joining`, `designation`, `created_at`, `updated_at`, `best_instructor`, `thumbnail_img`) VALUES
 (1, 'arun', 'jetli', 'dagek54337@evvgo.com', '8054030031', 'Purani Nabhi', 'Nabha', NULL, '', '', 'uploads/resumes/resume_jetli91_1749332683.pdf', '', '3', '7408521369', '10 years', 'https://paryagbansal131.xyz', '', NULL, '', 'this me ', 'trophies', 'php ', 'active', 'married', NULL, 'jetli91', 'arun.jetli', '$2y$10$bvpRPOlhPkc2omdNZGdD7eJfr1vBUDp7lV9oMFcN5jxxEBgGFwQAy', 'Coloud computing, ada, swimming', 'Punjab', NULL, '2025-02-10', '2025-06-23', 'Administrator', '2025-06-07 18:14:43', '2025-06-23 05:22:15', NULL, NULL),
-(2, 'Paryag', 'Bansal', 'paryag.bansal131@gmail.com', '8054030031', 'nabhi, nabha', 'nabha', 'uploads/profile/teacher_394_1749363010.png', 'linked in ', '', NULL, '', '3', '7418529631', '12 years', 'https://paryagbansal131.xyz', 'x link here', 'instagrammmm.sccs', 'githubbifew', 'i am here and i want you to be there description', 'kam krna hh', 'maths', 'active', '', NULL, '394', 'paryag.bansal.131', '$2y$10$ub25kbUSf0PHcmhbSdavBOf5G1NSdkrazYQ3QDVkWdMhtPDeZ1Ifa', 'pp, php, java, python , engish', 'punjab', '147201', '2025-06-26', '2025-06-09', 'senior teacher', '2025-06-08 02:40:10', '2025-06-23 11:14:15', '1', NULL),
-(3, 'Paryag', 'Bansal', 'paryag.bansal131+teacher@gmail.com', '8054030031', 'Purani nabhi, Nabha, Patiala, 147201', 'Purani nabhi, Nabha, Patiala, 147201', 'uploads/profile/teacher_2022394_1749477794.png', 'https://lindedddd.innn', '10, 12, diploma', 'uploads/resumes/resume_2022394_1749477794.pdf', '1  ', '5', '9646800831', 'Pb131pb', 'https://paryagbansal131.xyz', 'https://twitter.pe ', NULL, '', 'Brief and deep study of myself is going on and new skill dvelopment ', 'attended tpc ', 'Good speaker, Good Guy', 'active', 'unmarried', NULL, '2022394', 'paryag.bansal', '$2y$10$yTXeopks9kCKmTZn6hQoKuhmvW9/qVTqYwrnZh0CekW39GVzKo7Qq', 'Don\'t, Know, till, now, but. finding', 'Punjab', NULL, '2006-11-17', '2022-08-08', 'Head Of department', '2025-06-09 10:33:14', '2025-06-23 09:28:54', NULL, NULL);
+(2, 'Paryag', 'Bansal', 'paryag.bansal131@gmail.com', '8054030031', 'nabhi, nabha', 'nabha', 'uploads/profile/teacher_394_1749363010.png', 'linked in ', '', NULL, '', '3', '7418529631', '12 years', 'https://paryagbansal131.xyz', 'x link here', 'instagrammmm.sccs', 'githubbifew', 'i am here and i want you to be there description', 'kam krna hh', 'maths', 'active', '', NULL, '394', 'paryag.bansal.131', '$2y$10$ub25kbUSf0PHcmhbSdavBOf5G1NSdkrazYQ3QDVkWdMhtPDeZ1Ifa', 'pp, php, java, python , engish', 'punjab', '147201', '2025-06-26', '2025-06-09', 'senior teacher', '2025-06-08 02:40:10', '2025-06-24 15:25:33', '1', NULL),
+(3, 'Paryag', 'Bansal b', 'paryag.bansal131+teacher@gmail.com', '8054030031', 'Purani nabhi, Nabha, Patiala, 147201', 'Purani nabhi, Nabha, Patiala, 147201', 'uploads/profile/teacher_2022394_1749477794.png', 'https://lindedddd.innn', '10, 12, diploma', 'uploads/resumes/resume_2022394_1749477794.pdf', '1  ', '5', '9646800831', 'Pb131pb', 'https://paryagbansal131.xyz', 'https://twitter.pe ', NULL, '', 'Brief and deep study of myself is going on and new skill dvelopment ', 'attended tpc ', 'Good speaker, Good Guy', 'active', '', NULL, '2022/394', 'paryag.bansal', '$2y$10$yTXeopks9kCKmTZn6hQoKuhmvW9/qVTqYwrnZh0CekW39GVzKo7Qq', 'Don\'t, Know, till, now, but. finding', 'Punjab', NULL, '2006-11-17', '2022-08-08', 'Head Of department', '2025-06-09 10:33:14', '2025-06-24 11:57:05', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -651,20 +686,24 @@ CREATE TABLE `teachers_skills` (
 --
 
 INSERT INTO `teachers_skills` (`id`, `teacher_id`, `skill`, `done_at`) VALUES
-(2, '394', 'Php', 'thapar college'),
 (4, 'jetli91', 'maths', 'thapar college'),
-(8, '2022394', 'science', 'nabha'),
-(12, '394', 'science', 'thapar college nabha'),
-(13, '394', 'english', 'thapar college nabha'),
-(14, '394', 'pubjabi', 'thapar college nabha'),
-(15, '394', 'hindi', 'thapar college nabha'),
-(16, '2022394', 'science', ''),
-(17, '2022394', 'english', ''),
-(18, '2022394', 'pubjabi', ''),
 (20, 'jetli91', 'science', ''),
 (21, 'jetli91', 'english', ''),
 (22, 'jetli91', 'pubjabi', ''),
-(23, 'jetli91', 'hindi', '');
+(23, 'jetli91', 'hindi', ''),
+(39, '394', 'Php', '2025-06-24 17:24:54'),
+(40, '394', 'science', '2025-06-24 17:24:54'),
+(41, '394', 'english', '2025-06-24 17:24:54'),
+(42, '394', 'pubjabi', '2025-06-24 17:24:54'),
+(43, '394', 'hindi', '2025-06-24 17:24:54'),
+(48, '2022394', 'science', '2025-06-24 17:25:52'),
+(49, '2022394', 'science', '2025-06-24 17:25:52'),
+(50, '2022394', 'english', '2025-06-24 17:25:52'),
+(51, '2022394', 'pubjabi', '2025-06-24 17:25:52'),
+(52, '2022/394', 'science', '2025-06-24 17:27:05'),
+(53, '2022/394', 'science', '2025-06-24 17:27:05'),
+(54, '2022/394', 'english', '2025-06-24 17:27:05'),
+(55, '2022/394', 'pubjabi', '2025-06-24 17:27:05');
 
 -- --------------------------------------------------------
 
@@ -869,6 +908,15 @@ ALTER TABLE `login_log`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `orders`
+--
+ALTER TABLE `orders`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_user_id` (`user_id`),
+  ADD KEY `idx_order_id` (`order_id`),
+  ADD KEY `idx_status` (`status`);
+
+--
 -- Indexes for table `permissions`
 --
 ALTER TABLE `permissions`
@@ -1004,7 +1052,7 @@ ALTER TABLE `blogs`
 -- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `chapters`
@@ -1035,6 +1083,12 @@ ALTER TABLE `documents`
 --
 ALTER TABLE `login_log`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `orders`
+--
+ALTER TABLE `orders`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `permissions`
@@ -1094,7 +1148,7 @@ ALTER TABLE `teachers_qualifications`
 -- AUTO_INCREMENT for table `teachers_skills`
 --
 ALTER TABLE `teachers_skills`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
 
 --
 -- AUTO_INCREMENT for table `teacher_experiance`
