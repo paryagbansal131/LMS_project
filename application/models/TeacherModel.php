@@ -186,4 +186,29 @@ class TeacherModel extends CI_Model
         return ($this->db->affected_rows() > 0);
     }
 
+    // ==================== TEACHER REVIEWS ====================
+    public function getPendingReviews() {
+        return $this->db->where('status', 'pending')->order_by('created_at', 'DESC')->get('teacher_reviews')->result();
+    }
+    public function getAllReviews($status = null) {
+        if ($status) {
+            $this->db->where('status', $status);
+        }
+        return $this->db->order_by('created_at', 'DESC')->get('teacher_reviews')->result();
+    }
+    public function approveReview($review_id) {
+        $this->db->where('id', $review_id);
+        return $this->db->update('teacher_reviews', [
+            'status' => 'approved',
+            'updated_at' => date('Y-m-d H:i:s')
+        ]);
+    }
+    public function rejectReview($review_id) {
+        $this->db->where('id', $review_id);
+        return $this->db->update('teacher_reviews', [
+            'status' => 'rejected',
+            'updated_at' => date('Y-m-d H:i:s')
+        ]);
+    }
+
 }

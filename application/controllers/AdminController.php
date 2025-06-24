@@ -19,6 +19,7 @@ class AdminController extends CI_Controller
         $this->load->model('SkillModel');
         $this->load->model('QualificationModel');
         $this->load->model('DocumentModel');
+        $this->load->model('SiteSettingsModel');
         $this->load->library('upload');
 
         // teacher controles from line from 215 to 1390
@@ -147,8 +148,16 @@ class AdminController extends CI_Controller
     }
     public function site_settings()
     {
-
-        $this->load->view('admin/site_settings', $this->data);
+        $data = $this->data;
+        
+        // Get 2FA status for current admin
+        $two_factor_status = $this->SiteSettingsModel->isTwoFactorEnabled($this->user_id, 'admin');
+        $data['two_factor_enabled'] = $two_factor_status;
+        
+        // Get SMTP settings
+        $data['smtp_settings'] = $this->SiteSettingsModel->getSmtpSettings();
+        
+        $this->load->view('admin/site_settings', $data);
     }
     public function permissions()
     {
@@ -262,8 +271,6 @@ class AdminController extends CI_Controller
 
         return round(($filled / $total_fields) * 100);
     }
-
-
 
     public function users_teacher()// READ - View Single Teacher
     {
@@ -1364,6 +1371,167 @@ class AdminController extends CI_Controller
             $this->session->set_flashdata('error', 'Failed to update student.');
         }
         redirect('edit_student_admin/' . $id);
+    }
+
+    // ==================== SITE SETTINGS METHODS ====================
+
+    public function smtp_settings()
+    {
+        $data = $this->data;
+        $data['smtp_settings'] = $this->SiteSettingsModel->getSmtpSettings();
+        
+        $this->load->view('admin/smtp_settings', $data);
+    }
+
+   
+    public function update_smtp_settings()
+    {
+        if ($this->input->method() == 'post') {
+            $smtp_data = [
+                'smtp_host' => $this->input->post('smtp_host'),
+                'smtp_port' => $this->input->post('smtp_port'),
+                'smtp_username' => $this->input->post('smtp_username'),
+                'smtp_password' => $this->input->post('smtp_password'),
+                'smtp_encryption' => $this->input->post('smtp_encryption'),
+                'from_email' => $this->input->post('from_email'),
+                'from_name' => $this->input->post('from_name'),
+                'reply_to_email' => $this->input->post('reply_to_email'),
+                'reply_to_name' => $this->input->post('reply_to_name'),
+                'is_active' => $this->input->post('is_active') ? 1 : 0,
+                'updated_at' => date('Y-m-d H:i:s')
+            ];
+
+            $result = $this->SiteSettingsModel->updateSmtpSettings($smtp_data);
+            
+            if ($result) {
+                $this->session->set_flashdata('success', 'SMTP settings updated successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to update SMTP settings.');
+            }
+        }
+        
+        redirect('AdminController/smtp_settings');
+    }
+
+    /**
+     * Test SMTP connection
+     */
+    public function test_smtp_connection()
+    {
+        if ($this->input->method() == 'post') {
+            $smtp_data = [
+                'smtp_host' => $this->input->post('smtp_host'),
+                'smtp_port' => $this->input->post('smtp_port'),
+                'smtp_username' => $this->input->post('smtp_username'),
+                'smtp_password' => $this->input->post('smtp_password'),
+                'smtp_encryption' => $this->input->post('smtp_encryption'),
+                'from_email' => $this->input->post('from_email'),
+                'from_name' => $this->input->post('from_name')
+            ];
+
+            $result = $this->SiteSettingsModel->testSmtpConnection($smtp_data);
+            
+            if ($result) {
+                $this->session->set_flashdata('success', 'SMTP connection test successful!');
+            } else {
+                $this->session->set_flashdata('error', 'SMTP connection test failed. Please check your settings.');
+            }
+        }
+        
+        redirect('AdminController/smtp_settings');
+    }
+
+    /**
+     * Enable two-factor authentication
+     */
+    public function enable_two_factor()
+    {
+        $result = $this->SiteSettingsModel->enableTwoFactorAuth($this->user_id, 'admin', '', '');
+        
+        if ($result) {
+            $this->session->set_flashdata('success', 'Two-factor authentication enabled successfully!');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to enable two-factor authentication.');
+        }
+        
+        redirect('AdminController/site_settings');
+    }
+
+    /**
+     * Disable two-factor authentication
+     */
+    public function disable_two_factor()
+    {
+        $result = $this->SiteSettingsModel->disableTwoFactorAuth($this->user_id, 'admin');
+        
+        if ($result) {
+            $this->session->set_flashdata('success', 'Two-factor authentication disabled successfully!');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to disable two-factor authentication.');
+        }
+        
+        redirect('AdminController/site_settings');
+    }
+
+    /**
+     * Generate backup codes
+     */
+    public function generate_backup_codes()
+    {
+        // Check if 2FA is enabled
+        if (!$this->SiteSettingsModel->isTwoFactorEnabled($this->user_id, 'admin')) {
+            $this->session->set_flashdata('error', 'Two-factor authentication must be enabled before generating backup codes.');
+            redirect('AdminController/site_settings');
+        }
+        
+        // Generate backup codes
+        $backup_codes = $this->SiteSettingsModel->generateBackupCodes($this->user_id, 'admin', 10, 8);
+        
+        $data = $this->data;
+        $data['backup_codes'] = $backup_codes;
+        
+        $this->load->view('admin/backup_codes', $data);
+    }
+
+    /**
+     * AJAX method to verify 2FA code
+     */
+    public function verify_two_factor_code()
+    {
+        if ($this->input->is_ajax_request()) {
+            $code = $this->input->post('code');
+            $result = $this->SiteSettingsModel->verifyTwoFactorCode($this->user_id, 'admin', $code);
+            
+            echo json_encode(['success' => $result]);
+        }
+    }
+
+    /**
+     * AJAX method to get 2FA status
+     */
+    public function get_two_factor_status()
+    {
+        if ($this->input->is_ajax_request()) {
+            $status = $this->SiteSettingsModel->isTwoFactorEnabled($this->user_id, 'admin');
+            echo json_encode(['enabled' => $status]);
+        }
+    }
+
+    // ==================== TEACHER REVIEW APPROVAL ====================
+    public function teacher_review_approvals() {
+        $data = $this->data;
+        $data['pending_reviews'] = $this->TeacherModel->getPendingReviews();
+        $this->load->view('admin/teacher_review_approvals', $data);
+    }
+    public function approve_teacher_review($review_id) {
+        $this->TeacherModel->approveReview($review_id);
+        $this->session->set_flashdata('success', 'Review approved successfully.');
+        redirect('AdminController/teacher_review_approvals');
+    }
+    public function reject_teacher_review($review_id) {
+        $this->TeacherModel->rejectReview($review_id);
+        $this->session->set_flashdata('success', 'Review rejected.');
+        redirect('AdminController/teacher_review_approvals');
     }
 
 }

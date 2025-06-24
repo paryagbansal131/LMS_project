@@ -54,6 +54,10 @@ include "header.php";
                                         href="< ?= base_url() ?>add_teacher_admin">Admin</a></button> -->
                                 <a href="<?= base_url() ?>add_teacher_admin" class="btn btn-success w-100"><i
                                         class="ri-user-3-fill align-bottom mx-1"></i>Add Teacher</a>
+
+                                <a href="<?= base_url('teacher_review_approvals') ?>"
+                                    class="btn  btn-primary">Reviews Approval</a>
+
                             </div>
                         </div>
                         <!--end col-->
@@ -71,20 +75,29 @@ include "header.php";
                                     <?php if (!empty($teachers)): ?>
                                         <?php foreach ($teachers as $teacher): ?>
                                             <div class="col-xl-4 mb-4">
-                                                <div class="card teacher-card position-relative shadow-lg border-0 h-100" style="transition: box-shadow 0.2s;">
+                                                <div class="card teacher-card position-relative shadow-lg border-0 h-100"
+                                                    style="transition: box-shadow 0.2s;">
                                                     <!-- Status Ribbon -->
                                                     <div class="position-absolute top-0 end-0 m-2">
-                                                        <span class="badge rounded-pill bg-<?= $teacher->status == 'active' ? 'success' : 'danger' ?> px-3 py-2 fs-13 shadow">
+                                                        <span
+                                                            class="badge rounded-pill bg-<?= $teacher->status == 'active' ? 'success' : 'danger' ?> px-3 py-2 fs-13 shadow">
                                                             <?= ucfirst($teacher->status) ?>
                                                         </span>
                                                     </div>
                                                     <div class="card-body text-center p-4 bg-light rounded-top">
-                                                        <div class="mx-auto mb-3 position-relative" style="width: 100px; height: 100px;">
-                                                            <div class="avatar-lg rounded-circle border border-3 border-primary shadow" style="overflow: hidden; width: 100px; height: 100px; margin: 0 auto;">
+                                                        <div class="mx-auto mb-3 position-relative"
+                                                            style="width: 100px; height: 100px;">
+                                                            <div class="avatar-lg rounded-circle border border-3 border-primary shadow"
+                                                                style="overflow: hidden; width: 100px; height: 100px; margin: 0 auto;">
                                                                 <?php if (!empty($teacher->profile_pic) && file_exists($teacher->profile_pic)): ?>
-                                                                    <img src="<?= base_url($teacher->profile_pic) ?>" alt="" class="img-fluid rounded-circle w-100 h-100" style="object-fit: cover;">
+                                                                    <img src="<?= base_url($teacher->profile_pic) ?>" alt=""
+                                                                        class="img-fluid rounded-circle w-100 h-100"
+                                                                        style="object-fit: cover;">
                                                                 <?php else: ?>
-                                                                    <img src="<?= base_url('assets/images/users/avatar-8.jpg') ?>" alt="Default image" class="img-fluid rounded-circle w-100 h-100" style="object-fit: cover;">
+                                                                    <img src="<?= base_url('assets/images/users/avatar-8.jpg') ?>"
+                                                                        alt="Default image"
+                                                                        class="img-fluid rounded-circle w-100 h-100"
+                                                                        style="object-fit: cover;">
                                                                 <?php endif; ?>
                                                             </div>
                                                         </div>
@@ -97,27 +110,40 @@ include "header.php";
                                                         <?php if (!empty($teacher->rating)): ?>
                                                             <div class="mb-2">
                                                                 <span class="fs-5 text-warning fw-semibold">
-                                                                    <?= number_format($teacher->rating, 1) ?> <i class="ri-star-fill fs-14"></i>
+                                                                    <?= number_format($teacher->rating, 1) ?> <i
+                                                                        class="ri-star-fill fs-14"></i>
                                                                 </span>
                                                                 <span class="text-muted fs-13">Rating</span>
                                                             </div>
                                                         <?php endif; ?>
                                                         <div class="d-flex justify-content-center gap-2 mb-3">
-                                                            <a href="<?= $teacher->x_link ? $teacher->x_link : 'https://x.com/' ?>" class="btn btn-sm btn-outline-secondary rounded-circle" title="Twitter"><i class="ri-twitter-fill"></i></a>
-                                                            <a href="tel:<?= $teacher->phone ? $teacher->phone : 'Phone Number Not given' ?>" class="btn btn-sm btn-outline-success rounded-circle" title="WhatsApp"><i class="ri-whatsapp-line"></i></a>
-                                                            <a href="<?= $teacher->linked_in_link ? $teacher->linked_in_link : 'https://www.linkedin.com/' ?>" class="btn btn-sm btn-outline-primary rounded-circle" title="LinkedIn"><i class="ri-linkedin-fill"></i></a>
+                                                            <a href="<?= $teacher->x_link ? $teacher->x_link : 'https://x.com/' ?>"
+                                                                class="btn btn-sm btn-outline-secondary rounded-circle"
+                                                                title="Twitter"><i class="ri-twitter-fill"></i></a>
+                                                            <a href="tel:<?= $teacher->phone ? $teacher->phone : 'Phone Number Not given' ?>"
+                                                                class="btn btn-sm btn-outline-success rounded-circle"
+                                                                title="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+                                                            <a href="<?= $teacher->linked_in_link ? $teacher->linked_in_link : 'https://www.linkedin.com/' ?>"
+                                                                class="btn btn-sm btn-outline-primary rounded-circle"
+                                                                title="LinkedIn"><i class="ri-linkedin-fill"></i></a>
                                                         </div>
                                                         <div class="mb-2">
-                                                            <span class="text-muted small">Teacher ID:</span> <span class="fw-semibold text-dark">#<?= $teacher->teacher_id ?></span>
+                                                            <span class="text-muted small">Teacher ID:</span> <span
+                                                                class="fw-semibold text-dark">#<?= $teacher->teacher_id ?></span>
                                                         </div>
                                                     </div>
-                                                    <div class="card-footer bg-white border-0 rounded-bottom text-center pb-4 pt-3">
-                                                        <a href="<?= base_url() ?>view_instructor_admin/<?= $teacher->id ?>" class="btn btn-primary w-75 mb-2"><i class="ri-user-3-fill align-bottom ms-1"></i> View Profile</a>
+                                                    <div
+                                                        class="card-footer bg-white border-0 rounded-bottom text-center pb-4 pt-3">
+                                                        <a href="<?= base_url() ?>view_instructor_admin/<?= $teacher->id ?>"
+                                                            class="btn btn-primary w-75 mb-2"><i
+                                                                class="ri-user-3-fill align-bottom ms-1"></i> View Profile</a>
                                                         <div class="d-flex justify-content-center gap-2">
                                                             <?php if ($teacher->status == 'active'): ?>
-                                                                <a href="<?= base_url('AdminController/update_teacher_status/' . $teacher->id . '/inactive') ?>" class="btn btn-danger btn-sm px-4">Block</a>
+                                                                <a href="<?= base_url('AdminController/update_teacher_status/' . $teacher->id . '/inactive') ?>"
+                                                                    class="btn btn-danger btn-sm px-4">Block</a>
                                                             <?php else: ?>
-                                                                <a href="<?= base_url('AdminController/update_teacher_status/' . $teacher->id . '/active') ?>" class="btn btn-success btn-sm px-4">Activate</a>
+                                                                <a href="<?= base_url('AdminController/update_teacher_status/' . $teacher->id . '/active') ?>"
+                                                                    class="btn btn-success btn-sm px-4">Activate</a>
                                                             <?php endif; ?>
                                                         </div>
                                                     </div>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 23, 2025 at 01:41 PM
+-- Generation Time: Jun 24, 2025 at 04:29 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -53,6 +53,38 @@ INSERT INTO `admin` (`id`, `admin_id`, `username`, `unique_code`, `email`, `code
 (6, 'ADM-2025-758', 'admin3333', NULL, 'admin3@gmail.com', NULL, NULL, NULL, NULL, NULL, 'admin', '3', '$2y$10$wbPt3K8PW8pUqXunAuzUEeG7Gqt1y1cdEvoj7YVcJGS2R2mDY5NDi', '9632145870', 'inactive'),
 (7, '364 ', 'pb131', '1234-pary-4321', 'paryag.bansal131@gmail.com', '2025-06-07 19:46:52', '2025-06-04 19:46:52', '3_day', '1', '2025-06-06 19:46:52', 'Paryag', 'Bansal', 'Hello@131', '8054030031', 'active'),
 (8, 'ADM-2025-542', 'tarushi131', NULL, 'tarushibansal9@gmail.com', NULL, NULL, NULL, NULL, NULL, 'tarushi', 'Bansal', '$2y$10$h2DDGYQ/2X7uNx3vKigKHeXzKaAZxcRZu6Yl/p7OATTuAZj/ZVO9q', '8054030031', 'inactive');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `backup_codes`
+--
+
+CREATE TABLE `backup_codes` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `user_type` enum('admin','teacher','student') NOT NULL,
+  `code` varchar(10) NOT NULL,
+  `is_used` tinyint(1) DEFAULT 0,
+  `used_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `backup_codes`
+--
+
+INSERT INTO `backup_codes` (`id`, `user_id`, `user_type`, `code`, `is_used`, `used_at`, `created_at`) VALUES
+(81, 7, 'admin', '90G9PDTN', 0, NULL, '2025-06-24 01:44:32'),
+(82, 7, 'admin', 'QU8ASA5R', 0, NULL, '2025-06-24 01:44:32'),
+(83, 7, 'admin', 'C1BZI712', 0, NULL, '2025-06-24 01:44:32'),
+(84, 7, 'admin', '5GD110Y8', 0, NULL, '2025-06-24 01:44:32'),
+(85, 7, 'admin', 'FRBK8S1W', 0, NULL, '2025-06-24 01:44:32'),
+(86, 7, 'admin', '0ZQO13I5', 0, NULL, '2025-06-24 01:44:32'),
+(87, 7, 'admin', '3A3OUM93', 0, NULL, '2025-06-24 01:44:32'),
+(88, 7, 'admin', 'NYVKO2FL', 0, NULL, '2025-06-24 01:44:32'),
+(89, 7, 'admin', 'C85IC9BI', 0, NULL, '2025-06-24 01:44:32'),
+(90, 7, 'admin', 'CJTRP95M', 0, NULL, '2025-06-24 01:44:32');
 
 -- --------------------------------------------------------
 
@@ -267,8 +299,8 @@ CREATE TABLE `courses` (
 --
 
 INSERT INTO `courses` (`id`, `title`, `keywords`, `rating`, `total_lessons`, `last_updated`, `by_instructor`, `in_category`, `requirements`, `learnings`, `about_course`, `Content`, `selling_price`, `actual_price`, `course_trailer`, `key_highlights`, `status`, `deleted_at`, `thumbnail_img`, `created_at`, `ending_date`, `meta_title`, `slug`, `meta_keywords`, `order`, `meta_description`, `top_course`) VALUES
-(12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '22', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
-(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '3', NULL, '2025-06-22', '2', 'Music', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"249 downloadable resources\",\"Access on mobile and TV\",\"Certificate of completion\",\"Quizzes and Assignments\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
+(12, 'Et exercitationem ei', 'Consequat Qui moles', '0', NULL, '2025-06-22', '3', 'cat32', '<p>here come requiremens&nbsp;<img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17506013842422.png\" style=\"height:129px; width:250px\" /></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926055794.png\" style=\"height:82px; width:200px\" />&nbsp;<span style=\"color:#c0392b\">and this is very awesome things</span></p>\r\n', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505926335989.png\" style=\"height:286px; width:500px\" /></p>\r\n', '', '277', '900', 'Amet pariatur Proi', '[\"54.5 hours on-demand video\",\"3 articles\",\"Certificate of completion\",\"Lifetime access\",\"Access on mobile and TV\",\"Instructor Q&A Support\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'et_exercitationem_ei.png', '2025-06-22 13:44:10', '2025-06-25 00:00:00', 'Officia ut earum des', 'Inventore rerum illu', 'Cupiditate est rati', 43, 'Impedit occaecat op', NULL),
+(13, 'Ea qui adipisicing q', 'Repudiandae obcaecat', '0', NULL, '2025-06-24', '2', '', '<p><img alt=\"\" src=\"http://localhost/lms_project/LMS_project/uploads/ckeditor/17505963643324.png\" style=\"height:226px; width:400px\" /></p>\r\n', '<p style=\"text-align:justify\">tis ifieufiej lo wfeiwenfw iuoh w</p>\r\n', '<p>i8f ouewh fe</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px\">\r\n	<tbody>\r\n		<tr>\r\n			<td>ucybuscs</td>\r\n			<td>&nbsp;ociusncun</td>\r\n		</tr>\r\n		<tr>\r\n			<td>micjsicisdoniduni</td>\r\n			<td>vtsinkcd</td>\r\n		</tr>\r\n		<tr>\r\n			<td>siucnisuns</td>\r\n			<td>osjd9cusdcnisduhcsiu</td>\r\n		</tr>\r\n	</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>\r\n', '', '453', '751', 'Assumenda est volupt', '[\"54.5 hours on-demand video\",\"3 articles\",\"Access on mobile and TV\",\"249 downloadable resources\",\"Free preview available\",\"Discount offers available\",\"Multilingual subtitles\"]', 'active', NULL, 'phijisne__w_cw.png', '2025-06-22 14:47:22', '2010-02-17 00:00:00', 'Quas voluptatem aut ', 'Nam aut delectus lo', 'Aspernatur doloremqu', 83, 'Non voluptas minus q', NULL);
 
 -- --------------------------------------------------------
 
@@ -375,6 +407,70 @@ CREATE TABLE `role_permissions` (
   `role_id` int(11) NOT NULL,
   `permission_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `site_settings`
+--
+
+CREATE TABLE `site_settings` (
+  `id` int(11) NOT NULL,
+  `setting_key` varchar(255) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  `setting_type` enum('string','integer','boolean','json') DEFAULT 'string',
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `site_settings`
+--
+
+INSERT INTO `site_settings` (`id`, `setting_key`, `setting_value`, `setting_type`, `description`, `created_at`, `updated_at`) VALUES
+(1, 'site_name', 'LMS System', 'string', 'Name of the LMS system', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(2, 'site_description', 'Learning Management System', 'string', 'Description of the LMS system', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(3, 'maintenance_mode', '0', 'boolean', 'Whether the site is in maintenance mode', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(4, 'registration_enabled', '1', 'boolean', 'Whether user registration is enabled', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(5, 'email_verification_required', '1', 'boolean', 'Whether email verification is required for new users', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(6, 'max_file_upload_size', '5242880', 'integer', 'Maximum file upload size in bytes (5MB)', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(7, 'allowed_file_types', 'jpg,jpeg,png,gif,pdf,doc,docx', 'string', 'Comma-separated list of allowed file types', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(8, 'session_timeout', '7200', 'integer', 'Session timeout in seconds', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(9, 'password_min_length', '8', 'integer', 'Minimum password length', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(10, 'password_require_special', '1', 'boolean', 'Whether passwords require special characters', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(11, 'two_factor_required', '0', 'boolean', 'Whether two-factor authentication is required for all users', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(12, 'backup_codes_count', '10', 'integer', 'Number of backup codes to generate', '2025-06-24 00:51:02', '2025-06-24 00:51:02'),
+(13, 'backup_code_length', '8', 'integer', 'Length of backup codes', '2025-06-24 00:51:02', '2025-06-24 00:51:02');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `smtp_settings`
+--
+
+CREATE TABLE `smtp_settings` (
+  `id` int(11) NOT NULL,
+  `smtp_host` varchar(255) NOT NULL,
+  `smtp_port` int(11) NOT NULL DEFAULT 587,
+  `smtp_username` varchar(255) NOT NULL,
+  `smtp_password` varchar(255) NOT NULL,
+  `smtp_encryption` enum('tls','ssl','none') DEFAULT 'tls',
+  `from_email` varchar(255) NOT NULL,
+  `from_name` varchar(255) NOT NULL,
+  `reply_to_email` varchar(255) DEFAULT NULL,
+  `reply_to_name` varchar(255) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `smtp_settings`
+--
+
+INSERT INTO `smtp_settings` (`id`, `smtp_host`, `smtp_port`, `smtp_username`, `smtp_password`, `smtp_encryption`, `from_email`, `from_name`, `reply_to_email`, `reply_to_name`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'smtp.gmail.com', 5871, 'paryag.bansal131@gmail.com', '741741', 'ssl', 'noreply@example.com', 'LMS System', 'othermail@gmail.com', 'someone', 1, '2025-06-24 00:51:02', '2025-06-23 22:18:42');
 
 -- --------------------------------------------------------
 
@@ -607,6 +703,24 @@ INSERT INTO `teacher_experiance` (`id`, `teacher_id`, `position`, `career_break`
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `teacher_reviews`
+--
+
+CREATE TABLE `teacher_reviews` (
+  `id` int(11) NOT NULL,
+  `teacher_id` int(11) NOT NULL,
+  `reviewer_name` varchar(100) NOT NULL,
+  `reviewer_email` varchar(100) DEFAULT NULL,
+  `rating` decimal(2,1) NOT NULL DEFAULT 5.0,
+  `comment` text NOT NULL,
+  `status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `topic`
 --
 
@@ -648,6 +762,30 @@ INSERT INTO `topic` (`id`, `course_id`, `topic_name`, `topic_order`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `two_factor_auth`
+--
+
+CREATE TABLE `two_factor_auth` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `user_type` enum('admin','teacher','student') NOT NULL,
+  `is_enabled` tinyint(1) DEFAULT 0,
+  `backup_codes` text DEFAULT NULL,
+  `last_used` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `two_factor_auth`
+--
+
+INSERT INTO `two_factor_auth` (`id`, `user_id`, `user_type`, `is_enabled`, `backup_codes`, `last_used`, `created_at`, `updated_at`) VALUES
+(1, 7, 'admin', 1, NULL, NULL, '2025-06-24 00:51:02', '2025-06-23 22:21:45');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `user_roles`
 --
 
@@ -666,6 +804,13 @@ CREATE TABLE `user_roles` (
 ALTER TABLE `admin`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indexes for table `backup_codes`
+--
+ALTER TABLE `backup_codes`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_code` (`user_id`,`user_type`,`code`);
 
 --
 -- Indexes for table `blogs`
@@ -743,6 +888,19 @@ ALTER TABLE `role_permissions`
   ADD KEY `permission_id` (`permission_id`);
 
 --
+-- Indexes for table `site_settings`
+--
+ALTER TABLE `site_settings`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `setting_key` (`setting_key`);
+
+--
+-- Indexes for table `smtp_settings`
+--
+ALTER TABLE `smtp_settings`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `students`
 --
 ALTER TABLE `students`
@@ -786,10 +944,24 @@ ALTER TABLE `teacher_experiance`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `teacher_reviews`
+--
+ALTER TABLE `teacher_reviews`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `teacher_id` (`teacher_id`);
+
+--
 -- Indexes for table `topic`
 --
 ALTER TABLE `topic`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `two_factor_auth`
+--
+ALTER TABLE `two_factor_auth`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `user_auth` (`user_id`,`user_type`);
 
 --
 -- Indexes for table `user_roles`
@@ -807,6 +979,12 @@ ALTER TABLE `user_roles`
 --
 ALTER TABLE `admin`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `backup_codes`
+--
+ALTER TABLE `backup_codes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
 
 --
 -- AUTO_INCREMENT for table `blogs`
@@ -869,6 +1047,18 @@ ALTER TABLE `roles`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `site_settings`
+--
+ALTER TABLE `site_settings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `smtp_settings`
+--
+ALTER TABLE `smtp_settings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
@@ -905,10 +1095,22 @@ ALTER TABLE `teacher_experiance`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
+-- AUTO_INCREMENT for table `teacher_reviews`
+--
+ALTER TABLE `teacher_reviews`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `topic`
 --
 ALTER TABLE `topic`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+
+--
+-- AUTO_INCREMENT for table `two_factor_auth`
+--
+ALTER TABLE `two_factor_auth`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
@@ -926,6 +1128,12 @@ ALTER TABLE `comments`
 ALTER TABLE `role_permissions`
   ADD CONSTRAINT `role_permissions_ibfk_1` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `role_permissions_ibfk_2` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `teacher_reviews`
+--
+ALTER TABLE `teacher_reviews`
+  ADD CONSTRAINT `teacher_reviews_ibfk_1` FOREIGN KEY (`teacher_id`) REFERENCES `teachers` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `user_roles`
