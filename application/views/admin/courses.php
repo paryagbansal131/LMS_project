@@ -1,5 +1,20 @@
 <?php
 include "header.php";
+
+$currency_icons = [
+    'USD' => 'ri-money-dollar-circle-line',
+    'INR' => 'ri-money-rupee-circle-line',
+    'EUR' => 'ri-money-euro-circle-line',
+    'GBP' => 'ri-money-pound-circle-line',
+    'JPY' => 'ri-money-yen-circle-line',
+    'AUD' => 'ri-money-dollar-circle-line',
+    'CAD' => 'ri-money-dollar-circle-line',
+    'CNY' => 'ri-money-cny-circle-line',
+    'RUB' => 'ri-money-ruble-circle-line',
+    'ZAR' => 'ri-money-cny-circle-line',
+    'SGD' => 'ri-money-dollar-circle-line',
+    'BRL' => 'ri-money-dollar-circle-line',
+];
 ?>
 <!-- ============================================================== -->
 <!-- Start right Content here -->
@@ -161,11 +176,12 @@ include "header.php";
                                             </small>
                                             <?php if ((float) $course->selling_price > 0): ?>
                                                 <small class="text-muted">
-                                                    <i class="ri-price-tag-3-line me-1"></i>
-                                                    ₹<?= $course->selling_price ?>
+                                                    <?php $currency = $course->currency ?? 'USD'; $icon = $currency_icons[$currency] ?? 'ri-money-dollar-circle-line'; ?>
+                                                    <i class="<?= $icon ?> me-1"></i>
+                                                    <?= $currency ?> <?= $course->selling_price ?>
                                                     <?php if (((float) $course->actual_price) > ((float) $course->selling_price)): ?>
                                                         <span class="text-decoration-line-through text-muted ms-1">
-                                                            ₹<?= number_format((float) $course->actual_price) ?>
+                                                            <?= $currency ?> <?= number_format((float) $course->actual_price) ?>
                                                         </span>
                                                     <?php endif; ?>
                                                 </small>

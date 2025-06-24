@@ -252,6 +252,33 @@ include "header.php";
                                             </div>
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="mb-3">
+                                                    <label class="form-label" for="currency-select">Currency</label>
+                                                    <select class="form-select" id="currency-select" name="currency" required>
+                                                        <?php
+                                                        $currencies = [
+                                                            'USD' => 'US Dollar',
+                                                            'INR' => 'Indian Rupee',
+                                                            'EUR' => 'Euro',
+                                                            'GBP' => 'British Pound',
+                                                            'JPY' => 'Japanese Yen',
+                                                            'AUD' => 'Australian Dollar',
+                                                            'CAD' => 'Canadian Dollar',
+                                                            'CNY' => 'Chinese Yuan',
+                                                            'RUB' => 'Russian Ruble',
+                                                            'ZAR' => 'South African Rand',
+                                                            'SGD' => 'Singapore Dollar',
+                                                            'BRL' => 'Brazilian Real',
+                                                        ];
+                                                        foreach ($currencies as $code => $label):
+                                                            $selected = ($course->currency ?? 'USD') === $code ? 'selected' : '';
+                                                            echo "<option value='$code' $selected>$code - $label</option>";
+                                                        endforeach;
+                                                        ?>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 col-sm-6">
+                                                <div class="mb-3">
                                                     <label class="form-label" for="ending-date-input">Ending
                                                         Date</label>
                                                     <input type="date" class="form-control" id="ending-date-input"

@@ -129,6 +129,7 @@ class CourseController extends CI_Controller
                 'meta_keywords' => $this->input->post('meta_keywords'),
                 'order' => $this->input->post('order'),
                 'meta_description' => $this->input->post('meta_description'),
+                'currency' => $this->input->post('currency'),
             );
 
             $result = $this->CourseModel->insert_course($data);
@@ -372,6 +373,7 @@ class CourseController extends CI_Controller
                 'meta_keywords' => $this->input->post('meta_keywords'),
                 'order' => $this->input->post('order'),
                 'meta_description' => $this->input->post('meta_description'),
+                'currency' => $this->input->post('currency'),
             );
 
             // Update the course

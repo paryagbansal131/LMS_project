@@ -86,8 +86,8 @@
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="mb-3">
-                                                    <strong>Selling Price:</strong> <?= htmlspecialchars($course_data->selling_price) ?><br>
-                                                    <strong>Actual Price:</strong> <?= htmlspecialchars($course_data->actual_price) ?><br>
+                                                    <strong>Selling Price:</strong> <i class="<?= $icon ?> me-1"></i> <?= $currency ?> <?= htmlspecialchars($course_data->selling_price) ?><br>
+                                                    <strong>Actual Price:</strong> <i class="<?= $icon ?> me-1"></i> <?= $currency ?> <?= htmlspecialchars($course_data->actual_price) ?><br>
                                                     <strong>Reference Video Link:</strong> <?= htmlspecialchars($course_data->course_trailer) ?><br>
                                                 </div>
                                             </div>

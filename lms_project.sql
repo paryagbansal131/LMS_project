@@ -294,6 +294,7 @@ CREATE TABLE `courses` (
   `top_course` varchar(150) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+
 --
 -- Dumping data for table `courses`
 --
@@ -846,6 +847,8 @@ ALTER TABLE `comments`
 ALTER TABLE `courses`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
+
+ALTER TABLE `courses` ADD COLUMN `currency` VARCHAR(10) DEFAULT 'USD' AFTER `actual_price`;
 
 --
 -- Indexes for table `documents`

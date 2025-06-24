@@ -159,13 +159,29 @@ include "header.php";
                                                                 <?php
                                                                 $selling_price = !empty($course_data->selling_price) ? floatval($course_data->selling_price) : 0;
                                                                 $actual_price = !empty($course_data->actual_price) ? floatval($course_data->actual_price) : 0;
+                                                                $currency = $course_data->currency ?? 'USD';
+                                                                $currency_icons = [
+                                                                    'USD' => 'ri-money-dollar-circle-line',
+                                                                    'INR' => 'ri-money-rupee-circle-line',
+                                                                    'EUR' => 'ri-money-euro-circle-line',
+                                                                    'GBP' => 'ri-money-pound-circle-line',
+                                                                    'JPY' => 'ri-money-yen-circle-line',
+                                                                    'AUD' => 'ri-money-dollar-circle-line',
+                                                                    'CAD' => 'ri-money-dollar-circle-line',
+                                                                    'CNY' => 'ri-money-cny-circle-line',
+                                                                    'RUB' => 'ri-money-ruble-circle-line',
+                                                                    'ZAR' => 'ri-money-cny-circle-line',
+                                                                    'SGD' => 'ri-money-dollar-circle-line',
+                                                                    'BRL' => 'ri-money-dollar-circle-line',
+                                                                ];
+                                                                $icon = $currency_icons[$currency] ?? 'ri-money-dollar-circle-line';
                                                                 ?>
                                                                 <?php if ($selling_price > 0): ?>
-                                                                    $<?= number_format($selling_price, 2) ?>
+                                                                    <i class="<?= $icon ?> me-1"></i> <?= $currency ?> <?= number_format($selling_price, 2) ?>
                                                                     <?php if ($actual_price > 0 && $actual_price != $selling_price): ?>
                                                                         <small
                                                                             class="text-muted text-decoration-line-through ms-1">
-                                                                            $<?= number_format($actual_price, 2) ?>
+                                                                            <?= $currency ?> <?= number_format($actual_price, 2) ?>
                                                                         </small>
                                                                     <?php endif; ?>
                                                                 <?php else: ?>

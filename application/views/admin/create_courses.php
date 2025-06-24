@@ -184,8 +184,26 @@
                                         data-choices-limit="Required Limit" placeholder="Enter your cost" type="text"
                                         value="RS 1339" />
                                 </div>
+                                <div class="mt-2">
+                                    <label for="currency-select" class="form-label">Currency</label>
+                                    <select class="form-select" id="currency-select" name="currency" required>
+                                        <option value="USD" data-icon="ri-money-dollar-circle-line">USD - US Dollar</option>
+                                        <option value="INR" data-icon="ri-money-rupee-circle-line">INR - Indian Rupee</option>
+                                        <option value="EUR" data-icon="ri-money-euro-circle-line">EUR - Euro</option>
+                                        <option value="GBP" data-icon="ri-money-pound-circle-line">GBP - British Pound</option>
+                                        <option value="JPY" data-icon="ri-money-yen-circle-line">JPY - Japanese Yen</option>
+                                        <option value="AUD" data-icon="ri-money-dollar-circle-line">AUD - Australian Dollar</option>
+                                        <option value="CAD" data-icon="ri-money-dollar-circle-line">CAD - Canadian Dollar</option>
+                                        <option value="CNY" data-icon="ri-money-cny-circle-line">CNY - Chinese Yuan</option>
+                                        <option value="RUB" data-icon="ri-money-ruble-circle-line">RUB - Russian Ruble</option>
+                                        <option value="ZAR" data-icon="ri-money-cny-circle-line">ZAR - South African Rand</option>
+                                        <option value="SGD" data-icon="ri-money-dollar-circle-line">SGD - Singapore Dollar</option>
+                                        <option value="BRL" data-icon="ri-money-dollar-circle-line">BRL - Brazilian Real</option>
+                                    </select>
+                                </div>
                             </div>
                             <!-- end card body -->
+                             
                         </div>
                         <div class="card">
                             <div class="card-header">
