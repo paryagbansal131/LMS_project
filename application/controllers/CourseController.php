@@ -153,6 +153,21 @@ class CourseController extends CI_Controller
         $this->load->view('admin/create_courses', $data);
     }
 
+    public function get_categories_ajax()
+{
+    $this->load->model('Category_model');
+    $categories = $this->CategoryModel->getAllCategories();
+
+    // Return only category_name field
+    $result = [];
+    foreach ($categories as $cat) {
+        $result[] = ['category_name' => $cat->category_name];
+    }
+
+    echo json_encode($result);
+}
+
+
     // READ - Only show active courses
     public function list()
     {
@@ -387,7 +402,6 @@ class CourseController extends CI_Controller
                 $this->load->view('edit_courses_admin', $data);
             }
         } else {
-            // Just loading the edit form - no POST data
             $this->load->view('admin/course_edit', $data);
         }
     }

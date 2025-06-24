@@ -52,20 +52,7 @@
                                     <input type="text" class="form-control" name="keywords" id="keyword"
                                         placeholder="JQuery | HTML | AJAX | JavaScript | CSS" required>
                                 </div>
-                                
-                                <!-- <div class="mb-2 mt-1">
-                                    <label for="course_rating" class="form-label">Rating</label>
-                                    <input type="hidden" name="course_rating" id="course_rating" />
-                                    <div dir="ltr" class="h-25 border border-2 border-opacity-10">
-                                        <div id="rater-onhover" class="align-middle "></div>
-                                        <span class="ratingnum badge bg-info align-middle ms-2"></span>
-                                    </div>
-                                </div> -->
-                                <!-- <div>
-                                <label for="total_lessons" class="form-label">Total Lessons</label>
-                                <input type="password" class="form-control" name="total_lessons" id="total_lessons"
-                                    placeholder="11 lessons">
-                            </div> -->
+
                                 <div class="mb-3 mt-3">
                                     <label class="form-label" for="Course-thumbnail-img">Thumbnail Image</label>
                                     <input class="form-control" id="Course-thumbnail-img" type="file"
@@ -76,21 +63,22 @@
                                 <!-- What You'll Learn -->
                                 <div class="mb-3">
                                     <label class="form-label" for="what_youll_learn">What you'll learn</label>
-                                    <textarea name="what_youll_learn" id="what_youll_learn" class="ckeditor" required> </textarea>
+                                    <textarea name="what_youll_learn" id="what_youll_learn" class="ckeditor"
+                                        required> </textarea>
                                 </div>
 
                                 <!-- About this Course -->
                                 <div class="mb-3">
                                     <label class="form-label" for="about_course">About this Course</label>
                                     <textarea name="about_course" id="about_course" class="ckeditor" required>
-                                        
+
                                     </textarea>
                                 </div>
                                 <!-- Requirements this Course -->
                                 <div class="mb-3">
                                     <label class="form-label" for="requirements">Requirements</label>
                                     <textarea name="requirements" id="requirements" class="ckeditor" required>
-                                        
+
                                     </textarea>
                                 </div>
 
@@ -116,8 +104,8 @@
                                 </div>
                                 <div class="mb-3">
                                     <label for="meta_description" class="form-label">Meta Description</label>
-                                    <textarea class="form-control" id="meta_description" name="meta_description" rows="2"
-                                        placeholder="Enter Meta Description"></textarea>
+                                    <textarea class="form-control" id="meta_description" name="meta_description"
+                                        rows="2" placeholder="Enter Meta Description"></textarea>
                                 </div>
 
                                 <div class="row">
@@ -153,9 +141,8 @@
                                         <div>
                                             <label for="datepicker-deadline-input" class="form-label">Ending
                                                 Date</label>
-                                            <input type="date" class="form-control" id="datepicker-deadline-input" required
-                                                name="ending_date" placeholder=""
-                                                data-provider="flatpickr">
+                                            <input type="date" class="form-control" id="datepicker-deadline-input"
+                                                required name="ending_date" placeholder="" data-provider="flatpickr">
                                         </div>
                                     </div>
                                 </div>
@@ -174,8 +161,8 @@
                                 <div>
                                     <label for="choices-text-input" class="form-label">Selling</label>
                                     <input class="form-control" id="choices-text-input" name="selling_price" required
-                                        data-choices-limit="Required Limit" placeholder="Enter the selling price" type="text"
-                                        value="RS 2500" />
+                                        data-choices-limit="Required Limit" placeholder="Enter the selling price"
+                                        type="text" value="RS 2500" />
                                 </div>
 
                                 <div class="mt-2">
@@ -187,23 +174,34 @@
                                 <div class="mt-2">
                                     <label for="currency-select" class="form-label">Currency</label>
                                     <select class="form-select" id="currency-select" name="currency" required>
-                                        <option value="USD" data-icon="ri-money-dollar-circle-line">USD - US Dollar</option>
-                                        <option value="INR" data-icon="ri-money-rupee-circle-line">INR - Indian Rupee</option>
+                                        <option value="USD" data-icon="ri-money-dollar-circle-line">USD - US Dollar
+                                        </option>
+                                        <option value="INR" data-icon="ri-money-rupee-circle-line">INR - Indian Rupee
+                                        </option>
                                         <option value="EUR" data-icon="ri-money-euro-circle-line">EUR - Euro</option>
-                                        <option value="GBP" data-icon="ri-money-pound-circle-line">GBP - British Pound</option>
-                                        <option value="JPY" data-icon="ri-money-yen-circle-line">JPY - Japanese Yen</option>
-                                        <option value="AUD" data-icon="ri-money-dollar-circle-line">AUD - Australian Dollar</option>
-                                        <option value="CAD" data-icon="ri-money-dollar-circle-line">CAD - Canadian Dollar</option>
-                                        <option value="CNY" data-icon="ri-money-cny-circle-line">CNY - Chinese Yuan</option>
-                                        <option value="RUB" data-icon="ri-money-ruble-circle-line">RUB - Russian Ruble</option>
-                                        <option value="ZAR" data-icon="ri-money-cny-circle-line">ZAR - South African Rand</option>
-                                        <option value="SGD" data-icon="ri-money-dollar-circle-line">SGD - Singapore Dollar</option>
-                                        <option value="BRL" data-icon="ri-money-dollar-circle-line">BRL - Brazilian Real</option>
+                                        <option value="GBP" data-icon="ri-money-pound-circle-line">GBP - British Pound
+                                        </option>
+                                        <option value="JPY" data-icon="ri-money-yen-circle-line">JPY - Japanese Yen
+                                        </option>
+                                        <option value="AUD" data-icon="ri-money-dollar-circle-line">AUD - Australian
+                                            Dollar</option>
+                                        <option value="CAD" data-icon="ri-money-dollar-circle-line">CAD - Canadian
+                                            Dollar</option>
+                                        <option value="CNY" data-icon="ri-money-cny-circle-line">CNY - Chinese Yuan
+                                        </option>
+                                        <option value="RUB" data-icon="ri-money-ruble-circle-line">RUB - Russian Ruble
+                                        </option>
+                                        <option value="ZAR" data-icon="ri-money-cny-circle-line">ZAR - South African
+                                            Rand</option>
+                                        <option value="SGD" data-icon="ri-money-dollar-circle-line">SGD - Singapore
+                                            Dollar</option>
+                                        <option value="BRL" data-icon="ri-money-dollar-circle-line">BRL - Brazilian Real
+                                        </option>
                                     </select>
                                 </div>
                             </div>
                             <!-- end card body -->
-                             
+
                         </div>
                         <div class="card">
                             <div class="card-header">
@@ -211,14 +209,14 @@
                             </div>
                             <div class="card-body">
                                 <div class="mb-3">
-                                <p class="text-muted mb-2">
-                                    <a href="<?= base_url() ?>create_category" target="_blank"
-                                        class="float-end text-decoration-underline">Add New</a>
-                                    Select course category
-                                </p>
+                                    <p class="text-muted mb-2">
+                                        <a href="<?= base_url() ?>create_category" target="_blank"
+                                            class="float-end text-decoration-underline">Add New</a>
+                                        Select course category
+                                    </p>
                                     <label for="choices-categories-input" class="form-label">Categories</label>
-                                    <select class="form-select" name="category" data-choices data-choices-search-false required
-                                        id="choices-categories-input">
+                                    <select class="form-select" name="category" data-choices data-choices-search-false
+                                        required id="choices-categories-input">
                                         <?php if (!empty($all_categories)): ?>
                                             <?php foreach ($all_categories as $cat): ?>
                                                 <option value="<?= $cat->category_name ?>" <?= ($cat == $cat->category_name) ? 'selected' : '' ?>>
@@ -226,11 +224,9 @@
                                                 </option>
                                             <?php endforeach; ?>
                                         <?php endif; ?>
-                                        
+
                                     </select>
-
                                 </div>
-
                                 <div class="mb-3">
                                     <label class="form-label">Key Features</label>
 
@@ -545,21 +541,21 @@
     <script>
 
         CKEDITOR.replace('about_course', {
-            filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
+            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
             filebrowserUploadMethod: 'form'
         });
 
-         CKEDITOR.replace('what_youll_learn', {
-            filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
+        CKEDITOR.replace('what_youll_learn', {
+            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
             filebrowserUploadMethod: 'form'
         });
-         CKEDITOR.replace('requirements', {
-            filebrowserUploadUrl: "<?=base_url()?>ckeditor/file-upload",
+        CKEDITOR.replace('requirements', {
+            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
             filebrowserUploadMethod: 'form'
         });
 
         // Listen for message from add category window
-        window.addEventListener('message', function(event) {
+      /*  window.addEventListener('message', function (event) {
             if (event.data && event.data.category) {
                 // AJAX to reload categories
                 fetch('<?= base_url('CourseController/get_categories_ajax') ?>')
@@ -568,7 +564,7 @@
                         var select = document.getElementById('choices-categories-input');
                         if (!select) return;
                         select.innerHTML = '<option value="">Select Category</option>';
-                        data.forEach(function(cat) {
+                        data.forEach(function (cat) {
                             var selected = (cat.category_name === event.data.category) ? 'selected' : '';
                             select.innerHTML += `<option value="${cat.category_name}" ${selected}>${cat.category_name}</option>`;
                         });
@@ -576,6 +572,35 @@
                         select.dispatchEvent(new Event('change'));
                     });
             }
-        });
+        }); */
+document.addEventListener('DOMContentLoaded', function () {
+    const selectElement = document.getElementById('category-select');
+    const categoryChoices = new Choices(selectElement, {
+        searchEnabled: false,
+        shouldSort: false
+    });
 
-    </script>
+    // Auto-fetch and update categories on page load (or trigger elsewhere if needed)
+    fetch('<?= base_url('CourseController/get_categories_ajax') ?>')
+        .then(response => response.json())
+        .then(data => {
+            categoryChoices.clearChoices(); // Clear existing options
+
+            // Add default option
+            categoryChoices.setChoices([
+                { value: '', label: 'Select Category', selected: false, disabled: false }
+            ], 'value', 'label', false);
+
+            // Add fetched categories
+            data.forEach(cat => {
+                categoryChoices.setChoices([{
+                    value: cat.category_name,
+                    label: cat.category_name
+                }], 'value', 'label', false);
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching categories:', error);
+        });
+});
+</script>

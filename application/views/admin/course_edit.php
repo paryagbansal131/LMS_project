@@ -74,7 +74,7 @@ include "header.php";
                                     <label>About Course</label>
                                     <div id="ckeditor-classic">
                                         <textarea name="about_course" class="form-control" rows="6"
-                                            placeholder="Enter course description"> <?php echo htmlspecialchars($course->about_course ?? ''); ?>
+                                            placeholder="Enter course description"> <?= $course->about_course  ?>
                                         </textarea>
                                     </div>
                                 </div>
@@ -86,7 +86,7 @@ include "header.php";
                                                 Learn</label>
                                             <textarea class="form-control" id="what-youll-learn-input"
                                                 name="what_youll_learn" rows="4"
-                                                placeholder="Enter what students will learn from this course"> <?php echo htmlspecialchars($course->learnings ?? ''); ?>
+                                                placeholder="Enter what students will learn from this course"> <?=$course->learnings  ?>
                                             </textarea>
                                         </div>
                                     </div>
@@ -362,13 +362,14 @@ include "header.php";
                                     <option value="">Select Category</option>
                                     <?php if (!empty($categories)): ?>
                                         <?php foreach ($categories as $cat): ?>
-                                            <option value="<?= htmlspecialchars($cat->category_name) ?>"
+                                            <option value="<?= $cat->category_name ?>"
                                                 <?= ($course->in_category == $cat->category_name) ? 'selected' : '' ?>>
-                                                <?= htmlspecialchars($cat->category_name) ?>
+                                                <?= $cat->category_name ?>
                                             </option>
                                         <?php endforeach; ?>
                                     <?php endif; ?>
                                 </select>
+                               
                             </div>
                             <!-- end card body -->
                         </div>
@@ -419,9 +420,9 @@ include "header.php";
                                     <div class="form-check mb-2">
                                         <input type="checkbox" class="form-check-input"
                                             id="feature_<?= $i ?>" name="key_features[]"
-                                            value="<?= htmlspecialchars($feature) ?>" <?= $is_checked ?>>
+                                            value="<?= $feature ?>" <?= $is_checked ?>>
                                         <label class="form-check-label" for="feature_<?= $i ?>">
-                                            <i class="<?= $icon ?>"></i> <?= htmlspecialchars($feature) ?>
+                                            <i class="<?= $icon ?>"></i> <?= $feature ?>
                                         </label>
                                     </div>
                                 <?php endforeach; ?>
@@ -459,8 +460,8 @@ include "header.php";
                                                 <td class="text-muted">Current Status:</td>
                                                 <td>
                                                     <span
-                                                        class="badge bg-<?php echo ($course->status == 'active') ? 'success' : (($course->status == 'draft') ? 'warning' : 'danger'); ?>">
-                                                        <?php echo ucfirst($course->status ?? 'active'); ?>
+                                                        class="badge bg-<?=$course->status == 'active' ? 'success' : (($course->status == 'draft') ? 'warning' : 'danger'); ?>">
+                                                        <?=$course->status ; ?>
                                                     </span>
                                                 </td>
                                             </tr>
@@ -501,17 +502,17 @@ include "header.php";
             filebrowserUploadMethod: 'form'
         });
 
-        // Listen for message from add category window
-        window.addEventListener('message', function(event) {
+       // Auto-fetch and update categories on page load (or trigger elsewhere if needed)
+    window.addEventListener('message', function (event) {
             if (event.data && event.data.category) {
                 // AJAX to reload categories
                 fetch('<?= base_url('CourseController/get_categories_ajax') ?>')
                     .then(response => response.json())
                     .then(data => {
-                        var select = document.getElementById('category-select');
+                        var select = document.getElementById('choices-categories-input');
                         if (!select) return;
                         select.innerHTML = '<option value="">Select Category</option>';
-                        data.forEach(function(cat) {
+                        data.forEach(function (cat) {
                             var selected = (cat.category_name === event.data.category) ? 'selected' : '';
                             select.innerHTML += `<option value="${cat.category_name}" ${selected}>${cat.category_name}</option>`;
                         });
