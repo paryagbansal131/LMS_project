@@ -1280,8 +1280,8 @@ class AdminController extends CI_Controller
         $this->load->view('admin/student_overview_admin', $data);
     }
 
-    public function upload_document()
-    {
+   
+
     public function upload_document()
     {
         $teacher_id = $this->input->post('teacher_id');
@@ -1339,8 +1339,7 @@ class AdminController extends CI_Controller
         redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
     }
 
-    public function delete_document($id, $teacher_id)
-    {
+    
     public function delete_document($id, $teacher_id)
     {
         $doc = $this->DocumentModel->get_document($id);
@@ -1593,24 +1592,21 @@ class AdminController extends CI_Controller
     }
 
     // ==================== TEACHER REVIEW APPROVAL ====================
-    public function teacher_review_approvals()
-    {
+ 
     public function teacher_review_approvals()
     {
         $data = $this->data;
         $data['pending_reviews'] = $this->TeacherModel->getPendingReviews();
         $this->load->view('admin/teacher_review_approvals', $data);
     }
-    public function approve_teacher_review($review_id)
-    {
+  
     public function approve_teacher_review($review_id)
     {
         $this->TeacherModel->approveReview($review_id);
         $this->session->set_flashdata('success', 'Review approved successfully.');
         redirect('AdminController/teacher_review_approvals');
     }
-    public function reject_teacher_review($review_id)
-    {
+   
     public function reject_teacher_review($review_id)
     {
         $this->TeacherModel->rejectReview($review_id);
