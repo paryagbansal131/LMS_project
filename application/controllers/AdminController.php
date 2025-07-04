@@ -152,12 +152,15 @@ class AdminController extends CI_Controller
     {
         $data = $this->data;
 
+
         // Get 2FA status for current admin
         $two_factor_status = $this->SiteSettingsModel->isTwoFactorEnabled($this->user_id, 'admin');
         $data['two_factor_enabled'] = $two_factor_status;
 
+
         // Get SMTP settings
         $data['smtp_settings'] = $this->SiteSettingsModel->getSmtpSettings();
+
 
         $this->load->view('admin/site_settings', $data);
     }
@@ -190,6 +193,9 @@ class AdminController extends CI_Controller
         $page = $this->input->get('page') ? (int) $this->input->get('page') : 1;
         if ($page < 1)
             $page = 1;
+        $page = $this->input->get('page') ? (int) $this->input->get('page') : 1;
+        if ($page < 1)
+            $page = 1;
         $offset = ($page - 1) * $limit;
 
         // Get filters from GET
@@ -215,6 +221,7 @@ class AdminController extends CI_Controller
         $data = $this->data;
         $data['current_page'] = $page;
         $data['total_pages'] = $total_pages;
+        $data['teachers'] = $teachers;
         $data['teachers'] = $teachers;
         $data['total_teachers'] = $total_teachers;
         $data['all_skills'] = $this->SkillModel->get_unique_skills();
@@ -243,7 +250,9 @@ class AdminController extends CI_Controller
         $experience_count = $this->ExperienceModel->get_experience_count($teacher->teacher_id);
         $skills_count = $this->SkillModel->get_skills_count($teacher->teacher_id);
 
+
         $data['profile_completion'] = $this->calculate_profile_completion($teacher, $qualification_count, $experience_count, $skills_count);
+
 
         $data['teacher'] = $teacher;
         $data['active_tab'] = $this->input->get('tab') ?? '';
@@ -284,6 +293,7 @@ class AdminController extends CI_Controller
                 $filled++;
             }
         }
+        $total_fields = count($fields) + 3;
         $total_fields = count($fields) + 3;
 
         if ($qualification_count > 0)
@@ -1152,6 +1162,7 @@ class AdminController extends CI_Controller
         if (($success_count > 0) == $skill_count) {
             $this->session->set_flashdata('success', $success_count . ' skill(s) added successfully!');
             redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
+            redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
         } else {
             $this->session->set_flashdata('error', 'Failed to add skill!');
             $data['title'] = 'Add New Skill';
@@ -1204,6 +1215,7 @@ class AdminController extends CI_Controller
             } else {
                 $this->session->set_flashdata('error', 'Failed to create qualification');
                 redirect('AdminController/instructor_overwiew/' . $teacher->id);
+                redirect('AdminController/instructor_overwiew/' . $teacher->id);
             }
         }
     }
@@ -1233,6 +1245,9 @@ class AdminController extends CI_Controller
     {
         $this->load->model('StudentModel');
         $limit = 12;
+        $page = $this->input->get('page') ? (int) $this->input->get('page') : 1;
+        if ($page < 1)
+            $page = 1;
         $page = $this->input->get('page') ? (int) $this->input->get('page') : 1;
         if ($page < 1)
             $page = 1;
@@ -1267,6 +1282,8 @@ class AdminController extends CI_Controller
 
     public function upload_document()
     {
+    public function upload_document()
+    {
         $teacher_id = $this->input->post('teacher_id');
         $table_teacher_id = $this->input->post('table_teacher_id');
         $document_name = $this->input->post('document_name');
@@ -1276,7 +1293,10 @@ class AdminController extends CI_Controller
         $file_path = null;
 
 
+
         if (!empty($_FILES['document_file']['name'])) {
+
+            $config['upload_path'] = "./uploads/docments";
 
             $config['upload_path'] = "./uploads/docments";
             $config['allowed_types'] = 'pdf|jpg|jpeg|png|doc|docx|svg|webp|gif|bmp|tiff|txt|xls|xlsx|ppt|pptx';
@@ -1284,7 +1304,12 @@ class AdminController extends CI_Controller
             $config['file_name'] = 'doc_' . $teacher_id . '_' . time();
             $config['encrypt_name'] = FALSE;
 
+            $config['max_size'] = 9216; // 9 MB
+            $config['file_name'] = 'doc_' . $teacher_id . '_' . time();
+            $config['encrypt_name'] = FALSE;
+
             $this->load->library('upload', $config);
+
 
             if ($this->upload->do_upload('document_file')) {
                 $upload_data = $this->upload->data();
@@ -1299,6 +1324,7 @@ class AdminController extends CI_Controller
         }
 
 
+
         $data = [
             'teacher_id' => $teacher_id,
             'document_name' => $document_name,
@@ -1310,8 +1336,11 @@ class AdminController extends CI_Controller
         $this->DocumentModel->insert_document($data);
         $this->session->set_flashdata('success', 'Document uploaded successfully!');
         redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
+        redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
     }
 
+    public function delete_document($id, $teacher_id)
+    {
     public function delete_document($id, $teacher_id)
     {
         $doc = $this->DocumentModel->get_document($id);
@@ -1320,6 +1349,7 @@ class AdminController extends CI_Controller
         }
         $this->DocumentModel->delete_document($id);
         $this->session->set_flashdata('success', 'Document deleted successfully!');
+        redirect('AdminController/instructor_overwiew/' . $teacher_id);
         redirect('AdminController/instructor_overwiew/' . $teacher_id);
     }
 
@@ -1411,8 +1441,10 @@ class AdminController extends CI_Controller
         $data = $this->data;
         $data['smtp_settings'] = $this->SiteSettingsModel->getSmtpSettings();
 
+
         $this->load->view('admin/smtp_settings', $data);
     }
+
 
 
     public function update_smtp_settings()
@@ -1434,12 +1466,14 @@ class AdminController extends CI_Controller
 
             $result = $this->SiteSettingsModel->updateSmtpSettings($smtp_data);
 
+
             if ($result) {
                 $this->session->set_flashdata('success', 'SMTP settings updated successfully!');
             } else {
                 $this->session->set_flashdata('error', 'Failed to update SMTP settings.');
             }
         }
+
 
         redirect('AdminController/smtp_settings');
     }
@@ -1462,12 +1496,14 @@ class AdminController extends CI_Controller
 
             $result = $this->SiteSettingsModel->testSmtpConnection($smtp_data);
 
+
             if ($result) {
                 $this->session->set_flashdata('success', 'SMTP connection test successful!');
             } else {
                 $this->session->set_flashdata('error', 'SMTP connection test failed. Please check your settings.');
             }
         }
+
 
         redirect('AdminController/smtp_settings');
     }
@@ -1479,11 +1515,13 @@ class AdminController extends CI_Controller
     {
         $result = $this->SiteSettingsModel->enableTwoFactorAuth($this->user_id, 'admin', '', '');
 
+
         if ($result) {
             $this->session->set_flashdata('success', 'Two-factor authentication enabled successfully!');
         } else {
             $this->session->set_flashdata('error', 'Failed to enable two-factor authentication.');
         }
+
 
         redirect('AdminController/site_settings');
     }
@@ -1495,11 +1533,13 @@ class AdminController extends CI_Controller
     {
         $result = $this->SiteSettingsModel->disableTwoFactorAuth($this->user_id, 'admin');
 
+
         if ($result) {
             $this->session->set_flashdata('success', 'Two-factor authentication disabled successfully!');
         } else {
             $this->session->set_flashdata('error', 'Failed to disable two-factor authentication.');
         }
+
 
         redirect('AdminController/site_settings');
     }
@@ -1515,11 +1555,14 @@ class AdminController extends CI_Controller
             redirect('AdminController/site_settings');
         }
 
+
         // Generate backup codes
         $backup_codes = $this->SiteSettingsModel->generateBackupCodes($this->user_id, 'admin', 10, 8);
 
+
         $data = $this->data;
         $data['backup_codes'] = $backup_codes;
+
 
         $this->load->view('admin/backup_codes', $data);
     }
@@ -1532,6 +1575,7 @@ class AdminController extends CI_Controller
         if ($this->input->is_ajax_request()) {
             $code = $this->input->post('code');
             $result = $this->SiteSettingsModel->verifyTwoFactorCode($this->user_id, 'admin', $code);
+
 
             echo json_encode(['success' => $result]);
         }
@@ -1551,16 +1595,22 @@ class AdminController extends CI_Controller
     // ==================== TEACHER REVIEW APPROVAL ====================
     public function teacher_review_approvals()
     {
+    public function teacher_review_approvals()
+    {
         $data = $this->data;
         $data['pending_reviews'] = $this->TeacherModel->getPendingReviews();
         $this->load->view('admin/teacher_review_approvals', $data);
     }
     public function approve_teacher_review($review_id)
     {
+    public function approve_teacher_review($review_id)
+    {
         $this->TeacherModel->approveReview($review_id);
         $this->session->set_flashdata('success', 'Review approved successfully.');
         redirect('AdminController/teacher_review_approvals');
     }
+    public function reject_teacher_review($review_id)
+    {
     public function reject_teacher_review($review_id)
     {
         $this->TeacherModel->rejectReview($review_id);
@@ -1581,6 +1631,9 @@ class AdminController extends CI_Controller
             $this->session->set_flashdata('error', 'Teacher not found.');
             redirect('AdminController/view_teachers');
         }
+        $teacher_skills = array_map(function ($s) {
+            return $s->skill;
+        }, $this->SkillModel->get_skills_by_teacher($teacher->teacher_id));
         $teacher_skills = array_map(function ($s) {
             return $s->skill;
         }, $this->SkillModel->get_skills_by_teacher($teacher->teacher_id));
