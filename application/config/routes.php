@@ -1,54 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-/*
-| -------------------------------------------------------------------------
-| URI ROUTING
-| -------------------------------------------------------------------------
-| This file lets you re-map URI requests to specific controller functions.
-|
-| Typically there is a one-to-one relationship between a URL string
-| and its corresponding controller class/method. The segments in a
-| URL normally follow this pattern:
-|
-|	example.com/class/method/id/
-|
-| In some instances, however, you may want to remap this relationship
-| so that a different class/function is called than the one
-| corresponding to the URL.
-|
-| Please see the user guide for complete details:
-|
-|	https://codeigniter.com/userguide3/general/routing.html
-|
-| -------------------------------------------------------------------------
-| RESERVED ROUTES
-| -------------------------------------------------------------------------
-|
-| There are three reserved routes:
-|
-|	$route['default_controller'] = 'welcome';
-|
-| This route indicates which controller class should be loaded if the
-| URI contains no data. In the above example, the "welcome" class
-| would be loaded.
-|
-|	$route['404_override'] = 'errors/page_missing';
-|
-| This route will tell the Router which controller/method to use if those
-| provided in the URL cannot be matched to a valid route.
-|
-|	$route['translate_uri_dashes'] = FALSE;
-|
-| This is not exactly a route, but allows you to automatically route
-| controller and method names that contain dashes. '-' isn't a valid
-| class or method name character, so it requires translation.
-| When you set this option to TRUE, it will replace ALL dashes in the
-| controller and method URI segments.
-|
-| Examples:	my-controller/index	-> my_controller/index
-|		my-controller/my-method	-> my_controller/my_method
-*/
+
 $route['default_controller'] = 'AdminController';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
@@ -73,26 +26,42 @@ $route['Student_auth'] = 'Student_authController/index';
 // Super Admin Routes
 $route['super_admin'] = 'Super_adminController/index';
 $route['super_admin_dashboard'] = 'Super_adminController/index';
-$route['courses_super_admin'] = 'Super_adminController/courses';
+// $route['courses_super_admin'] = 'Super_adminController/courses';
 $route['users_instructor_super_admin'] = 'Super_adminController/users_teacher';
 $route['users_student_super_admin'] = 'Super_adminController/users_students';
 $route['profile_manage_super_admin'] = 'Super_adminController/profile_manage_super_admin';
-$route['report_analytics_super_admin'] = 'Super_adminController/analytics';
-$route['live_classes_super_admin'] = 'Super_adminController/live_classes';
+// $route['report_analytics_super_admin'] = 'Super_adminController/analytics';
+// $route['live_classes_super_admin'] = 'Super_adminController/live_classes';
 $route['manage_admin'] = 'Super_adminController/Manage_admins';
 $route['password_reset_super_admin'] = 'Super_adminController/password_reset';
-$route['message_super_admin'] = 'Super_adminController/password_reset';
+// $route['message_super_admin'] = 'Super_adminController/password_reset';
 $route['pass_reset_super_admin'] = 'Super_adminController/password_reset';
-$route['password_reset_super_admin'] = 'Super_adminController/password_reset';
-$route['create_courses_super_admin'] = 'Super_adminController/create_courses';
-$route['edit_courses_super_admin'] = 'Super_adminController/edit_courses';
+// $route['password_reset_super_admin'] = 'Super_adminController/password_reset';
+// $route['create_courses_super_admin'] = 'Super_adminController/create_courses';
+// $route['edit_courses_super_admin'] = 'Super_adminController/edit_courses';
 $route['site_settings_super_admin'] = 'Super_adminController/site_settings';
-$route['course_overview_super_admin'] = 'Super_adminController/course_overview';
-$route['course_checkout_super_admin'] = 'Super_adminController/course_checkout_payments';
+// $route['course_overview_super_admin'] = 'Super_adminController/course_overview';
+// $route['course_checkout_super_admin'] = 'Super_adminController/course_checkout_payments';
 $route['permissions_super_admin'] = 'Super_adminController/permissions';
 $route['permissions_successful_super_admin'] = 'Super_adminController/permissions_successful';
 $route['message_super_admin'] = 'Super_adminController/message';
 $route['earnings_super_admin'] = 'Super_adminController/earnings';
+// roles and features
+$route['roles'] = 'RoleController/index';
+$route['add_role'] = 'RoleController/index';
+$route['edit_role/(:any)'] = 'RoleController/edit/$1';
+$route['delete_role/(:any)'] = 'RoleController/delete/$1';
+
+$route['features'] = 'FeatureController/index';
+$route['add_feature'] = 'FeatureController/create'; 
+$route['edit_feature/(:any)'] = 'FeatureController/edit/$1';
+$route['delete_feature/(:any)'] = 'FeatureController/delete/$1';    
+
+$route['access_codes_admin'] = 'Access_codesController/index';
+$route['edit_access_codes/(:any)'] = 'Access_codesController/edit/$1';
+$route['update_access_codes/(:any)'] = 'Access_codesController/update/$1';
+$route['delete_access_codes/(:any)'] = 'Access_codesController/delete/$1';
+
 
 
 
@@ -131,6 +100,7 @@ $route['earnings_admin'] = 'AdminController/earnings';
 // other routes admin
 $route['see_courses_admin'] = 'AdminController/courses';
 $route['site_settings'] = 'AdminController/site_settings';
+$route['image_settings'] = 'AdminController/site_image_settings';
 $route['users_student_admin'] = 'AdminController/users_students';
 $route['profile_manage_admin'] = 'AdminController/profile_manage_admin';
 $route['report_analytics_admin'] = 'AdminController/analytics';
@@ -145,6 +115,17 @@ $route['edit_student_admin/(:any)'] = 'AdminController/edit_student/$1';
 $route['admin/block_student/(:num)'] = 'AdminController/block_student/$1';
 $route['admin/student_overview_admin/(:num)'] = 'AdminController/student_overview_admin/$1';
 $route['AdminController/update_student/(:num)'] = 'AdminController/update_student/$1';
+// Payment and Account Settings
+$route['payment_settings'] = 'AdminController/payment_settings';
+$route['updateAccountDetails'] = 'AdminController/updateAccountDetails';
+$route['saveGateway'] = 'AdminController/saveGateway';
+$route['deleteGateway'] = 'AdminController/deleteGateway';
+$route['saveApiKey'] = 'AdminController/saveApiKey';
+$route['deleteApiKey'] = 'AdminController/deleteApiKey';
+// Order Approval Routes
+$route['admin_order_approval'] = 'AdminController/admin_order_approval';
+$route['reject_order/(:num)'] = 'AdminController/reject_order/$1';
+$route['approve_order/(:num)'] = 'AdminController/approve_order/$1';
 
 
 

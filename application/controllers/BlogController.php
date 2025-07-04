@@ -43,6 +43,39 @@ class BlogController extends CI_Controller
                 'order' => $this->input->post('order'),
                 'meta_description' => $this->input->post('meta_description'),
             ];
+             // Handle featured image upload
+            if (!empty($_FILES['featured_image']['name'])) {
+                $config['upload_path'] = './uploads/thumbnails/';
+                $config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
+                $config['encrypt_name'] = TRUE;
+                $this->upload->initialize($config);
+                if ($this->upload->do_upload('featured_image')) {
+                    $uploadData = $this->upload->data();
+                    $data['featured_image'] = $uploadData['file_name'];
+                }
+            }
+            // Handle learn_image_1 upload
+            if (!empty($_FILES['learn_image_1']['name'])) {
+                $config['upload_path'] = './uploads/thumbnails/';
+                $config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
+                $config['encrypt_name'] = TRUE;
+                $this->upload->initialize($config);
+                if ($this->upload->do_upload('learn_image_1')) {
+                    $uploadData = $this->upload->data();
+                    $data['learn_image_1'] = $uploadData['file_name'];
+                }
+            }
+            // Handle learn_image_2 upload
+            if (!empty($_FILES['learn_image_2']['name'])) {
+                $config['upload_path'] = './uploads/thumbnails/';
+                $config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
+                $config['encrypt_name'] = TRUE;
+                $this->upload->initialize($config);
+                if ($this->upload->do_upload('learn_image_2')) {
+                    $uploadData = $this->upload->data();
+                    $data['learn_image_2'] = $uploadData['file_name'];
+                }
+            }
             $this->BlogModel->insert_blog($data);
             $this->session->set_flashdata('success', 'Blog created successfully!');
             redirect('blogs_admin');
@@ -70,6 +103,39 @@ class BlogController extends CI_Controller
                 'order' => $this->input->post('order'),
                 'meta_description' => $this->input->post('meta_description'),
             ];
+             // Handle featured image upload
+            if (!empty($_FILES['featured_image']['name'])) {
+                $config['upload_path'] = './uploads/thumbnails/';
+                $config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
+                $config['encrypt_name'] = TRUE;
+                $this->upload->initialize($config);
+                if ($this->upload->do_upload('featured_image')) {
+                    $uploadData = $this->upload->data();
+                    $data['featured_image'] = $uploadData['file_name'];
+                }
+            }
+            // Handle learn_image_1 upload
+            if (!empty($_FILES['learn_image_1']['name'])) {
+                $config['upload_path'] = './uploads/thumbnails/';
+                $config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
+                $config['encrypt_name'] = TRUE;
+                $this->upload->initialize($config);
+                if ($this->upload->do_upload('learn_image_1')) {
+                    $uploadData = $this->upload->data();
+                    $data['learn_image_1'] = $uploadData['file_name'];
+                }
+            }
+            // Handle learn_image_2 upload
+            if (!empty($_FILES['learn_image_2']['name'])) {
+                $config['upload_path'] = './uploads/thumbnails/';
+                $config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
+                $config['encrypt_name'] = TRUE;
+                $this->upload->initialize($config);
+                if ($this->upload->do_upload('learn_image_2')) {
+                    $uploadData = $this->upload->data();
+                    $data['learn_image_2'] = $uploadData['file_name'];
+                }
+            }
             $this->BlogModel->update_blog($id, $update_data);
             $this->session->set_flashdata('success', 'Blog updated successfully!');
             redirect('blogs_admin');

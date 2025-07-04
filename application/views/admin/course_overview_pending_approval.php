@@ -29,7 +29,7 @@
                                                 <?php if (!empty($course_data->thumbnail_img)): ?>
                                                     <div class="swiper-slide">
                                                         <img src="<?= base_url('uploads/thumbnails/' . $course_data->thumbnail_img) ?>"
-                                                            alt="<?= htmlspecialchars($course_data->title) ?>"
+                                                            alt="<?= ($course_data->title) ?>"
                                                             class="img-fluid d-block" />
                                                     </div>
                                                 <?php else: ?>
@@ -49,17 +49,17 @@
                                             <div class="flex-grow-1">
                                                 <h4> <u> 
                                                     <strong>Title:  </strong>
-                                                    <?=  htmlspecialchars($course_data->title) ?></u></h4>
+                                                    <?=  ($course_data->title) ?></u></h4>
                                                 <div class="hstack gap-3 flex-wrap">
                                                     <div>
                                                         <span class="text-primary fw-medium">
-                                                            <?= !empty($course_data->by_instructor) ? htmlspecialchars($course_data->by_instructor) : 'N/A' ?>
+                                                            <?= !empty($course_data->by_instructor) ? ($course_data->by_instructor) : 'N/A' ?>
                                                         </span>
                                                     </div>
                                                     <div class="vr"></div>
                                                     <div class="text-muted">
                                                         Category: <span class="text-body fw-medium">
-                                                            <?= !empty($course_data->in_category) ? htmlspecialchars($course_data->in_category) : 'General' ?>
+                                                            <?= !empty($course_data->in_category) ? ($course_data->in_category) : 'General' ?>
                                                         </span>
                                                     </div>
                                                     <div class="vr"></div>
@@ -77,18 +77,18 @@
                                         <div class="row mt-4">
                                             <div class="col-lg-6">
                                                 <div class="mb-4">
-                                                    <strong>Meta Title:</strong> <?= htmlspecialchars($course_data->meta_title) ?><br>
-                                                    <strong>Slug:</strong> <?= htmlspecialchars($course_data->slug) ?><br>
-                                                    <strong>Meta Keywords:</strong> <?= htmlspecialchars($course_data->meta_keywords) ?><br>
-                                                    <strong>Order:</strong> <?= htmlspecialchars($course_data->order) ?><br>
-                                                    <strong>Meta Description:</strong> <?= htmlspecialchars($course_data->meta_description) ?><br>
+                                                    <strong>Meta Title:</strong> <?= ($course_data->meta_title) ?><br>
+                                                    <strong>Slug:</strong> <?= ($course_data->slug) ?><br>
+                                                    <strong>Meta Keywords:</strong> <?= ($course_data->meta_keywords) ?><br>
+                                                    <strong>Order:</strong> <?= ($course_data->order) ?><br>
+                                                    <strong>Meta Description:</strong> <?= ($course_data->meta_description) ?><br>
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="mb-3">
-                                                    <strong>Selling Price:</strong> <i class="<?= $icon ?> me-1"></i> <?= $currency ?> <?= htmlspecialchars($course_data->selling_price) ?><br>
-                                                    <strong>Actual Price:</strong> <i class="<?= $icon ?> me-1"></i> <?= $currency ?> <?= htmlspecialchars($course_data->actual_price) ?><br>
-                                                    <strong>Reference Video Link:</strong> <?= htmlspecialchars($course_data->course_trailer) ?><br>
+                                                    <strong>Selling Price:</strong> <i class="<?= $icon ?> me-1"></i> <?= $currency ?> <?= ($course_data->selling_price) ?><br>
+                                                    <strong>Actual Price:</strong> <i class="<?= $icon ?> me-1"></i> <?= $currency ?> <?= ($course_data->actual_price) ?><br>
+                                                    <strong>Reference Video Link:</strong> <?= ($course_data->course_trailer) ?><br>
                                                 </div>
                                             </div>
                                         </div>
@@ -110,10 +110,10 @@
                                                 $features = json_decode($course_data->key_highlights, true);
                                                 if (is_array($features)) {
                                                     echo '<ul>';
-                                                    foreach ($features as $f) echo '<li>' . htmlspecialchars($f) . '</li>';
+                                                    foreach ($features as $f) echo '<li>' . ($f) . '</li>';
                                                     echo '</ul>';
                                                 } else {
-                                                    echo htmlspecialchars($course_data->key_highlights);
+                                                    echo ($course_data->key_highlights);
                                                 }
                                             else:
                                                 echo 'N/A';

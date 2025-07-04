@@ -55,14 +55,14 @@
                                     <label for="categoryName" class="form-label">Category Name</label>
                                     <input type="text" class="form-control" id="categoryName" name="category_name"
                                         placeholder="Enter Category name" 
-                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->category_name) : '' ?>" 
+                                        value="<?= isset($edit_category) ? ($edit_category->category_name) : '' ?>" 
                                         required>
                                 </div>
                                 <div class="mb-3">
                                     <label for="categoryName" class="form-label">Category Icon</label>
                                     <input type="text" class="form-control" id="iconName" name="icon"
                                         placeholder="Enter icon" 
-                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->icon) : '' ?>" 
+                                        value="<?= isset($edit_category) ? ($edit_category->icon) : '' ?>" 
                                         required>
                                 </div>
                                 
@@ -106,30 +106,30 @@
                                     <label for="meta_title" class="form-label">Meta Title</label>
                                     <input type="text" class="form-control" id="meta_title" name="meta_title"
                                         placeholder="Enter Meta Title"
-                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->meta_title) : '' ?>">
+                                        value="<?= isset($edit_category) ? ($edit_category->meta_title) : '' ?>">
                                 </div>
                                 <div class="mb-3">
                                     <label for="slug" class="form-label">Slug</label>
                                     <input type="text" class="form-control" id="slug" name="slug"
                                         placeholder="Enter Slug (URL)"
-                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->slug) : '' ?>">
+                                        value="<?= isset($edit_category) ? ($edit_category->slug) : '' ?>">
                                 </div>
                                 <div class="mb-3">
                                     <label for="meta_keywords" class="form-label">Meta Keywords</label>
                                     <input type="text" class="form-control" id="meta_keywords" name="meta_keywords"
                                         placeholder="Enter Meta Keywords (comma separated)"
-                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->meta_keywords) : '' ?>">
+                                        value="<?= isset($edit_category) ? ($edit_category->meta_keywords) : '' ?>">
                                 </div>
                                 <div class="mb-3">
                                     <label for="order" class="form-label">Order of Representation</label>
                                     <input type="number" class="form-control" id="order" name="order"
                                         placeholder="Enter Order (number)"
-                                        value="<?= isset($edit_category) ? htmlspecialchars($edit_category->order) : '' ?>">
+                                        value="<?= isset($edit_category) ? ($edit_category->order) : '' ?>">
                                 </div>
                                 <div class="mb-3">
                                     <label for="meta_description" class="form-label">Meta Description</label>
                                     <textarea class="form-control" id="meta_description" name="meta_description" rows="2"
-                                        placeholder="Enter Meta Description"><?= isset($edit_category) ? htmlspecialchars($edit_category->meta_description) : '' ?></textarea>
+                                        placeholder="Enter Meta Description"><?= isset($edit_category) ? ($edit_category->meta_description) : '' ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
@@ -179,7 +179,7 @@
                                             <?php foreach ($main_categories as $category): ?>
                                                 <tr>
                                                     <td>
-                                                        <span class="text-body fw-medium"><?= htmlspecialchars($category->id) ?></span>
+                                                        <span class="text-body fw-medium"><?= ($category->id) ?></span>
                                                     </td>
                                                     <td>
                                                         <div class="d-flex align-items-center">
@@ -190,7 +190,7 @@
                                                             </div>
                                                             <div class="ms-3">
                                                                 <h6 class="fs-15 mb-0">
-                                                                    <?= htmlspecialchars($category->category_name) ?>
+                                                                    <?= ($category->category_name) ?>
                                                                 </h6>
                                                                 <span class="badge bg-success-subtle text-success">Main Category</span>
                                                             </div>
@@ -206,9 +206,9 @@
                                                             <?= isset($category->sub_count) ? $category->sub_count : '0' ?> Sub Categories
                                                         </span>
                                                     </td>
-                                                    <td><?= htmlspecialchars($category->meta_title ?? '') ?></td>
-                                                    <td><?= htmlspecialchars($category->slug ?? '') ?></td>
-                                                    <td><?= htmlspecialchars($category->order ?? '') ?></td>
+                                                    <td><?= ($category->meta_title ?? '') ?></td>
+                                                    <td><?= ($category->slug ?? '') ?></td>
+                                                    <td><?= ($category->order ?? '') ?></td>
                                                     <td>
                                                         <div class="hstack gap-2">
                                                             <a href="<?= base_url('CategoryController/edit/' . $category->id) ?>" 
@@ -269,7 +269,7 @@
                                             <?php foreach ($sub_categories as $category): ?>
                                                 <tr>
                                                     <td>
-                                                        <span class="text-body fw-medium"><?= htmlspecialchars($category->id) ?></span>
+                                                        <span class="text-body fw-medium"><?= ($category->id) ?></span>
                                                     </td>
                                                     <td>
                                                         <div class="d-flex align-items-center">
@@ -280,7 +280,7 @@
                                                             </div>
                                                             <div class="ms-3">
                                                                 <h6 class="fs-15 mb-0">
-                                                                    <?= htmlspecialchars($category->category_name) ?>
+                                                                    <?= ($category->category_name) ?>
                                                                 </h6>
                                                                 <span class="badge bg-warning-subtle text-warning">Sub Category</span>
                                                             </div>
@@ -288,12 +288,12 @@
                                                     </td>
                                                     <td>
                                                         <span class="badge bg-primary-subtle text-primary">
-                                                            <?= htmlspecialchars($category->parent_category_name ?? 'N/A') ?>
+                                                            <?= ($category->parent_category_name ?? 'N/A') ?>
                                                         </span>
                                                     </td>
-                                                    <td><?= htmlspecialchars($category->meta_title ?? '') ?></td>
-                                                    <td><?= htmlspecialchars($category->slug ?? '') ?></td>
-                                                    <td><?= htmlspecialchars($category->order ?? '') ?></td>
+                                                    <td><?= ($category->meta_title ?? '') ?></td>
+                                                    <td><?= ($category->slug ?? '') ?></td>
+                                                    <td><?= ($category->order ?? '') ?></td>
                                                     <td>
                                                         <div class="hstack gap-2">
                                                             <a href="<?= base_url('CategoryController/edit/' . $category->id) ?>" 

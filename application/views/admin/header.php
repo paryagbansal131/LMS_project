@@ -766,6 +766,14 @@
                                         <a href="<?= base_url() ?>permissions_admin" class="nav-link"
                                             data-key="t-level-1.1"> Permissions </a>
                                     </li>
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>payment_settings" class="nav-link"
+                                            data-key="t-level-1.1"> Payment Settings </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<?= base_url() ?>image_settings" class="nav-link"
+                                            data-key="t-level-1.1">Site Image Settings </a>
+                                    </li>
                                     <li>
                                         <a href="<?= base_url() ?>permissions_successful_admin" class="nav-link"
                                             data-key="t-level-1.2"> Successful </a>
@@ -796,6 +804,12 @@
                             <a class="nav-link menu-link" href="<?= base_url() ?>categories" d role="button"
                                 aria-expanded="false" aria-controls="sidebarLiveClasses">
                                 <i class="ri-layout-top-line"></i> <span data-key="t-category">Categories</span>
+                            </a>
+                        </li>
+                          <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>admin_order_approval" role="button"
+                                aria-expanded="false" aria-controls="sidebarEarnings">
+                                <i class="ri-hand-coin-line"></i> <span data-key="t-earnings">Course Order Approval</span>
                             </a>
                         </li>
                     </ul>

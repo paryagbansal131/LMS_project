@@ -48,7 +48,7 @@ include "header.php";
 
             <form action="<?= base_url() ?>CourseController/edit/<?= $course->id ?>" method="POST"
                 enctype="multipart/form-data" class="needs-validation" novalidate>
-                <input type="hidden" name="course_id" value="<?= htmlspecialchars($course->id ?? '') ?>">
+                <input type="hidden" name="course_id" value="<?= ($course->id ?? '') ?>">
                 <div class="row">
                     <div class="col-lg-8">
                         <!-- Course Basic Information -->
@@ -57,15 +57,15 @@ include "header.php";
                                 <div class="mb-3">
                                     <label class="form-label" for="course-title-input">Course Title</label>
                                     <input type="text" class="form-control" id="course-title-input" name="title"
-                                        value="<?php echo htmlspecialchars($course->title ?? ''); ?>"
-                                        placeholder="Enter course title" required>
+                                        value="<?php echo ($course->title ?? ''); ?>" placeholder="Enter course title"
+                                        required>
                                     <div class="invalid-feedback">Please Enter a course title.</div>
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-label" for="keywords-input">Keywords</label>
                                     <input type="text" class="form-control" id="keywords-input" name="keywords"
-                                        value="<?php echo htmlspecialchars($course->keywords ?? ''); ?>"
+                                        value="<?php echo ($course->keywords ?? ''); ?>"
                                         placeholder="Enter keywords (comma separated)">
                                 </div>
 
@@ -74,7 +74,7 @@ include "header.php";
                                     <label>About Course</label>
                                     <div id="ckeditor-classic">
                                         <textarea name="about_course" class="form-control" rows="6"
-                                            placeholder="Enter course description"> <?= $course->about_course  ?>
+                                            placeholder="Enter course description"> <?= $course->about_course ?>
                                         </textarea>
                                     </div>
                                 </div>
@@ -86,7 +86,7 @@ include "header.php";
                                                 Learn</label>
                                             <textarea class="form-control" id="what-youll-learn-input"
                                                 name="what_youll_learn" rows="4"
-                                                placeholder="Enter what students will learn from this course"> <?=$course->learnings  ?>
+                                                placeholder="Enter what students will learn from this course"> <?= $course->learnings ?>
                                             </textarea>
                                         </div>
                                     </div>
@@ -105,32 +105,29 @@ include "header.php";
                                 <div class="mb-3">
                                     <label class="form-label" for="meta_title">Meta Title</label>
                                     <input type="text" class="form-control" id="meta_title" name="meta_title"
-                                        value="<?= htmlspecialchars($course->meta_title ?? '') ?>"
-                                        placeholder="Enter Meta Title">
+                                        value="<?= ($course->meta_title ?? '') ?>" placeholder="Enter Meta Title">
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label" for="slug">Slug</label>
                                     <input type="text" class="form-control" id="slug" name="slug"
-                                        value="<?= htmlspecialchars($course->slug ?? '') ?>"
-                                        placeholder="Enter Slug (URL)">
+                                        value="<?= ($course->slug ?? '') ?>" placeholder="Enter Slug (URL)">
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label" for="meta_keywords">Meta Keywords</label>
                                     <input type="text" class="form-control" id="meta_keywords" name="meta_keywords"
-                                        value="<?= htmlspecialchars($course->meta_keywords ?? '') ?>"
+                                        value="<?= ($course->meta_keywords ?? '') ?>"
                                         placeholder="Enter Meta Keywords (comma separated)">
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label" for="order">Order of Representation</label>
                                     <input type="number" class="form-control" id="order" name="order"
-                                        value="<?= htmlspecialchars($course->order ?? '') ?>"
-                                        placeholder="Enter Order (number)">
+                                        value="<?= ($course->order ?? '') ?>" placeholder="Enter Order (number)">
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label" for="meta_description">Meta Description</label>
                                     <textarea class="form-control" id="meta_description" name="meta_description"
                                         rows="2"
-                                        placeholder="Enter Meta Description"><?= htmlspecialchars($course->meta_description ?? '') ?></textarea>
+                                        placeholder="Enter Meta Description"><?= ($course->meta_description ?? '') ?></textarea>
                                 </div>
                             </div>
                         </div>
@@ -181,7 +178,7 @@ include "header.php";
                                     <label class="form-label" for="reference-video-input">Reference Video Link</label>
                                     <input type="url" class="form-control" id="reference-video-input"
                                         name="reference_video_link"
-                                        value="<?php echo htmlspecialchars($course->course_trailer ?? ''); ?>"
+                                        value="<?php echo ($course->course_trailer ?? ''); ?>"
                                         placeholder="Enter YouTube or video URL">
                                 </div>
                             </div>
@@ -200,60 +197,68 @@ include "header.php";
                                     </li>
                                 </ul>
                             </div>
-                            <!-- end card header -->
                             <div class="card-body">
                                 <div class="tab-content">
                                     <div class="tab-pane active" id="course-general-info" role="tabpanel">
-                                        <div class="row">
+                                        <div class="row g-3">
                                             <div class="col-lg-6">
                                                 <div class="mb-3">
                                                     <label class="form-label"
                                                         for="instructors-input">Instructors</label>
                                                     <input type="text" class="form-control" id="instructors-input"
                                                         name="instructors"
-                                                        value="<?php echo htmlspecialchars($course->by_instructor ?? ''); ?>"
-                                                        placeholder="Enter instructor names">
+                                                        value="<?= ($course->by_instructor ?? ''); ?>"
+                                                        placeholder="Enter instructor id">
                                                 </div>
                                             </div>
 
-                                        </div>
-                                        <!-- end row -->
-
-                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div
+                                                    class="p-3 bg-light rounded shadow-sm h-100 d-flex flex-column justify-content-center">
+                                                    <h6 class="mb-2 text-primary">Estimated Earnings <small
+                                                            class="text-muted">(Selling Price - 10% Platform
+                                                            Fee)</small></h6>
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="fs-4 fw-bold me-2"
+                                                            id="estimated-earnings-display"></span>
+                                                        <small class="text-muted">(Your Earnings)</small>
+                                                    </div>
+                                                </div>
+                                            </div>
 
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="mb-3">
                                                     <label class="form-label" for="selling-price-input">Selling
                                                         Price</label>
-                                                    <div class="input-group has-validation mb-3">
-                                                        <!-- <span class="input-group-text"
-                                                            id="selling-price-addon">Rs</span> -->
-                                                        <input type="text" class="form-control" id="selling-price-input"
-                                                            name="selling_price"
-                                                            value="<?= htmlspecialchars($course->selling_price ?? '') ?>"
-                                                            placeholder="Enter selling price" required>
+                                                    <div class="input-group has-validation">
+                                                        <input type="number" class="form-control"
+                                                            id="selling-price-input" name="selling_price"
+                                                            value="<?= ($course->selling_price ?? '') ?>"
+                                                            placeholder="Enter selling price" required min="0"
+                                                            step="0.01">
                                                         <div class="invalid-feedback">Please Enter selling price.</div>
-
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="mb-3">
                                                     <label class="form-label" for="actual-price-input">Actual
                                                         Price</label>
-                                                    <div class="input-group mb-3">
-                                                        <!-- <span class="input-group-text" id="actual-price-addon">Rs</span> -->
-                                                        <input type="text" class="form-control" id="actual-price-input"
-                                                            name="cost"
-                                                            value="<?= htmlspecialchars($course->actual_price ?? '') ?>"
-                                                            placeholder="Enter actual price">
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control"
+                                                            id="actual-price-input" name="cost"
+                                                            value="<?= ($course->actual_price ?? '') ?>"
+                                                            placeholder="Enter actual price" min="0" step="0.01">
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="mb-3">
                                                     <label class="form-label" for="currency-select">Currency</label>
-                                                    <select class="form-select" id="currency-select" name="currency" required>
+                                                    <select class="form-select" id="currency-select" name="currency"
+                                                        required>
                                                         <?php
                                                         $currencies = [
                                                             'USD' => 'US Dollar',
@@ -269,34 +274,31 @@ include "header.php";
                                                             'SGD' => 'Singapore Dollar',
                                                             'BRL' => 'Brazilian Real',
                                                         ];
+                                                        $selected_currency = $course->currency ?? 'INR'; // Default to INR
+                                                        
                                                         foreach ($currencies as $code => $label):
-                                                            $selected = ($course->currency ?? 'USD') === $code ? 'selected' : '';
+                                                            $selected = ($selected_currency === $code) ? 'selected' : '';
                                                             echo "<option value='$code' $selected>$code - $label</option>";
                                                         endforeach;
                                                         ?>
                                                     </select>
                                                 </div>
                                             </div>
+
                                             <div class="col-lg-3 col-sm-6">
                                                 <div class="mb-3">
                                                     <label class="form-label" for="ending-date-input">Ending
                                                         Date</label>
                                                     <input type="date" class="form-control" id="ending-date-input"
                                                         name="ending_date"
-                                                        value="<?php echo htmlspecialchars(date('Y-m-d', strtotime($course->ending_date))); ?>">
+                                                        value="<?php echo (date('Y-m-d', strtotime($course->ending_date ?? 'today'))); ?>">
                                                 </div>
                                             </div>
+
                                         </div>
-                                        <!-- end row -->
-
-
-                                        <!-- end row -->
                                     </div>
-                                    <!-- end tab-pane -->
                                 </div>
-                                <!-- end tab content -->
                             </div>
-                            <!-- end card body -->
                         </div>
                         <!-- end card -->
 
@@ -352,11 +354,7 @@ include "header.php";
                                 <h5 class="card-title mb-0">Course Category</h5>
                             </div>
                             <div class="card-body">
-                                <p class="text-muted mb-2">
-                                    <a href="<?= base_url() ?>create_category" target="_blank"
-                                        class="float-end text-decoration-underline">Add New</a>
-                                    Select course category
-                                </p>
+
                                 <select class="form-select" id="category-select" name="category" data-choices
                                     data-choices-search-false required>
                                     <option value="">Select Category</option>
@@ -369,7 +367,7 @@ include "header.php";
                                         <?php endforeach; ?>
                                     <?php endif; ?>
                                 </select>
-                               
+
                             </div>
                             <!-- end card body -->
                         </div>
@@ -418,9 +416,8 @@ include "header.php";
                                     $icon = isset($icons[$i]) ? $icons[$i] : '';
                                     ?>
                                     <div class="form-check mb-2">
-                                        <input type="checkbox" class="form-check-input"
-                                            id="feature_<?= $i ?>" name="key_features[]"
-                                            value="<?= $feature ?>" <?= $is_checked ?>>
+                                        <input type="checkbox" class="form-check-input" id="feature_<?= $i ?>"
+                                            name="key_features[]" value="<?= $feature ?>" <?= $is_checked ?>>
                                         <label class="form-check-label" for="feature_<?= $i ?>">
                                             <i class="<?= $icon ?>"></i> <?= $feature ?>
                                         </label>
@@ -460,8 +457,8 @@ include "header.php";
                                                 <td class="text-muted">Current Status:</td>
                                                 <td>
                                                     <span
-                                                        class="badge bg-<?=$course->status == 'active' ? 'success' : (($course->status == 'draft') ? 'warning' : 'danger'); ?>">
-                                                        <?=$course->status ; ?>
+                                                        class="badge bg-<?= $course->status == 'active' ? 'success' : (($course->status == 'draft') ? 'warning' : 'danger'); ?>">
+                                                        <?= $course->status; ?>
                                                     </span>
                                                 </td>
                                             </tr>
@@ -502,23 +499,56 @@ include "header.php";
             filebrowserUploadMethod: 'form'
         });
 
-       // Auto-fetch and update categories on page load (or trigger elsewhere if needed)
-    window.addEventListener('message', function (event) {
-            if (event.data && event.data.category) {
-                // AJAX to reload categories
-                fetch('<?= base_url('CourseController/get_categories_ajax') ?>')
-                    .then(response => response.json())
-                    .then(data => {
-                        var select = document.getElementById('choices-categories-input');
-                        if (!select) return;
-                        select.innerHTML = '<option value="">Select Category</option>';
-                        data.forEach(function (cat) {
-                            var selected = (cat.category_name === event.data.category) ? 'selected' : '';
-                            select.innerHTML += `<option value="${cat.category_name}" ${selected}>${cat.category_name}</option>`;
-                        });
-                        // Optionally, trigger change event if needed
-                        select.dispatchEvent(new Event('change'));
-                    });
+       document.addEventListener('DOMContentLoaded', function() {
+        const sellingPriceInput = document.getElementById('selling-price-input');
+        const currencySelect = document.getElementById('currency-select');
+        const estimatedEarningsDisplay = document.getElementById('estimated-earnings-display'); // Changed ID
+
+        // Mapping for currency symbols
+        const currencySymbols = {
+           'USD': '$',
+            'INR': '₹',
+            'EUR': '€',
+            'GBP': '£',
+            'JPY': '¥',
+            'AUD': 'AUD $',
+            'CAD': 'CAD $',
+            'CNY': '¥',
+            'RUB': '₽',
+            'ZAR': 'R',
+            'SGD': 'SGD $',
+            'BRL': 'BRL $'
+        };
+
+        function calculateAndDisplayEarnings() {
+            // Get the selling price value
+            const sellingPrice = parseFloat(sellingPriceInput.value);
+            const selectedCurrency = currencySelect.value;
+            const currencySymbol = currencySymbols[selectedCurrency] || '';
+
+            // Check for valid number input
+            if (isNaN(sellingPrice) || sellingPrice < 0) {
+                estimatedEarningsDisplay.textContent = `${currencySymbol} 0.00`; // Display 0.00 or similar
+                return;
             }
-        });
+
+            // Calculate earnings: Selling Price - 10% Platform Fee
+            const platformFee = sellingPrice * 0.10;
+            const earnings = sellingPrice - platformFee;
+
+            // Format to two decimal places
+            const formattedEarnings = earnings.toFixed(2);
+
+            // Update the display element
+            estimatedEarningsDisplay.textContent = `${currencySymbol} ${formattedEarnings}`;
+        }
+
+        // Add event listeners for instant updates
+        // Use 'input' for number fields for live updates
+        sellingPriceInput.addEventListener('input', calculateAndDisplayEarnings);
+        currencySelect.addEventListener('change', calculateAndDisplayEarnings);
+
+        // Initial calculation on page load
+        calculateAndDisplayEarnings();
+    });
     </script>

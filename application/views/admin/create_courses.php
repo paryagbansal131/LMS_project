@@ -159,25 +159,25 @@
                             </div>
                             <div class="card-body">
                                 <div>
-                                    <label for="choices-text-input" class="form-label">Selling</label>
-                                    <input class="form-control" id="choices-text-input" name="selling_price" required
-                                        data-choices-limit="Required Limit" placeholder="Enter the selling price"
-                                        type="text" value="RS 2500" />
+                                    <label for="selling-price-input" class="form-label">Selling Price</label>
+                                    <input class="form-control" id="selling-price-input" name="selling_price" required
+                                        placeholder="Enter the selling price" type="number" value="2500" min="0"
+                                        step="0.01" />
                                 </div>
 
                                 <div class="mt-2">
-                                    <label for="choices-text-input" class="form-label">Actual</label>
-                                    <input class="form-control" id="choices-text-input" name="cost" required
-                                        data-choices-limit="Required Limit" placeholder="Enter your cost" type="text"
-                                        value="RS 1339" />
+                                    <label for="actual-cost-input" class="form-label">Actual Cost</label>
+                                    <input class="form-control" id="actual-cost-input" name="cost" required
+                                        placeholder="Enter your cost" type="number" value="1339" min="0" step="0.01" />
                                 </div>
+
                                 <div class="mt-2">
                                     <label for="currency-select" class="form-label">Currency</label>
                                     <select class="form-select" id="currency-select" name="currency" required>
                                         <option value="USD" data-icon="ri-money-dollar-circle-line">USD - US Dollar
                                         </option>
-                                        <option value="INR" data-icon="ri-money-rupee-circle-line">INR - Indian Rupee
-                                        </option>
+                                        <option value="INR" data-icon="ri-money-rupee-circle-line" selected>INR - Indian
+                                            Rupee</option>
                                         <option value="EUR" data-icon="ri-money-euro-circle-line">EUR - Euro</option>
                                         <option value="GBP" data-icon="ri-money-pound-circle-line">GBP - British Pound
                                         </option>
@@ -199,408 +199,413 @@
                                         </option>
                                     </select>
                                 </div>
-                            </div>
-                            <!-- end card body -->
-
-                        </div>
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="card-title mb-0">Key Elements</h5>
-                            </div>
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <p class="text-muted mb-2">
-                                        <a href="<?= base_url() ?>create_category" target="_blank"
-                                            class="float-end text-decoration-underline">Add New</a>
-                                        Select course category
-                                    </p>
-                                    <label for="choices-categories-input" class="form-label">Categories</label>
-                                    <select class="form-select" name="category" data-choices data-choices-search-false
-                                        required id="choices-categories-input">
-                                        <?php if (!empty($all_categories)): ?>
-                                            <?php foreach ($all_categories as $cat): ?>
-                                                <option value="<?= $cat->category_name ?>" <?= ($cat == $cat->category_name) ? 'selected' : '' ?>>
-                                                    <?= $cat->category_name ?>
-                                                </option>
-                                            <?php endforeach; ?>
-                                        <?php endif; ?>
-
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Key Features</label>
-
-                                    <div class="form-check form-check-primary mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureVideo"
-                                            name="key_features[]" value="54.5 hours on-demand video" checked>
-                                        <label class="form-check-label" for="featureVideo">
-                                            <i class="ri-video-line me-1 text-primary"></i> 54.5 hours on-demand
-                                            video
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-success mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureArticles"
-                                            name="key_features[]" value="3 articles" checked>
-                                        <label class="form-check-label" for="featureArticles">
-                                            <i class="ri-article-line me-1 text-success"></i> 3 articles
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-info mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureResources"
-                                            name="key_features[]" value="249 downloadable resources" checked>
-                                        <label class="form-check-label" for="featureResources">
-                                            <i class="ri-download-line me-1 text-info"></i> 249 downloadable
-                                            resources
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-warning mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureAccess"
-                                            name="key_features[]" value="Access on mobile and TV" checked>
-                                        <label class="form-check-label" for="featureAccess">
-                                            <i class="ri-smartphone-line me-1 text-warning"></i> Access on mobile
-                                            and TV
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-secondary mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureLifetime"
-                                            name="key_features[]" value="Lifetime access">
-                                        <label class="form-check-label" for="featureLifetime">
-                                            <i class="ri-infinity-line me-1 text-secondary"></i> Lifetime access
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-danger mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureCertificate"
-                                            name="key_features[]" value="Certificate of completion">
-                                        <label class="form-check-label" for="featureCertificate">
-                                            <i class="ri-medal-line me-1 text-danger"></i> Certificate of completion
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-dark mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureAssignments"
-                                            name="key_features[]" value="Quizzes and Assignments">
-                                        <label class="form-check-label" for="featureAssignments">
-                                            <i class="ri-questionnaire-line me-1 text-dark"></i> Quizzes and
-                                            Assignments
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-info mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureSupport"
-                                            name="key_features[]" value="Instructor Q&A Support">
-                                        <label class="form-check-label" for="featureSupport">
-                                            <i class="ri-customer-service-line me-1 text-info"></i> Instructor Q&A
-                                            Support
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-success mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureCommunity"
-                                            name="key_features[]" value="Student community access">
-                                        <label class="form-check-label" for="featureCommunity">
-                                            <i class="ri-group-line me-1 text-success"></i> Student community access
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-warning mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featurePreview"
-                                            name="key_features[]" value="Free preview available">
-                                        <label class="form-check-label" for="featurePreview">
-                                            <i class="ri-eye-line me-1 text-warning"></i> Free preview available
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-outline form-check-primary mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featurePromo"
-                                            name="key_features[]" value="Discount offers available">
-                                        <label class="form-check-label" for="featurePromo">
-                                            <i class="ri-price-tag-3-line me-1 text-primary"></i> Discount offers
-                                            available
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-outline form-check-danger mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureMoneyBack"
-                                            name="key_features[]" value="30-day money-back guarantee">
-                                        <label class="form-check-label" for="featureMoneyBack">
-                                            <i class="ri-refund-2-line me-1 text-danger"></i> 30-day money-back
-                                            guarantee
-                                        </label>
-                                    </div>
-
-                                    <div class="form-check form-check-outline form-check-secondary mb-2">
-                                        <input class="form-check-input" type="checkbox" id="featureMultilingual"
-                                            name="key_features[]" value="Multilingual subtitles">
-                                        <label class="form-check-label" for="featureMultilingual">
-                                            <i class="ri-translate-2 me-1 text-secondary"></i> Multilingual
-                                            subtitles
-                                        </label>
+                                <div class="mt-4 p-3 bg-light rounded shadow-sm">
+                                    <h6 class="mb-2 text-primary">Total Course Amount (with 10% Platform Fee)</h6>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-4 fw-bold" id="total-amount-display"></span>
+                                        <small class="text-muted"> (Selling Price + 10% Platform Fee)</small>
                                     </div>
                                 </div>
 
                             </div>
-                            <!-- end card body -->
                         </div>
-                        <!-- end card -->
+                        <!-- end card body -->
 
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="card-title mb-0">Members</h5>
-                            </div>
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <label for="choices-lead-input" class="form-label">Team Lead</label>
-                                    <select class="form-select" name="instructors" data-choices required
-                                        data-choices-search-false id="choices-lead-input">
-                                        <option value="Brent Gonzalez" selected>Brent Gonzalez</option>
-                                        <option value="Darline Williams">Darline Williams</option>
-                                        <option value="Sylvia Wright">Sylvia Wright</option>
-                                        <option value="Ellen Smith">Ellen Smith</option>
-                                        <option value="Jeffrey Salazar">Jeffrey Salazar</option>
-                                        <option value="Mark Williams">Mark Williams</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <!-- end card body -->
-                        </div>
-                        <!-- end card -->
-                        <div class="text-end mb-4">
-                            <button type="reset" class="btn btn-primary w-sm">Reset</button>
-                            <button type="submit" name="add_course" value="1"
-                                class="btn btn-success btn-label waves-effect waves-light"><i
-                                    class="ri-check-double-line label-icon align-middle fs-16 me-2"></i> Create
-                                Course</button>
-                        </div>
                     </div>
-                    <!-- end col -->
-                    <!-- end row -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Key Elements</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+
+                                <label for="choices-categories-input" class="form-label">Categories</label>
+                                <select class="form-select" name="category" data-choices data-choices-search-false
+                                    required id="choices-categories-input">
+                                    <?php if (!empty($all_categories)): ?>
+                                        <?php foreach ($all_categories as $cat): ?>
+                                            <option value="<?= $cat->category_name ?>" <?= ($cat == $cat->category_name) ? 'selected' : '' ?>>
+                                                <?= $cat->category_name ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Key Features</label>
+
+                                <div class="form-check form-check-primary mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureVideo"
+                                        name="key_features[]" value="54.5 hours on-demand video" checked>
+                                    <label class="form-check-label" for="featureVideo">
+                                        <i class="ri-video-line me-1 text-primary"></i> 54.5 hours on-demand
+                                        video
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-success mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureArticles"
+                                        name="key_features[]" value="3 articles" checked>
+                                    <label class="form-check-label" for="featureArticles">
+                                        <i class="ri-article-line me-1 text-success"></i> 3 articles
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-info mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureResources"
+                                        name="key_features[]" value="249 downloadable resources" checked>
+                                    <label class="form-check-label" for="featureResources">
+                                        <i class="ri-download-line me-1 text-info"></i> 249 downloadable
+                                        resources
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-warning mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureAccess"
+                                        name="key_features[]" value="Access on mobile and TV" checked>
+                                    <label class="form-check-label" for="featureAccess">
+                                        <i class="ri-smartphone-line me-1 text-warning"></i> Access on mobile
+                                        and TV
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-secondary mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureLifetime"
+                                        name="key_features[]" value="Lifetime access">
+                                    <label class="form-check-label" for="featureLifetime">
+                                        <i class="ri-infinity-line me-1 text-secondary"></i> Lifetime access
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-danger mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureCertificate"
+                                        name="key_features[]" value="Certificate of completion">
+                                    <label class="form-check-label" for="featureCertificate">
+                                        <i class="ri-medal-line me-1 text-danger"></i> Certificate of completion
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-dark mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureAssignments"
+                                        name="key_features[]" value="Quizzes and Assignments">
+                                    <label class="form-check-label" for="featureAssignments">
+                                        <i class="ri-questionnaire-line me-1 text-dark"></i> Quizzes and
+                                        Assignments
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-info mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureSupport"
+                                        name="key_features[]" value="Instructor Q&A Support">
+                                    <label class="form-check-label" for="featureSupport">
+                                        <i class="ri-customer-service-line me-1 text-info"></i> Instructor Q&A
+                                        Support
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-success mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureCommunity"
+                                        name="key_features[]" value="Student community access">
+                                    <label class="form-check-label" for="featureCommunity">
+                                        <i class="ri-group-line me-1 text-success"></i> Student community access
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-warning mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featurePreview"
+                                        name="key_features[]" value="Free preview available">
+                                    <label class="form-check-label" for="featurePreview">
+                                        <i class="ri-eye-line me-1 text-warning"></i> Free preview available
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-outline form-check-primary mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featurePromo"
+                                        name="key_features[]" value="Discount offers available">
+                                    <label class="form-check-label" for="featurePromo">
+                                        <i class="ri-price-tag-3-line me-1 text-primary"></i> Discount offers
+                                        available
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-outline form-check-danger mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureMoneyBack"
+                                        name="key_features[]" value="30-day money-back guarantee">
+                                    <label class="form-check-label" for="featureMoneyBack">
+                                        <i class="ri-refund-2-line me-1 text-danger"></i> 30-day money-back
+                                        guarantee
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-outline form-check-secondary mb-2">
+                                    <input class="form-check-input" type="checkbox" id="featureMultilingual"
+                                        name="key_features[]" value="Multilingual subtitles">
+                                    <label class="form-check-label" for="featureMultilingual">
+                                        <i class="ri-translate-2 me-1 text-secondary"></i> Multilingual
+                                        subtitles
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card -->
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Teachers</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="choices-lead-input" class="form-label">Team Lead</label>
+                                <select class="form-select" name="instructors" data-choices required
+                                    data-choices-search-false id="choices-lead-input">
+                                    <option value="Brent Gonzalez" selected>Brent Gonzalez</option>
+                                    <option value="Darline Williams">Darline Williams</option>
+                                    <option value="Sylvia Wright">Sylvia Wright</option>
+                                    <option value="Ellen Smith">Ellen Smith</option>
+                                    <option value="Jeffrey Salazar">Jeffrey Salazar</option>
+                                    <option value="Mark Williams">Mark Williams</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- end card body -->
+                    </div>
+                    <!-- end card -->
+                    <div class="text-end mb-4">
+                        <button type="reset" class="btn btn-primary w-sm">Reset</button>
+                        <button type="submit" name="add_course" value="1"
+                            class="btn btn-success btn-label waves-effect waves-light"><i
+                                class="ri-check-double-line label-icon align-middle fs-16 me-2"></i> Create
+                            Course</button>
+                    </div>
                 </div>
-            </form>
+                <!-- end col -->
+                <!-- end row -->
         </div>
-        <!-- container-fluid -->
+        </form>
     </div>
-    <!-- End Page-content -->
+    <!-- container-fluid -->
+</div>
+<!-- End Page-content -->
 
 
 
-    <!-- Modal -->
-    <div class="modal fade" id="inviteMembersModal" tabindex="-1" aria-labelledby="inviteMembersModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header p-3 ps-4 bg-success-subtle">
-                    <h5 class="modal-title" id="inviteMembersModalLabel">Members</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<!-- Modal -->
+<div class="modal fade" id="inviteMembersModal" tabindex="-1" aria-labelledby="inviteMembersModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header p-3 ps-4 bg-success-subtle">
+                <h5 class="modal-title" id="inviteMembersModalLabel">Members</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="search-box mb-3">
+                    <input type="text" class="form-control bg-light border-light" placeholder="Search here...">
+                    <i class="ri-search-line search-icon"></i>
                 </div>
-                <div class="modal-body p-4">
-                    <div class="search-box mb-3">
-                        <input type="text" class="form-control bg-light border-light" placeholder="Search here...">
-                        <i cla"ri-search-line search-icon"></i>
-                    </div>
 
-                    <div class="mb-4 d-flex align-items-center">
-                        <div class="me-2">
-                            <h5 class="mb-0 fs-13">Members :</h5>
-                        </div>
-                        <div class="avatar-group justify-content-center">
-                            <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
-                                data-bs-trigger="hover" data-bs-placement="top" title="Brent Gonzalez">
-                                <div class="avatar-xs">
-                                    <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg" alt=""
-                                        class="rounded-circle img-fluid">
-                                </div>
-                            </a>
-                            <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
-                                data-bs-trigger="hover" data-bs-placement="top" title="Sylvia Wright">
-                                <div class="avatar-xs">
-                                    <div class="avatar-title rounded-circle bg-secondary">
-                                        S
-                                    </div>
-                                </div>
-                            </a>
-                            <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
-                                data-bs-trigger="hover" data-bs-placement="top" title="Ellen Smith">
-                                <div class="avatar-xs">
-                                    <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg" alt=""
-                                        class="rounded-circle img-fluid">
-                                </div>
-                            </a>
-                        </div>
+                <div class="mb-4 d-flex align-items-center">
+                    <div class="me-2">
+                        <h5 class="mb-0 fs-13">Members :</h5>
                     </div>
-                    <div class="mx-n4 px-4" data-simplebar style="max-height: 225px;">
-                        <div class="vstack gap-3">
-                            <div class="d-flex align-items-center">
-                                <div class="avatar-xs flex-shrink-0 me-3">
-                                    <img src="<?= base_url() ?>assets/images/users/avatar-2.jpg" alt=""
-                                        class="img-fluid rounded-circle">
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Nancy Martino</a>
-                                    </h5>
-                                </div>
-                                <div class="flex-shrink-0">
-                                    <button type="button" class="btn btn-light btn-sm">Add</button>
+                    <div class="avatar-group justify-content-center">
+                        <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
+                            data-bs-trigger="hover" data-bs-placement="top" title="Brent Gonzalez">
+                            <div class="avatar-xs">
+                                <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg" alt=""
+                                    class="rounded-circle img-fluid">
+                            </div>
+                        </a>
+                        <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
+                            data-bs-trigger="hover" data-bs-placement="top" title="Sylvia Wright">
+                            <div class="avatar-xs">
+                                <div class="avatar-title rounded-circle bg-secondary">
+                                    S
                                 </div>
                             </div>
-                            <!-- end member item -->
-                            <div class="d-flex align-items-center">
-                                <div class="avatar-xs flex-shrink-0 me-3">
-                                    <div class="avatar-title bg-danger-subtle text-danger rounded-circle">
-                                        HB
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Henry Baird</a>
-                                    </h5>
-                                </div>
-                                <div class="flex-shrink-0">
-                                    <button type="button" class="btn btn-light btn-sm">Add</button>
-                                </div>
+                        </a>
+                        <a href="javascript: void(0);" class="avatar-group-item" data-bs-toggle="tooltip"
+                            data-bs-trigger="hover" data-bs-placement="top" title="Ellen Smith">
+                            <div class="avatar-xs">
+                                <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg" alt=""
+                                    class="rounded-circle img-fluid">
                             </div>
-                            <!-- end member item -->
-                            <div class="d-flex align-items-center">
-                                <div class="avatar-xs flex-shrink-0 me-3">
-                                    <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg" alt=""
-                                        class="img-fluid rounded-circle">
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Frank Hook</a></h5>
-                                </div>
-                                <div class="flex-shrink-0">
-                                    <button type="button" class="btn btn-light btn-sm">Add</button>
-                                </div>
-                            </div>
-                            <!-- end member item -->
-                            <div class="d-flex align-items-center">
-                                <div class="avatar-xs flex-shrink-0 me-3">
-                                    <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg" alt=""
-                                        class="img-fluid rounded-circle">
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Jennifer Carter</a>
-                                    </h5>
-                                </div>
-                                <div class="flex-shrink-0">
-                                    <button type="button" class="btn btn-light btn-sm">Add</button>
-                                </div>
-                            </div>
-                            <!-- end member item -->
-                            <div class="d-flex align-items-center">
-                                <div class="avatar-xs flex-shrink-0 me-3">
-                                    <div class="avatar-title bg-success-subtle text-success rounded-circle">
-                                        AC
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Alexis Clarke</a>
-                                    </h5>
-                                </div>
-                                <div class="flex-shrink-0">
-                                    <button type="button" class="btn btn-light btn-sm">Add</button>
-                                </div>
-                            </div>
-                            <!-- end member item -->
-                            <div class="d-flex align-items-center">
-                                <div class="avatar-xs flex-shrink-0 me-3">
-                                    <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg" alt=""
-                                        class="img-fluid rounded-circle">
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Joseph Parker</a>
-                                    </h5>
-                                </div>
-                                <div class="flex-shrink-0">
-                                    <button type="button" class="btn btn-light btn-sm">Add</button>
-                                </div>
-                            </div>
-                            <!-- end member item -->
-                        </div>
-                        <!-- end list -->
+                        </a>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light w-xs" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-success w-xs">Invite</button>
+                <div class="mx-n4 px-4" data-simplebar style="max-height: 225px;">
+                    <div class="vstack gap-3">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-xs flex-shrink-0 me-3">
+                                <img src="<?= base_url() ?>assets/images/users/avatar-2.jpg" alt=""
+                                    class="img-fluid rounded-circle">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Nancy Martino</a>
+                                </h5>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <button type="button" class="btn btn-light btn-sm">Add</button>
+                            </div>
+                        </div>
+                        <!-- end member item -->
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-xs flex-shrink-0 me-3">
+                                <div class="avatar-title bg-danger-subtle text-danger rounded-circle">
+                                    HB
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Henry Baird</a>
+                                </h5>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <button type="button" class="btn btn-light btn-sm">Add</button>
+                            </div>
+                        </div>
+                        <!-- end member item -->
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-xs flex-shrink-0 me-3">
+                                <img src="<?= base_url() ?>assets/images/users/avatar-3.jpg" alt=""
+                                    class="img-fluid rounded-circle">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Frank Hook</a></h5>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <button type="button" class="btn btn-light btn-sm">Add</button>
+                            </div>
+                        </div>
+                        <!-- end member item -->
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-xs flex-shrink-0 me-3">
+                                <img src="<?= base_url() ?>assets/images/users/avatar-4.jpg" alt=""
+                                    class="img-fluid rounded-circle">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Jennifer Carter</a>
+                                </h5>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <button type="button" class="btn btn-light btn-sm">Add</button>
+                            </div>
+                        </div>
+                        <!-- end member item -->
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-xs flex-shrink-0 me-3">
+                                <div class="avatar-title bg-success-subtle text-success rounded-circle">
+                                    AC
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Alexis Clarke</a>
+                                </h5>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <button type="button" class="btn btn-light btn-sm">Add</button>
+                            </div>
+                        </div>
+                        <!-- end member item -->
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-xs flex-shrink-0 me-3">
+                                <img src="<?= base_url() ?>assets/images/users/avatar-7.jpg" alt=""
+                                    class="img-fluid rounded-circle">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="fs-13 mb-0"><a href="#" class="text-body d-block">Joseph Parker</a>
+                                </h5>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <button type="button" class="btn btn-light btn-sm">Add</button>
+                            </div>
+                        </div>
+                        <!-- end member item -->
+                    </div>
+                    <!-- end list -->
                 </div>
             </div>
-            <!-- end modal-content -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light w-xs" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success w-xs">Invite</button>
+            </div>
         </div>
-        <!-- modal-dialog -->
+        <!-- end modal-content -->
     </div>
-    <!-- end modal -->
+    <!-- modal-dialog -->
+</div>
+<!-- end modal -->
 
 
-    <?php
-    include "footer.php"
-        ?>
-    <script>
+<?php
+include "footer.php"
+    ?>
+<script>
 
-        CKEDITOR.replace('about_course', {
-            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
-            filebrowserUploadMethod: 'form'
-        });
-
-        CKEDITOR.replace('what_youll_learn', {
-            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
-            filebrowserUploadMethod: 'form'
-        });
-        CKEDITOR.replace('requirements', {
-            filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
-            filebrowserUploadMethod: 'form'
-        });
-
-        // Listen for message from add category window
-      /*  window.addEventListener('message', function (event) {
-            if (event.data && event.data.category) {
-                // AJAX to reload categories
-                fetch('<?= base_url('CourseController/get_categories_ajax') ?>')
-                    .then(response => response.json())
-                    .then(data => {
-                        var select = document.getElementById('choices-categories-input');
-                        if (!select) return;
-                        select.innerHTML = '<option value="">Select Category</option>';
-                        data.forEach(function (cat) {
-                            var selected = (cat.category_name === event.data.category) ? 'selected' : '';
-                            select.innerHTML += `<option value="${cat.category_name}" ${selected}>${cat.category_name}</option>`;
-                        });
-                        // Optionally, trigger change event if needed
-                        select.dispatchEvent(new Event('change'));
-                    });
-            }
-        }); */
-document.addEventListener('DOMContentLoaded', function () {
-    const selectElement = document.getElementById('category-select');
-    const categoryChoices = new Choices(selectElement, {
-        searchEnabled: false,
-        shouldSort: false
+    CKEDITOR.replace('about_course', {
+        filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
+        filebrowserUploadMethod: 'form'
     });
 
-    // Auto-fetch and update categories on page load (or trigger elsewhere if needed)
-    fetch('<?= base_url('CourseController/get_categories_ajax') ?>')
-        .then(response => response.json())
-        .then(data => {
-            categoryChoices.clearChoices(); // Clear existing options
+    CKEDITOR.replace('what_youll_learn', {
+        filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
+        filebrowserUploadMethod: 'form'
+    });
+    CKEDITOR.replace('requirements', {
+        filebrowserUploadUrl: "<?= base_url() ?>ckeditor/file-upload",
+        filebrowserUploadMethod: 'form'
+    });
 
-            // Add default option
-            categoryChoices.setChoices([
-                { value: '', label: 'Select Category', selected: false, disabled: false }
-            ], 'value', 'label', false);
 
-            // Add fetched categories
-            data.forEach(cat => {
-                categoryChoices.setChoices([{
-                    value: cat.category_name,
-                    label: cat.category_name
-                }], 'value', 'label', false);
-            });
-        })
-        .catch(error => {
-            console.error('Error fetching categories:', error);
-        });
-});
+    document.addEventListener('DOMContentLoaded', function () {
+        const sellingPriceInput = document.getElementById('selling-price-input');
+        const currencySelect = document.getElementById('currency-select');
+        const totalAmountDisplay = document.getElementById('total-amount-display');
+
+        // Mapping for currency symbols (you can expand this)
+        const currencySymbols = {
+            'USD': '$',
+            'INR': '₹',
+            'EUR': '€',
+            'GBP': '£',
+            'JPY': '¥',
+            'AUD': 'AUD $',
+            'CAD': 'CAD $',
+            'CNY': '¥',
+            'RUB': '₽',
+            'ZAR': 'R',
+            'SGD': 'SGD $',
+            'BRL': 'BRL $'
+        };
+
+        function calculateAndDisplayTotal() {
+            const sellingPrice = parseFloat(sellingPriceInput.value);
+            const selectedCurrency = currencySelect.value;
+            const currencySymbol = currencySymbols[selectedCurrency] || ''; 
+
+            if (isNaN(sellingPrice) || sellingPrice < 0) {
+                totalAmountDisplay.textContent = 'Invalid Price';
+                return;
+            }
+
+            const platformFee = sellingPrice * 0.10; // 10% platform fee
+            const totalAmount = sellingPrice + platformFee;
+
+            // Format the number to two decimal places
+            const formattedTotal = totalAmount.toFixed(2);
+
+            totalAmountDisplay.textContent = `${currencySymbol} ${formattedTotal}`;
+        }
+
+        // Add event listeners for instant updates
+        sellingPriceInput.addEventListener('input', calculateAndDisplayTotal);
+        currencySelect.addEventListener('change', calculateAndDisplayTotal);
+
+        // Initial calculation on page load
+        calculateAndDisplayTotal();
+    });
+
 </script>

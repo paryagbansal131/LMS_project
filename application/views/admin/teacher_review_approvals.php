@@ -50,20 +50,20 @@
                                                 <tr>
                                                     <td><?= $i + 1 ?></td>
                                                     <td>
-                                                        <a href="<?= base_url('AdminController/instructor_overwiew/' . $review->teacher_id) ?>" target="_blank">
-                                                            Teacher #<?= $review->teacher_id ?>
+                                                        <a href="<?= base_url('AdminController/instructor_overwiew/' . $review->rated_to_id) ?>" target="_blank">
+                                                            Teacher #<?= $review->rated_to_id ?>
                                                         </a>
                                                     </td>
                                                     <td>
-                                                        <strong><?= htmlspecialchars($review->reviewer_name) ?></strong><br>
-                                                        <small><?= htmlspecialchars($review->reviewer_email) ?></small>
+                                                        <strong><?= ($review->f_name) ?></strong><br>
+                                                        <small><?= ($review->email) ?></small>
                                                     </td>
                                                     <td>
                                                         <span class="badge bg-warning text-dark">
                                                             <i class="ri-star-fill"></i> <?= number_format($review->rating, 1) ?>
                                                         </span>
                                                     </td>
-                                                    <td><?= nl2br(htmlspecialchars($review->comment)) ?></td>
+                                                    <td><?= nl2br(($review->description)) ?></td>
                                                     <td><?= date('d M Y, H:i', strtotime($review->created_at)) ?></td>
                                                     <td>
                                                         <a href="<?= base_url('AdminController/approve_teacher_review/' . $review->id) ?>" class="btn btn-success btn-sm mb-1">

@@ -83,7 +83,7 @@ $currency_icons = [
                 <?php if (!empty($courses)): ?>
                     <?php foreach ($courses as $course): ?>
                         <div class="col-xxl-3 col-lg-4 col-md-6 col-sm-12 mb-4">
-                            <div class="card card-height-100 h-100">
+                            <div class="card card-height-100 h-100 " style="width: min-content;">
                                 <div class="card-body">
                                     <div class="d-flex flex-column h-100">
                                         <!-- Header with Date and Actions -->

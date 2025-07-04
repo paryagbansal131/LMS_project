@@ -17,6 +17,8 @@ class AdminController extends CI_Controller
         $this->load->model('CourseModel');
         $this->load->model('CategoryModel');
         $this->load->model('SkillModel');
+        $this->load->model('PaymentModel');
+        $this->load->model('OrderModel');
         $this->load->model('QualificationModel');
         $this->load->model('DocumentModel');
         $this->load->model('SiteSettingsModel');
@@ -149,14 +151,14 @@ class AdminController extends CI_Controller
     public function site_settings()
     {
         $data = $this->data;
-        
+
         // Get 2FA status for current admin
         $two_factor_status = $this->SiteSettingsModel->isTwoFactorEnabled($this->user_id, 'admin');
         $data['two_factor_enabled'] = $two_factor_status;
-        
+
         // Get SMTP settings
         $data['smtp_settings'] = $this->SiteSettingsModel->getSmtpSettings();
-        
+
         $this->load->view('admin/site_settings', $data);
     }
     public function permissions()
@@ -175,10 +177,7 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/pass_reset', $this->data);
     }
-    public function earnings()
-    {
-        $this->load->view('admin/earnings', $this->data);
-    }
+
 
 
     // teacher controles
@@ -188,8 +187,9 @@ class AdminController extends CI_Controller
         $this->load->model('AdminModel');
         $this->load->model('SkillModel');
         $limit = 12;
-        $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
-        if ($page < 1) $page = 1;
+        $page = $this->input->get('page') ? (int) $this->input->get('page') : 1;
+        if ($page < 1)
+            $page = 1;
         $offset = ($page - 1) * $limit;
 
         // Get filters from GET
@@ -213,9 +213,9 @@ class AdminController extends CI_Controller
         $total_pages = ceil($total_teachers / $limit);
 
         $data = $this->data;
-        $data['teachers'] = $teachers;
         $data['current_page'] = $page;
         $data['total_pages'] = $total_pages;
+        $data['teachers'] = $teachers;
         $data['total_teachers'] = $total_teachers;
         $data['all_skills'] = $this->SkillModel->get_unique_skills();
         $data['selected_skills'] = $filters['skills'] ?? [];
@@ -242,9 +242,9 @@ class AdminController extends CI_Controller
         $qualification_count = $this->QualificationModel->get_qualification_count($teacher->teacher_id);
         $experience_count = $this->ExperienceModel->get_experience_count($teacher->teacher_id);
         $skills_count = $this->SkillModel->get_skills_count($teacher->teacher_id);
-        
+
         $data['profile_completion'] = $this->calculate_profile_completion($teacher, $qualification_count, $experience_count, $skills_count);
-        
+
         $data['teacher'] = $teacher;
         $data['active_tab'] = $this->input->get('tab') ?? '';
         $this->load->view('admin/instructor_overwiew', $data);
@@ -284,7 +284,7 @@ class AdminController extends CI_Controller
                 $filled++;
             }
         }
-        $total_fields = count($fields) + 3; 
+        $total_fields = count($fields) + 3;
 
         if ($qualification_count > 0)
             $filled++;
@@ -1151,7 +1151,7 @@ class AdminController extends CI_Controller
 
         if (($success_count > 0) == $skill_count) {
             $this->session->set_flashdata('success', $success_count . ' skill(s) added successfully!');
-            redirect('AdminController/instructor_overwiew/' . $table_teacher_id );
+            redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
         } else {
             $this->session->set_flashdata('error', 'Failed to add skill!');
             $data['title'] = 'Add New Skill';
@@ -1203,7 +1203,7 @@ class AdminController extends CI_Controller
                 redirect('AdminController/instructor_overwiew/' . $teacher->id);
             } else {
                 $this->session->set_flashdata('error', 'Failed to create qualification');
-                redirect('AdminController/instructor_overwiew/' . $teacher->id );
+                redirect('AdminController/instructor_overwiew/' . $teacher->id);
             }
         }
     }
@@ -1233,8 +1233,9 @@ class AdminController extends CI_Controller
     {
         $this->load->model('StudentModel');
         $limit = 12;
-        $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
-        if ($page < 1) $page = 1;
+        $page = $this->input->get('page') ? (int) $this->input->get('page') : 1;
+        if ($page < 1)
+            $page = 1;
         $offset = ($page - 1) * $limit;
         $total_students = $this->StudentModel->count_all_students();
         $total_pages = ceil($total_students / $limit);
@@ -1264,7 +1265,8 @@ class AdminController extends CI_Controller
         $this->load->view('admin/student_overview_admin', $data);
     }
 
-    public function upload_document() {
+    public function upload_document()
+    {
         $teacher_id = $this->input->post('teacher_id');
         $table_teacher_id = $this->input->post('table_teacher_id');
         $document_name = $this->input->post('document_name');
@@ -1273,17 +1275,17 @@ class AdminController extends CI_Controller
         $certification_link = $this->input->post('certification_link');
         $file_path = null;
 
-        
+
         if (!empty($_FILES['document_file']['name'])) {
-            
-            $config['upload_path']   = "./uploads/docments";
+
+            $config['upload_path'] = "./uploads/docments";
             $config['allowed_types'] = 'pdf|jpg|jpeg|png|doc|docx|svg|webp|gif|bmp|tiff|txt|xls|xlsx|ppt|pptx';
-            $config['max_size']      = 9216; // 9 MB
-            $config['file_name']     = 'doc_' . $teacher_id . '_' . time();
-            $config['encrypt_name']  = FALSE;
-        
+            $config['max_size'] = 9216; // 9 MB
+            $config['file_name'] = 'doc_' . $teacher_id . '_' . time();
+            $config['encrypt_name'] = FALSE;
+
             $this->load->library('upload', $config);
-        
+
             if ($this->upload->do_upload('document_file')) {
                 $upload_data = $this->upload->data();
                 $file_path = 'uploads/documents/' . $upload_data['file_name'];
@@ -1295,7 +1297,7 @@ class AdminController extends CI_Controller
                 return;
             }
         }
-        
+
 
         $data = [
             'teacher_id' => $teacher_id,
@@ -1307,17 +1309,18 @@ class AdminController extends CI_Controller
         ];
         $this->DocumentModel->insert_document($data);
         $this->session->set_flashdata('success', 'Document uploaded successfully!');
-        redirect('AdminController/instructor_overwiew/' . $table_teacher_id );
+        redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
     }
 
-    public function delete_document($id, $teacher_id) {
+    public function delete_document($id, $teacher_id)
+    {
         $doc = $this->DocumentModel->get_document($id);
         if ($doc && $doc->file_path && file_exists('./' . $doc->file_path)) {
             unlink('./' . $doc->file_path);
         }
         $this->DocumentModel->delete_document($id);
         $this->session->set_flashdata('success', 'Document deleted successfully!');
-        redirect('AdminController/instructor_overwiew/' . $teacher_id );
+        redirect('AdminController/instructor_overwiew/' . $teacher_id);
     }
 
     public function edit_student($id)
@@ -1407,11 +1410,11 @@ class AdminController extends CI_Controller
     {
         $data = $this->data;
         $data['smtp_settings'] = $this->SiteSettingsModel->getSmtpSettings();
-        
+
         $this->load->view('admin/smtp_settings', $data);
     }
 
-   
+
     public function update_smtp_settings()
     {
         if ($this->input->method() == 'post') {
@@ -1430,14 +1433,14 @@ class AdminController extends CI_Controller
             ];
 
             $result = $this->SiteSettingsModel->updateSmtpSettings($smtp_data);
-            
+
             if ($result) {
                 $this->session->set_flashdata('success', 'SMTP settings updated successfully!');
             } else {
                 $this->session->set_flashdata('error', 'Failed to update SMTP settings.');
             }
         }
-        
+
         redirect('AdminController/smtp_settings');
     }
 
@@ -1458,14 +1461,14 @@ class AdminController extends CI_Controller
             ];
 
             $result = $this->SiteSettingsModel->testSmtpConnection($smtp_data);
-            
+
             if ($result) {
                 $this->session->set_flashdata('success', 'SMTP connection test successful!');
             } else {
                 $this->session->set_flashdata('error', 'SMTP connection test failed. Please check your settings.');
             }
         }
-        
+
         redirect('AdminController/smtp_settings');
     }
 
@@ -1475,13 +1478,13 @@ class AdminController extends CI_Controller
     public function enable_two_factor()
     {
         $result = $this->SiteSettingsModel->enableTwoFactorAuth($this->user_id, 'admin', '', '');
-        
+
         if ($result) {
             $this->session->set_flashdata('success', 'Two-factor authentication enabled successfully!');
         } else {
             $this->session->set_flashdata('error', 'Failed to enable two-factor authentication.');
         }
-        
+
         redirect('AdminController/site_settings');
     }
 
@@ -1491,13 +1494,13 @@ class AdminController extends CI_Controller
     public function disable_two_factor()
     {
         $result = $this->SiteSettingsModel->disableTwoFactorAuth($this->user_id, 'admin');
-        
+
         if ($result) {
             $this->session->set_flashdata('success', 'Two-factor authentication disabled successfully!');
         } else {
             $this->session->set_flashdata('error', 'Failed to disable two-factor authentication.');
         }
-        
+
         redirect('AdminController/site_settings');
     }
 
@@ -1511,13 +1514,13 @@ class AdminController extends CI_Controller
             $this->session->set_flashdata('error', 'Two-factor authentication must be enabled before generating backup codes.');
             redirect('AdminController/site_settings');
         }
-        
+
         // Generate backup codes
         $backup_codes = $this->SiteSettingsModel->generateBackupCodes($this->user_id, 'admin', 10, 8);
-        
+
         $data = $this->data;
         $data['backup_codes'] = $backup_codes;
-        
+
         $this->load->view('admin/backup_codes', $data);
     }
 
@@ -1529,7 +1532,7 @@ class AdminController extends CI_Controller
         if ($this->input->is_ajax_request()) {
             $code = $this->input->post('code');
             $result = $this->SiteSettingsModel->verifyTwoFactorCode($this->user_id, 'admin', $code);
-            
+
             echo json_encode(['success' => $result]);
         }
     }
@@ -1546,17 +1549,20 @@ class AdminController extends CI_Controller
     }
 
     // ==================== TEACHER REVIEW APPROVAL ====================
-    public function teacher_review_approvals() {
+    public function teacher_review_approvals()
+    {
         $data = $this->data;
         $data['pending_reviews'] = $this->TeacherModel->getPendingReviews();
         $this->load->view('admin/teacher_review_approvals', $data);
     }
-    public function approve_teacher_review($review_id) {
+    public function approve_teacher_review($review_id)
+    {
         $this->TeacherModel->approveReview($review_id);
         $this->session->set_flashdata('success', 'Review approved successfully.');
         redirect('AdminController/teacher_review_approvals');
     }
-    public function reject_teacher_review($review_id) {
+    public function reject_teacher_review($review_id)
+    {
         $this->TeacherModel->rejectReview($review_id);
         $this->session->set_flashdata('success', 'Review rejected.');
         redirect('AdminController/teacher_review_approvals');
@@ -1575,7 +1581,9 @@ class AdminController extends CI_Controller
             $this->session->set_flashdata('error', 'Teacher not found.');
             redirect('AdminController/view_teachers');
         }
-        $teacher_skills = array_map(function($s) { return $s->skill; }, $this->SkillModel->get_skills_by_teacher($teacher->teacher_id));
+        $teacher_skills = array_map(function ($s) {
+            return $s->skill;
+        }, $this->SkillModel->get_skills_by_teacher($teacher->teacher_id));
         $data['teacher'] = $teacher;
         $data['teacher_skills'] = $teacher_skills;
         if ($this->input->post('update_teacher')) {
@@ -1642,5 +1650,256 @@ class AdminController extends CI_Controller
         $this->load->view('admin/edit_teacher', $data);
     }
 
+
+    // Payment Settings Methods
+    public function payment_settings()
+    {
+        // Fetch bank account details
+        $data['account_details'] = $this->PaymentModel->get_account_details();
+
+        // Fetch payment gateways and API keys for the tables
+        $data['payment_gateways'] = $this->PaymentModel->get_all_gateways();
+        $data['api_keys'] = $this->PaymentModel->get_all_api_keys();
+
+        $this->load->view('admin/payment_settings', $data); // Load your view file
+    }
+    public function updateAccountDetails()
+    {
+        $id = $this->input->post('account_id');
+        $data = array(
+            'holder_name' => $this->input->post('h_name'),
+            'account_nb' => $this->input->post('accont_nb'),
+            'ifsc_code' => $this->input->post('ifsc'),
+            'bank_name' => $this->input->post('b_name'),
+            'branch' => $this->input->post('brnh'),
+            'city' => $this->input->post('city'),
+            'address' => $this->input->post('address'),
+            'status' => $this->input->post('account_Status'),
+            'updated_at' => date('Y-m-d H:i:s')
+        );
+
+        if (empty($id)) { // If no ID is passed, it's a new entry
+            $data['created_at'] = date('Y-m-d H:i:s');
+            $data['for_method'] = 'N/A';
+
+            $direct = array(
+                'method' => 'direct_transfer',
+                'status' => $data['status'],
+                'gateway_name' => 'direct_transfer gateway',
+                'gateway_type' => 'direct_transfer',
+                'gateway_created_at' => date('Y-m-d H:i:s')
+            );
+
+            $this->PaymentModel->update_or_insert_direct_transfer($direct);
+
+            if ($this->PaymentModel->update_or_insert_account_details($data)) {
+                $this->session->set_flashdata('success', 'Account details added successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to add account details.');
+            }
+        } else { // Update existing
+            $direct = array(
+                'method' => 'direct_transfer',
+                'status' => $data['status'],
+                'gateway_updated_at' => date('Y-m-d H:i:s')
+            );
+            $this->PaymentModel->update_or_insert_direct_transfer($direct, 'direct_transfer');
+            if ($this->PaymentModel->update_or_insert_account_details($data, $id)) {
+                $this->session->set_flashdata('success', 'Account details updated successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to update account details.');
+            }
+        }
+
+        redirect(base_url() . 'payment_settings'); // Redirect back to the settings page
+    }
+
+    public function saveGateway()
+    {
+        $id = $this->input->post('gateway_id');
+        $data = array(
+            'gateway_name' => $this->input->post('gatename'),
+            'gateway_type' => $this->input->post('gatetype'),
+            'method' => $this->input->post('mthd'),
+            'status' => $this->input->post('gatestatus'),
+            'gateway_updated_at' => date('Y-m-d H:i:s')
+        );
+
+        if (empty($id)) {
+            $data['gateway_created_at'] = date('Y-m-d H:i:s');
+            if ($this->PaymentModel->add_gateway($data)) {
+                $this->session->set_flashdata('success', 'Payment gateway added successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to add payment gateway.');
+            }
+        } else { // Update existing gateway
+            if ($this->PaymentModel->update_gateway($id, $data)) {
+                $this->session->set_flashdata('success', 'Payment gateway updated successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to update payment gateway.');
+            }
+        }
+
+        redirect(base_url() . 'payment_settings');
+    }
+    public function deleteGateway($id)
+    {
+        if ($this->PaymentModel->delete_gateway($id)) {
+            $this->session->set_flashdata('success', 'Payment gateway deleted successfully!');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to delete payment gateway.');
+        }
+        redirect(base_url() . 'payment_settings');
+    }
+    public function saveApiKey()
+    {
+        $id = $this->input->post('api_key_id');
+        $data = array(
+            'gateway' => $this->input->post('gate'),
+            'api_key' => $this->input->post('api'),
+            'api_secret' => $this->input->post('secret'),
+            'status' => $this->input->post('api_key_status'),
+            'key_updated_at' => date('Y-m-d H:i:s')
+        );
+
+        if (empty($id)) { // Add new API key
+            $data['key_created_at'] = date('Y-m-d H:i:s');
+            if ($this->PaymentModel->add_api_key($data)) {
+                $this->session->set_flashdata('success', 'API Key added successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to add API Key.');
+            }
+        } else { // Update existing API key
+            if ($this->PaymentModel->update_api_key($id, $data)) {
+                $this->session->set_flashdata('success', 'API Key updated successfully!');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to update API Key.');
+            }
+        }
+
+        redirect(base_url() . 'payment_settings');
+    }
+    public function deleteApiKey($id)
+    {
+        if ($this->PaymentModel->delete_api_key($id)) {
+            $this->session->set_flashdata('success', 'API Key deleted successfully!');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to delete API Key.');
+        }
+        redirect(base_url() . 'payment_settings');
+    }
+
+
+    // ordere approval methods
+    public function admin_order_approval()
+    {
+        $this->load->model('OrderModel');
+        $data['pending_orders'] = $this->OrderModel->get_pending_orderd();
+        $data['approved_orders'] = $this->OrderModel->get_approved_orderd();
+        $data['rejected_orders'] = $this->OrderModel->get_rejected_orderd();
+
+        $this->load->view('admin/admin_order_approval', $data);
+    }
+    public function approve_order($order_id)
+    {
+        if (!$order_id) {
+            $this->session->set_flashdata('error', 'Invalid order ID.');
+            redirect('admin_order_approval');
+        }
+
+        $this->load->model('OrderModel');
+        if ($this->OrderModel->approveOrder($order_id)) {
+            $this->session->set_flashdata('success', 'Order approved and course access granted (if applicable).');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to approve order.');
+        }
+        redirect('admin_order_approval');
+    }
+    public function reject_order($order_id)
+    {
+        if (!$order_id) {
+            $this->session->set_flashdata('error', 'Invalid order ID.');
+            redirect('admin_order_approval');
+        }
+
+        $this->load->model('OrderModel');
+        if ($this->OrderModel->rejectOrder($order_id)) {
+            $this->session->set_flashdata('success', 'Order rejected successfully.');
+        } else {
+            $this->session->set_flashdata('error', 'Failed to reject order.');
+        }
+        redirect('admin_order_approval');
+    }
+
+
+
+    // Site Settings Methods
+    public function site_image_settings()
+    {
+        $data['settings'] = $this->SiteSettingsModel->getSiteAppearanceSettings();
+        $this->load->view('admin/icon_upload', $data);
+    }
+
+    public function upload_site_image()
+    {
+        $setting_type = $this->input->post('setting_type'); // 'site_logo', 'animation_icon', 'favicon'
+        $field_name = $this->input->post('field_name'); // 'site_logo_path'
+
+        if (empty($setting_type) || empty($field_name)) {
+            $this->session->set_flashdata('error', 'Invalid setting type or field name.');
+            redirect('AdminController/site_image_settings');
+        }
+
+        // --- Upload Configuration ---
+        $config['upload_path'] = './uploads/site_images/';
+        $config['allowed_types'] = 'gif|jpg|png|svg|ico';
+        $config['max_size'] = 2048;
+        $config['max_width'] = 2000; // Max width 
+        $config['max_height'] = 2000; // Max height
+        $config['file_name'] = $setting_type . '_' . time();
+
+        $this->upload->initialize($config);
+
+        if (!$this->upload->do_upload($setting_type)) {
+            $error = $this->upload->display_errors();
+            $this->session->set_flashdata('error', 'Upload failed for ' . $setting_type . ': ' . $error);
+        } else {
+            $upload_data = $this->upload->data();
+            $file_path = 'uploads/site_images/' . $upload_data['file_name'];
+
+            // Save the file path to the database
+            if ($this->SiteSettingsModel->updateSetting($field_name, $file_path)) {
+                $this->session->set_flashdata('success', ucfirst(str_replace('_', ' ', $setting_type)) . ' updated successfully.');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to save ' . $setting_type . ' path to database.');
+            }
+        }
+
+        redirect('AdminController/site_image_settings');
+    }
+    public function earnings()
+    {
+
+        $data = $this->data;
+        $orders = $this->OrderModel->get_all_orders();
+        $total_profit = $total_earnings = 0;
+
+        foreach ($orders as $order) {
+            $total_earnings += $order->course_price;
+
+            if ($order->status == '1') {
+                $platform_fee = 0.10 * $order->course_price;
+                $total_profit +=  $platform_fee;
+            }
+
+        }
+        $data['orders'] = $orders;
+        $data['total_profit'] = $total_profit;
+        $data['total_earnings'] = $total_earnings;
+        $data['total_orders'] = count($orders);
+        // $data['total_pending_orders'] = $this->OrderModel->get_pending_orders();
+
+        $this->load->view('admin/earnings', $data);
+    }
 }
 

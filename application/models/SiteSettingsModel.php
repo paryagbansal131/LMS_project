@@ -230,5 +230,55 @@ class SiteSettingsModel extends CI_Model
     }
 
 
+    // site image settings
+    public function getSiteAppearanceSettings()
+    {
+        $query = $this->db->get_where('site_image_settings', ['id' => 1]);
+        return $query->row(); // Returns a single row object
+    }
+
+    public function updateSetting($field_name, $file_path)
+    {
+        $data = [
+            $field_name => $file_path,
+            'updated_at' => date('Y-m-d H:i:s')
+        ];
+        // Check if the row exists, if not, insert (for the first time)
+        if ($this->db->get_where('site_image_settings', ['id' => 1])->num_rows() > 0) {
+            $this->db->where('id', 1);
+            return $this->db->update('site_image_settings', $data);
+        } else {
+            $data['id'] = 1; // Ensure ID is 1 for the first insert
+            $data['created_at'] = date('Y-m-d H:i:s');
+            return $this->db->insert('site_image_settings', $data);
+        }
+    }
+
+    // If you chose the 'site_settings' table (key-value pairs)
+    /*
+    public function getSetting($key) {
+        $query = $this->db->get_where('site_image_settings', ['setting_key' => $key]);
+        return $query->row();
+    }
+    public function updateSetting($key, $value) {
+        $data = [
+            'setting_value' => $value,
+            'updated_at' => date('Y-m-d H:i:s')
+        ];
+        $this->db->where('setting_key', $key);
+        if ($this->db->update('site_image_settings', $data)) {
+            return true;
+        } else {
+            // If it failed to update, maybe the key doesn't exist, so insert
+            $data['setting_key'] = $key;
+            $data['created_at'] = date('Y-m-d H:i:s');
+            return $this->db->insert('site_image_settings', $data);
+        }
+    }
+    public function getAllSettings() {
+        $query = $this->db->get('site_image_settings');
+        return $query->result(); // Or transform to associative array for easier access
+    }
+    */
 
 }

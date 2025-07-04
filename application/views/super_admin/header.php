@@ -683,12 +683,12 @@
                             </a>
                         </li> <!-- end Dashboard  -->
 
-                        <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>courses_super_admin" role="button"
+                        <!-- <li class="nav-item">
+                            <a class="nav-link menu-link" href="< ?= base_url() ?>courses_super_admin" role="button"
                                 aria-expanded="false" aria-controls="sidebarCourses">
                                 <i class="ri-apps-2-line"></i> <span data-key="t-apps">Courses</span>
                             </a>
-                        </li>
+                        </li> -->
 
 
                         <li class="nav-item">
@@ -714,13 +714,13 @@
                             </div>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>report_analytics_super_admin" role="button"
+                        <!-- <li class="nav-item">
+                            <a class="nav-link menu-link" href="< ?= base_url() ?>report_analytics_super_admin" role="button"
                                 aria-expanded="false" aria-controls="sidebarAuth">
                                 <i class="ri-file-list-3-line"></i> <span data-key="t-authentication">Reports and
                                     Analytics</span>
                             </a>
-                        </li>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="<?= base_url() ?>site_settings_super_admin" role="button"
                                 aria-expanded="false" aria-controls="sidebarAuth">
@@ -751,16 +751,23 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>earnings_super_admin" role="button"
+                            <a class="nav-link menu-link" href="<?= base_url() ?>features" role="button"
                                 aria-expanded="false" aria-controls="sidebarEarnings">
-                                <i class="ri-hand-coin-line"></i> <span data-key="t-pages">Earnings</span>
+                                <i class="ri-hand-coin-line"></i> <span data-key="t-pages">Features settings</span>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="<?= base_url() ?>live_classes_super_admin" d role="button"
+                            <a class="nav-link menu-link" href="<?= base_url() ?>roles" d role="button"
                                 aria-expanded="false" aria-controls="sidebarLiveClasses">
-                                <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Live Classes</span>
+                                <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Role management</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="<?= base_url() ?>access_codes_admin" d role="button"
+                                aria-expanded="false" aria-controls="sidebarLiveClasses">
+                                <i class="ri-stack-line"></i> <span data-key="t-advance-ui">Access Codes Admin</span>
                             </a>
                         </li>
                     </ul>
