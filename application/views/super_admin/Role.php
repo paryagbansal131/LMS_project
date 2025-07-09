@@ -22,73 +22,86 @@
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title mb-0">User Role Assignments</h4>
-                        </div><div class="card-body">
+                        </div>
+                        <div class="card-body">
                             <div class="listjs-table" id="roleAssignmentsList">
                                 <div class="row g-4 mb-3">
                                     <div class="col-sm-auto d-flex gap-2">
                                         <div>
-                                            <button type="button" class="btn btn-info add-btn" data-bs-toggle="modal"
-                                                id="create-assignment-btn" data-bs-target="#showAssignmentModal"><i
-                                                    class="ri-add-line align-bottom me-1"></i> Assign
-                                                Role</button>
+                                            <!-- < ?php if (!isset($role_assignments) || count($role_assignments) < 3) { ?> -->
+                                                <button type="button" class="btn btn-info add-btn" data-bs-toggle="modal"
+                                                    id="create-assignment-btn" data-bs-target="#showAssignmentModal"><i
+                                                        class="ri-add-line"></i></button>
+                                            <!-- < ?php } ?> -->
                                         </div>
-                                        </div>
+                                    </div>
                                 </div>
 
                                 <div class="table-responsive table-card mt-3 mb-1">
                                     <table class="table align-middle table-nowrap" id="assignmentsTable">
-                                            <thead class="table-light">
-                                                <tr>
-                                                    <th scope="col">ID</th>
-                                                    <th  data-sort="user_id">User ID</th>
-                                                    <th  data-sort="role_name">Assigned Role</th>
-                                                    <th  data-sort="status">Status</th>
-                                                    <th  data-sort="created_at">Created At</th>
-                                                    <th  data-sort="action">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="list form-check-all">
-                                                <?php if (isset($role_assignments) && !empty($role_assignments)): ?>
-                                                    <?php foreach ($role_assignments as $assignment): ?>
-                                                        <tr>
-                                                            <td><?php echo $assignment->id; ?></td>
-                                                            <td class="user_id"><?php echo $assignment->user_id; ?></td>
-                                                            <td class="role_name"><?php echo $assignment->role; ?></td>
-                                                            <td class="status"><?php echo $assignment->status; ?></td>
-                                                            <td class="created_at"><?php echo $assignment->created_at; ?></td>
-                                                            <td>
-                                                                <div class="d-flex gap-2">
-                                                                    <div class="edit">
-                                                                        <button class="btn btn-sm btn-info edit-item-btn"
-                                                                            data-bs-toggle="modal"
-                                                                            data-bs-target="#showAssignmentModal"
-                                                                            data-assignment-id="<?php echo $assignment->id; ?>"
-                                                                            data-assignment-userid="<?php echo htmlspecialchars($assignment->user_id); ?>"
-                                                                            data-assignment-role="<?php echo htmlspecialchars($assignment->role); ?>"
-                                                                            data-assignment-status="<?php echo htmlspecialchars($assignment->status); ?>">Edit</button>
-                                                                    </div>
-                                                                    <div class="remove">
-                                                                        <button class="btn btn-sm btn-danger remove-item-btn"
-                                                                            data-bs-toggle="modal"
-                                                                            data-bs-target="#deleteAssignmentModal"
-                                                                            data-assignment-id="<?php echo $assignment->id; ?>">Delete</button>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    <?php endforeach; ?>
-                                                <?php else: ?>
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th scope="col">ID</th>
+                                                <th data-sort="role_name">Assigned Role</th>
+                                                <th data-sort="status">Status</th>
+                                                <th data-sort="created_at">Created At</th>
+                                                <th data-sort="action">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="list form-check-all">
+                                            <?php if (isset($role_assignments) && !empty($role_assignments)): ?>
+                                                <?php foreach ($role_assignments as $assignment): ?>
                                                     <tr>
-                                                        <td colspan="5" class="text-center">No role assignments found</td> </tr>
-                                                <?php endif; ?>
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                                        <td><?php echo $assignment->id; ?></td>
+                                                        <td class="role_name"><?php echo $assignment->role; ?></td>
+                                                        <td class="status"><?php echo $assignment->status; ?></td>
+                                                        <td class="created_at"><?php echo $assignment->created_at; ?></td>
+                                                        <td>
+                                                            <div class="d-flex gap-2">
+                                                                <div class="edit">
+                                                                    <button class="btn btn-sm btn-info edit-item-btn"
+                                                                        data-bs-toggle="modal"
+                                                                        data-bs-target="#showAssignmentModal"
+                                                                        data-assignment-id="<?php echo $assignment->id; ?>"
+                                                                        data-assignment-role="<?php echo ($assignment->role); ?>"
+                                                                        data-assignment-status="<?php echo ($assignment->status); ?>"><i class="ri-edit-2-line"> </i></button>
+                                                                </div>
+                                                                <div class="remove">
+                                                                    <button class="btn btn-sm btn-danger remove-item-btn"
+                                                                        data-bs-toggle="modal"
+                                                                        data-bs-target="#deleteAssignmentModal"
+                                                                        data-assignment-id="<?php echo $assignment->id; ?>"><i class=" ri-indeterminate-circle-line" ></i></button>
+                                                                </div>
+                                                                <div class="remove">
+                                                                    <a href="<?= base_url('permissions/' . $assignment->id) ?>"
+                                                            class="btn btn-primary btn-sm"><i class=" ri-key-2-line"></i> </a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                <?php endforeach; ?>
+                                            <?php else: ?>
+                                                <tr>
+                                                    <td colspan="5" class="text-center">No role assignments found</td>
+                                                </tr>
+                                            <?php endif; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+
+
+                                
                             </div>
-                        </div></div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </div>
-        </div><div class="modal fade" id="showAssignmentModal" tabindex="-1" aria-labelledby="assignmentModalLabel" aria-hidden="true">
+    </div>
+    <div class="modal fade" id="showAssignmentModal" tabindex="-1" aria-labelledby="assignmentModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header bg-light p-3">
@@ -98,17 +111,14 @@
                 <form id="assignment-form" action="" method="post" autocomplete="off">
                     <div class="modal-body">
                         <input type="hidden" name="id" id="assignment_id" value="">
-
-                        <div class="mb-3">
-                            <label for="assignment_user_id" class="form-label">User ID</label>
-                            <input type="number" id="assignment_user_id" name="user_id" class="form-control"
-                                placeholder="Enter User ID" required />
-                        </div>
-
                         <div class="mb-3">
                             <label for="assignment_role_name" class="form-label">Assigned Role</label>
-                            <input type="text" id="assignment_role_name" name="role_name" class="form-control"
-                                placeholder="Enter Role Name (e.g., admin, teacher)" required />
+                            <select class="form-select" id="assignment_role_name" name="role_name" required>
+                                <option value="">Select Role</option>
+                                <option value="admin">Admin</option>
+                                <option value="teacher">Teacher</option>
+                                <option value="manager">Manager</option>
+                            </select>
                         </div>
 
                         <div class="mb-3">
@@ -150,7 +160,8 @@
                     </div>
                     <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
                         <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
-                        <button type="button" id="confirmDeleteAssignment" class="btn w-sm btn-danger">Yes, Delete It!</button>
+                        <button type="button" id="confirmDeleteAssignment" class="btn w-sm btn-danger">Yes, Delete
+                            It!</button>
                     </div>
                 </div>
             </div>
@@ -163,7 +174,6 @@
         document.addEventListener('DOMContentLoaded', function () {
             const assignmentForm = document.getElementById('assignment-form');
             const assignmentIdInput = document.getElementById('assignment_id');
-            const assignmentUserIdInput = document.getElementById('assignment_user_id');
             const assignmentRoleNameInput = document.getElementById('assignment_role_name');
             const assignmentStatusSelect = document.getElementById('assignment_status');
             const assignmentModalLabel = document.getElementById('assignmentModalLabel');
@@ -174,15 +184,12 @@
                 assignmentModalLabel.textContent = 'Assign New Role';
                 assignmentForm.action = '<?= base_url('RoleController/create') ?>'; // Set action for add
                 assignmentIdInput.value = '';
-                assignmentUserIdInput.value = '';
                 assignmentRoleNameInput.value = '';
                 assignmentStatusSelect.value = ''; // Reset select
                 assignmentSubmitBtn.textContent = 'Assign Role';
 
-                // Re-enable user_id and role_name for new assignment
-                assignmentUserIdInput.readOnly = false;
+                // Re-enable role_name for new assignment
                 assignmentRoleNameInput.readOnly = false;
-                assignmentUserIdInput.setAttribute('required', 'required'); // Ensure required on add
                 assignmentRoleNameInput.setAttribute('required', 'required'); // Ensure required on add
             });
 
@@ -191,26 +198,21 @@
                 btn.addEventListener('click', function () {
                     assignmentModalLabel.textContent = 'Edit Role Assignment';
                     const assignmentId = this.getAttribute('data-assignment-id');
-                    const assignmentUserId = this.getAttribute('data-assignment-userid');
                     const assignmentRole = this.getAttribute('data-assignment-role');
                     const assignmentStatus = this.getAttribute('data-assignment-status');
 
                     assignmentForm.action = '<?= base_url('RoleController/update/') ?>' + assignmentId; // Set action for update
                     assignmentIdInput.value = assignmentId;
-                    assignmentUserIdInput.value = assignmentUserId;
                     assignmentRoleNameInput.value = assignmentRole;
                     assignmentStatusSelect.value = assignmentStatus;
                     assignmentSubmitBtn.textContent = 'Update Assignment';
 
-                    // Disable user_id and role_name for editing, as they typically don't change
-                    // assignmentUserIdInput.readOnly = true;
-                    // assignmentRoleNameInput.readOnly = true;
-                    assignmentUserIdInput.removeAttribute('required'); // No longer required for partial update
+                    // Disable role_name for editing, as it typically doesn't change
+                    assignmentRoleNameInput.readOnly = true;
                     assignmentRoleNameInput.removeAttribute('required'); // No longer required for partial update
                 });
             });
 
-            // --- Single Delete Assignment ---
             let assignmentToDeleteId = null;
             document.querySelectorAll('#assignmentsTable .remove-item-btn').forEach(function (btn) {
                 btn.addEventListener('click', function () {
@@ -223,38 +225,5 @@
                     window.location.href = '<?= base_url('RoleController/delete/') ?>' + assignmentToDeleteId;
                 }
             });
-
-            // --- Removed Bulk Delete Assignments JavaScript ---
-            // document.getElementById('select-all-assignments').addEventListener('change', function () {
-            //     document.querySelectorAll('.assignment-checkbox').forEach(cb => {
-            //         cb.checked = this.checked;
-            //     });
-            // });
-
-            // document.getElementById('deleteSelectedAssignmentsBtn').addEventListener('click', function (e) {
-            //     const selectedCount = document.querySelectorAll('.assignment-checkbox:checked').length;
-            //     const modalElement = document.getElementById('deleteSelectedAssignmentsModal');
-            //     const modalBodyError = modalElement.querySelector('.selected-assignments-error');
-            //     const modalBodyCount = document.getElementById('selected-assignments-count');
-            //     const confirmBtn = document.getElementById('confirmDeleteSelectedAssignments');
-
-            //     if (selectedCount === 0) {
-            //         e.preventDefault();
-            //         modalBodyError.textContent = 'Please select at least one role assignment to delete.';
-            //         modalBodyError.style.display = 'block';
-            //         modalBodyCount.style.display = 'none';
-            //         confirmBtn.style.display = 'none';
-            //         new bootstrap.Modal(modalElement).show();
-            //     } else {
-            //         modalBodyCount.textContent = `You are about to delete ${selectedCount} role assignment(s).`;
-            //         modalBodyCount.style.display = 'block';
-            //         modalBodyError.style.display = 'none';
-            //         confirmBtn.style.display = 'inline-block';
-            //     }
-            // });
-
-            // document.getElementById('confirmDeleteSelectedAssignments').addEventListener('click', function () {
-            //     document.getElementById('assignments-form').submit();
-            // });
         });
     </script>

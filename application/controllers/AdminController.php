@@ -27,15 +27,15 @@ class AdminController extends CI_Controller
         // teacher controles from line from 215 to 1390
 
 
-        // $this->user_id = $this->session->userdata('temp_user_id');
-        // $this->role = $this->session->userdata('temp_role');
+        $this->user_id = $this->session->userdata('temp_user_id');
+        $this->role = $this->session->userdata('temp_role');
 
-        $this->user_id = 7;
-        $this->role = 'admin';
+        // $this->user_id = 7;
+        // $this->role = 'admin';
 
-        // if (!$this->user_id || !$this->role) {
-        //     redirect('login');
-        // }
+        if (!$this->user_id || !$this->role) {
+            redirect('login');
+        }
 
         // Load user data based on role
         if ($this->role === 'admin') {
@@ -61,6 +61,9 @@ class AdminController extends CI_Controller
         $this->load->view('admin/index', $this->data);
     }
 
+
+
+    
     public function courses()
     {
         $this->load->view('admin/courses', $this->data);
@@ -128,6 +131,10 @@ class AdminController extends CI_Controller
     {
         $this->load->view('admin/course_edit', $this->data);
     }
+
+
+
+
     public function course_checkout_payments()
     {
         $this->load->view('admin/course_checkout', $this->data);
@@ -154,7 +161,7 @@ class AdminController extends CI_Controller
 
 
         // Get 2FA status for current admin
-        $two_factor_status = $this->SiteSettingsModel->isTwoFactorEnabled($this->user_id, 'admin');
+        $two_factor_status = $this->SiteSettingsModel->isTwoFactorEnabled($this->admin_id, 'admin');
         $data['two_factor_enabled'] = $two_factor_status;
 
 
@@ -184,7 +191,6 @@ class AdminController extends CI_Controller
 
 
     // teacher controles
-// READ - View All Teachers
     public function view_teachers()
     {
         $this->load->model('AdminModel');
@@ -258,7 +264,6 @@ class AdminController extends CI_Controller
         $data['active_tab'] = $this->input->get('tab') ?? '';
         $this->load->view('admin/instructor_overwiew', $data);
     }
-
     private function calculate_profile_completion($teacher, $qualification_count, $experience_count, $skills_count)
     {
         $fields = [
@@ -304,11 +309,6 @@ class AdminController extends CI_Controller
             $filled++;
 
         return round(($filled / $total_fields) * 100);
-    }
-
-    public function users_teacher()// READ - View Single Teacher
-    {
-        $this->load->view('admin/user_manage_teacher', $this->data);
     }
     public function profile_teacher()
     {
@@ -383,7 +383,6 @@ class AdminController extends CI_Controller
         }
         $this->load->view('admin/teacher_create', $data);
     }
-    // UPDATE - Edit Teacher
     public function edit_teacher($id = null)
     {
         if (!$id) {
@@ -494,7 +493,6 @@ class AdminController extends CI_Controller
 
         $this->load->view('admin/teacher_edit', $data);
     }
-    // DELETE - Delete Teacher
     public function delete_teacher($id = null)
     {
         if (!$id) {
@@ -528,8 +526,6 @@ class AdminController extends CI_Controller
 
         redirect('AdminController/view_teachers');
     }
-
-    // BULK DELETE - Delete Multiple Teachers
     public function bulk_delete_teachers()
     {
         $teacher_ids = $this->input->post('teacher_ids');
@@ -566,7 +562,6 @@ class AdminController extends CI_Controller
 
         redirect('AdminController/view_teachers');
     }
-    // UPDATE STATUS - Change Teacher Status
     public function update_teacher_status($id, $status)
     {
         if (!$id || !in_array($status, ['active', 'inactive', 'suspended', 'block'])) {
@@ -595,7 +590,6 @@ class AdminController extends CI_Controller
 
         redirect('AdminController/view_teachers');
     }
-    // Upload Profile Image
     private function uploadProfileImage($teacher_id)
     {
         if (!is_dir('./uploads/profile/')) {
@@ -618,7 +612,6 @@ class AdminController extends CI_Controller
             return false;
         }
     }
-    // Upload Resume
     private function uploadResume($teacher_id)
     {
         if (!is_dir('./uploads/resumes/')) {
@@ -641,7 +634,6 @@ class AdminController extends CI_Controller
             return false;
         }
     }
-    // Custom validation callbacks
     public function check_email_unique($email, $teacher_id)
     {
         if ($this->AdminModel->checkUniqueEmail($email, $teacher_id)) {
@@ -650,7 +642,6 @@ class AdminController extends CI_Controller
         }
         return TRUE;
     }
-
     public function check_username_unique($username, $teacher_id)
     {
         if ($this->AdminModel->checkUniqueUsername($username, $teacher_id)) {
@@ -659,7 +650,6 @@ class AdminController extends CI_Controller
         }
         return TRUE;
     }
-    // Check if teacher ID exists
     public function check_teacher_id()
     {
         $teacher_id = $this->input->post('teacher_id');
@@ -671,7 +661,6 @@ class AdminController extends CI_Controller
             echo json_encode(['exists' => false]);
         }
     }
-    // Get teacher data for AJAX
     public function get_teacher_data($id)
     {
         $teacher = $this->AdminModel->getTeacherById($id);
@@ -683,7 +672,6 @@ class AdminController extends CI_Controller
             echo json_encode(['success' => false, 'message' => 'Teacher not found']);
         }
     }
-    // Export teachers to CSV
     public function export_teachers()
     {
         $teachers = $this->AdminModel->getAllTeachers();
@@ -755,7 +743,6 @@ class AdminController extends CI_Controller
         fclose($output);
     }
 
-
     // experience controls
     public function instructor_experience($id = 2)
     {
@@ -804,7 +791,6 @@ class AdminController extends CI_Controller
 
         $this->load->view('admin/instructor_experience_edit', $data);
     }
-
     public function create_teacher_experience()
     {
         $teacher = $this->AdminModel->getTeacherByTeacherId($_POST['teacher_id']);
@@ -848,98 +834,6 @@ class AdminController extends CI_Controller
             redirect(('instructor_experience_admin/' . $teacher->id));
         }
     }
-    public function read_teacher_experience($id = null)
-    {
-        try {
-            if (empty($id) || !is_numeric($id)) {
-                $this->session->set_flashdata('error', 'Valid ID is required');
-                redirect(base_url('admin/list'));
-            } else {
-                $teacher = $this->ExperienceModel->read($id);
-
-                if ($teacher) {
-                    return $teacher; // Return array for view
-                } else {
-                    $this->session->set_flashdata('error', 'Teacher experience not found');
-                    redirect(base_url('admin/list'));
-                }
-            }
-
-        } catch (Exception $e) {
-            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
-            redirect(base_url(''));
-        }
-    }
-    public function read_teacher_experience_by_teacher_id($teacher_id = null)
-    {
-        try {
-            if (empty($teacher_id)) {
-                $this->session->set_flashdata('error', 'Teacher ID is required');
-                redirect(base_url('admin/list'));
-            } else {
-                $teacher = $this->ExperienceModel->read_by_teacher_id($teacher_id);
-
-                if ($teacher) {
-                    return $teacher; // Return array for view
-                } else {
-                    $this->session->set_flashdata('error', 'Teacher experience not found');
-                    redirect(base_url('admin/list'));
-                }
-            }
-
-        } catch (Exception $e) {
-            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
-            redirect(base_url('admin/list'));
-        }
-    }
-    // public function update_teacher_experience($id = null)
-    // {
-    //     try {
-    //         if (empty($id) || !is_numeric($id)) {
-    //             $this->session->set_flashdata('error', 'Some error occured');
-    //             redirect(base_url('view_teachers'));
-    //         } else {
-    //             $teacher_id = $this->input->post('teacher_id');
-    //             // Prepare update data
-    //             $data = [
-    //                 'position' => $this->input->post('position'),
-    //                 'career_break' => $this->input->post('career_break'),
-    //                 'break_location' => $this->input->post('break_location'),
-    //                 'break_start_date' => $this->input->post('break_start_date'),
-    //                 'break_end_date' => $this->input->post('break_end_date'),
-    //                 'break_description' => $this->input->post('break_description'),
-    //                 'job_title' => $this->input->post('job_title'),
-    //                 'employment_type' => $this->input->post('employment_type'),
-    //                 'company' => $this->input->post('company'),
-    //                 'job_start_date' => $this->input->post('job_start_date'),
-    //                 'job_end_date' => $this->input->post('job_end_date'),
-    //                 'location' => $this->input->post('location'),
-    //                 'location_type' => $this->input->post('location_type'),
-    //                 'description' => $this->input->post('description'),
-    //                 'profile_header' => $this->input->post('profile_header'),
-    //                 'how_find' => $this->input->post('how_find')
-    //             ];
-
-    //             // Remove empty values to avoid overwriting with nulls
-    //             $data = array_filter($data, function ($value) {
-    //                 return $value !== null && $value !== '';
-    //             });
-
-    //             if ($this->ExperienceModel->update($id, $data)) {
-    //                 $this->session->set_flashdata('success', 'Teacher experience updated successfully');
-    //             } else {
-    //                 $this->session->set_flashdata('error', 'Failed to update teacher experience: ' . $this->ExperienceModel->get_error());
-    //             }
-    //             redirect(base_url('instructor_experience_admin/' . $teacher_id));
-
-    //         }
-
-    //     } catch (Exception $e) {
-    //         $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
-    //         redirect(base_url('admin/instructor_experience_admin/' . $id));
-    //     }
-    // }
-
     public function delete_teacher_experience($id = null)
     {
         try {
@@ -970,168 +864,6 @@ class AdminController extends CI_Controller
             redirect(base_url('instructor_experience_admin' . $id));
         }
     }
-
-    public function delete_teacher_experience_by_teacher_id($teacher_id = null)
-    {
-        try {
-            if (empty($teacher_id)) {
-                $this->session->set_flashdata('error', 'Teacher ID is required');
-                redirect(base_url('admin/list'));
-            } else {
-                // Check if record exists
-                $existing = $this->ExperienceModel->read_by_teacher_id($teacher_id);
-                if (!$existing) {
-                    $this->session->set_flashdata('error', 'Teacher experience not found');
-                    redirect(base_url('admin/list'));
-                } else {
-                    if ($this->ExperienceModel->delete_by_teacher_id($teacher_id)) {
-                        $this->session->set_flashdata('success', 'Teacher experience deleted successfully');
-                        redirect(base_url('admin/list'));
-                    } else {
-                        $this->session->set_flashdata('error', 'Failed to delete teacher experience: ' . $this->ExperienceModel->get_error());
-                        redirect(base_url('admin/view_by_teacher/' . $teacher_id));
-                    }
-                }
-            }
-
-        } catch (Exception $e) {
-            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
-            redirect(base_url('admin/view_by_teacher/' . $teacher_id));
-        }
-    }
-    public function search_teacher_experiences()
-    {
-        try {
-            $keyword = $this->input->get('keyword');
-
-            if (empty($keyword)) {
-                $this->session->set_flashdata('error', 'Search keyword is required');
-                redirect(base_url('admin/list'));
-            } else {
-                $results = $this->ExperienceModel->search($keyword);
-
-                $search_result = (object) [
-                    'results' => $results,
-                    'count' => count($results),
-                    'keyword' => $keyword
-                ];
-
-                return $search_result; // Return object for view
-            }
-
-        } catch (Exception $e) {
-            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
-            redirect(base_url('admin/list'));
-        }
-    }
-    public function batch_create_teacher_experiences()
-    {
-        try {
-            $batch_data = $this->input->post('batch_data'); // Expects array of teacher records
-
-            if (empty($batch_data) || !is_array($batch_data)) {
-                $this->session->set_flashdata('error', 'Valid batch data is required');
-                redirect(base_url('admin/batch_create'));
-            } else {
-                if ($this->ExperienceModel->batch_create($batch_data)) {
-                    $this->session->set_flashdata('success', 'Teacher experiences created successfully in batch');
-                    redirect(base_url('admin/list'));
-                } else {
-                    $this->session->set_flashdata('error', 'Failed to create teacher experiences: ' . $this->ExperienceModel->get_error());
-                    redirect(base_url('admin/batch_create'));
-                }
-            }
-
-        } catch (Exception $e) {
-            $this->session->set_flashdata('error', 'An error occurred: ' . $e->getMessage());
-            redirect(base_url('admin/batch_create'));
-        }
-    }
-    public function check_teacher_id_exists($teacher_id = null, $exclude_id = null)
-    {
-        try {
-            if (empty($teacher_id)) {
-                return false;
-            }
-
-            $exists = $this->ExperienceModel->exists($teacher_id, $exclude_id);
-            return $exists;
-
-        } catch (Exception $e) {
-            return false;
-        }
-    }
-    public function get_records_count()
-    {
-        try {
-            // Get filters from GET parameters
-            $filters = [
-                'position' => $this->input->get('position'),
-                'employment_type' => $this->input->get('employment_type'),
-                'company' => $this->input->get('company'),
-                'location' => $this->input->get('location'),
-                'career_break' => $this->input->get('career_break'),
-                'break_location' => $this->input->get('break_location'),
-                'job_title' => $this->input->get('job_title'),
-                'location_type' => $this->input->get('location_type'),
-                'how_find' => $this->input->get('how_find')
-            ];
-
-            $count = $this->ExperienceModel->count_records($filters);
-            return $count;
-
-        } catch (Exception $e) {
-            return 0;
-        }
-    }
-    public function view_teacher_experience($id = null) // View single teacher experience
-    {
-        $data['teacher_experience'] = $this->read_teacher_experience($id);
-        $this->load->view('admin/view', $data);
-    }
-    // View teacher experience by teacher_id
-    public function view_teacher_experience_by_teacher_id($teacher_id = null)
-    {
-        $data['teacher_experience'] = $this->read_teacher_experience_by_teacher_id($teacher_id);
-        $this->load->view('admin/view', $data);
-    }
-    // List all teacher experiences
-    public function list_teacher_experiences()
-    {
-        $data['result'] = $this->read_all_teacher_experiences();
-        $this->load->view('admin/list', $data);
-    }
-    // Search results view
-    public function search_results()
-    {
-        $data['search_result'] = $this->search_teacher_experiences();
-        $this->load->view('admin/search_results', $data);
-    }
-    // Show create form
-    public function create_form()
-    {
-        $this->load->view('admin/create');
-    }
-    // Show edit form
-    public function edit_form($id = null)
-    {
-        $data['teacher_experience'] = $this->read_teacher_experience($id);
-        $this->load->view('admin/edit', $data);
-    }
-    // Show edit form by teacher_id
-    public function edit_form_by_teacher_id($teacher_id = null)
-    {
-        $data['teacher_experience'] = $this->read_teacher_experience_by_teacher_id($teacher_id);
-        $this->load->view('admin/edit', $data);
-    }
-    // Show batch create form
-    public function batch_create_form()
-    {
-        $this->load->view('admin/batch_create');
-    }
-
-
-
     // Create skill
     public function create_skill()
     {
@@ -1169,8 +901,6 @@ class AdminController extends CI_Controller
             redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
         }
     }
-
-    // Delete skill
     public function delete_skill($id)
     {
         if (!$this->SkillModel->skill_exists($id)) {
@@ -1190,9 +920,7 @@ class AdminController extends CI_Controller
         redirect('view_instructor_admin/' . $teacher_id);
     }
 
-
     // Qualifucation Controls
-
     public function create_qualification_teacher() // Create new qualification
     {
         if ($this->input->method() == 'post' && isset($_POST['add_qualification'])) {
@@ -1219,8 +947,6 @@ class AdminController extends CI_Controller
             }
         }
     }
-
-    // Delete qualification
     public function delete_qualification_teacher($id = null)
     {
         if (!$id || !$this->QualificationModel->qualification_exists($id)) {
@@ -1237,7 +963,6 @@ class AdminController extends CI_Controller
 
         redirect('view_instructor_admin/' . $teacher->id);
     }
-    // Get qualifications by teacher ID
 
 
 
@@ -1279,79 +1004,6 @@ class AdminController extends CI_Controller
         $data['student'] = $this->StudentModel->get_student_by_id($id);
         $this->load->view('admin/student_overview_admin', $data);
     }
-
-   
-
-    public function upload_document()
-    {
-        $teacher_id = $this->input->post('teacher_id');
-        $table_teacher_id = $this->input->post('table_teacher_id');
-        $document_name = $this->input->post('document_name');
-        $document_type = $this->input->post('document_type');
-        $description = $this->input->post('description');
-        $certification_link = $this->input->post('certification_link');
-        $file_path = null;
-
-
-
-        if (!empty($_FILES['document_file']['name'])) {
-
-            $config['upload_path'] = "./uploads/docments";
-
-            $config['upload_path'] = "./uploads/docments";
-            $config['allowed_types'] = 'pdf|jpg|jpeg|png|doc|docx|svg|webp|gif|bmp|tiff|txt|xls|xlsx|ppt|pptx';
-            $config['max_size'] = 9216; // 9 MB
-            $config['file_name'] = 'doc_' . $teacher_id . '_' . time();
-            $config['encrypt_name'] = FALSE;
-
-            $config['max_size'] = 9216; // 9 MB
-            $config['file_name'] = 'doc_' . $teacher_id . '_' . time();
-            $config['encrypt_name'] = FALSE;
-
-            $this->load->library('upload', $config);
-
-
-            if ($this->upload->do_upload('document_file')) {
-                $upload_data = $this->upload->data();
-                $file_path = 'uploads/documents/' . $upload_data['file_name'];
-            } else {
-                $error = $this->upload->display_errors();
-                log_message('error', 'Upload error: ' . $error);
-                $this->session->set_flashdata('error', 'Document upload failed: ' . $error);
-                redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
-                return;
-            }
-        }
-
-
-
-        $data = [
-            'teacher_id' => $teacher_id,
-            'document_name' => $document_name,
-            'document_type' => $document_type,
-            'description' => $description,
-            'file_path' => $file_path,
-            'certification_link' => $document_type === 'certification' ? $certification_link : null
-        ];
-        $this->DocumentModel->insert_document($data);
-        $this->session->set_flashdata('success', 'Document uploaded successfully!');
-        redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
-        redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
-    }
-
-    
-    public function delete_document($id, $teacher_id)
-    {
-        $doc = $this->DocumentModel->get_document($id);
-        if ($doc && $doc->file_path && file_exists('./' . $doc->file_path)) {
-            unlink('./' . $doc->file_path);
-        }
-        $this->DocumentModel->delete_document($id);
-        $this->session->set_flashdata('success', 'Document deleted successfully!');
-        redirect('AdminController/instructor_overwiew/' . $teacher_id);
-        redirect('AdminController/instructor_overwiew/' . $teacher_id);
-    }
-
     public function edit_student($id)
     {
         $this->load->model('StudentModel');
@@ -1433,6 +1085,79 @@ class AdminController extends CI_Controller
         redirect('edit_student_admin/' . $id);
     }
 
+
+    public function upload_document()
+    {
+        $teacher_id = $this->input->post('teacher_id');
+        $table_teacher_id = $this->input->post('table_teacher_id');
+        $document_name = $this->input->post('document_name');
+        $document_type = $this->input->post('document_type');
+        $description = $this->input->post('description');
+        $certification_link = $this->input->post('certification_link');
+        $file_path = null;
+
+
+
+        if (!empty($_FILES['document_file']['name'])) {
+
+            $config['upload_path'] = "./uploads/docments";
+
+            $config['upload_path'] = "./uploads/docments";
+            $config['allowed_types'] = 'pdf|jpg|jpeg|png|doc|docx|svg|webp|gif|bmp|tiff|txt|xls|xlsx|ppt|pptx';
+            $config['max_size'] = 9216; // 9 MB
+            $config['file_name'] = 'doc_' . $teacher_id . '_' . time();
+            $config['encrypt_name'] = FALSE;
+
+            $config['max_size'] = 9216; // 9 MB
+            $config['file_name'] = 'doc_' . $teacher_id . '_' . time();
+            $config['encrypt_name'] = FALSE;
+
+            $this->load->library('upload', $config);
+
+
+            if ($this->upload->do_upload('document_file')) {
+                $upload_data = $this->upload->data();
+                $file_path = 'uploads/documents/' . $upload_data['file_name'];
+            } else {
+                $error = $this->upload->display_errors();
+                log_message('error', 'Upload error: ' . $error);
+                $this->session->set_flashdata('error', 'Document upload failed: ' . $error);
+                redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
+                return;
+            }
+        }
+
+
+
+        $data = [
+            'teacher_id' => $teacher_id,
+            'document_name' => $document_name,
+            'document_type' => $document_type,
+            'description' => $description,
+            'file_path' => $file_path,
+            'certification_link' => $document_type === 'certification' ? $certification_link : null
+        ];
+        $this->DocumentModel->insert_document($data);
+        $this->session->set_flashdata('success', 'Document uploaded successfully!');
+        redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
+        redirect('AdminController/instructor_overwiew/' . $table_teacher_id);
+    }
+
+
+    public function delete_document($id, $teacher_id)
+    {
+        $doc = $this->DocumentModel->get_document($id);
+        if ($doc && $doc->file_path && file_exists('./' . $doc->file_path)) {
+            unlink('./' . $doc->file_path);
+        }
+        $this->DocumentModel->delete_document($id);
+        $this->session->set_flashdata('success', 'Document deleted successfully!');
+        redirect('AdminController/instructor_overwiew/' . $teacher_id);
+        redirect('AdminController/instructor_overwiew/' . $teacher_id);
+    }
+
+
+
     // ==================== SITE SETTINGS METHODS ====================
 
     public function smtp_settings()
@@ -1443,9 +1168,6 @@ class AdminController extends CI_Controller
 
         $this->load->view('admin/smtp_settings', $data);
     }
-
-
-
     public function update_smtp_settings()
     {
         if ($this->input->method() == 'post') {
@@ -1477,9 +1199,6 @@ class AdminController extends CI_Controller
         redirect('AdminController/smtp_settings');
     }
 
-    /**
-     * Test SMTP connection
-     */
     public function test_smtp_connection()
     {
         if ($this->input->method() == 'post') {
@@ -1506,10 +1225,6 @@ class AdminController extends CI_Controller
 
         redirect('AdminController/smtp_settings');
     }
-
-    /**
-     * Enable two-factor authentication
-     */
     public function enable_two_factor()
     {
         $result = $this->SiteSettingsModel->enableTwoFactorAuth($this->user_id, 'admin', '', '');
@@ -1524,10 +1239,6 @@ class AdminController extends CI_Controller
 
         redirect('AdminController/site_settings');
     }
-
-    /**
-     * Disable two-factor authentication
-     */
     public function disable_two_factor()
     {
         $result = $this->SiteSettingsModel->disableTwoFactorAuth($this->user_id, 'admin');
@@ -1542,10 +1253,6 @@ class AdminController extends CI_Controller
 
         redirect('AdminController/site_settings');
     }
-
-    /**
-     * Generate backup codes
-     */
     public function generate_backup_codes()
     {
         // Check if 2FA is enabled
@@ -1565,10 +1272,6 @@ class AdminController extends CI_Controller
 
         $this->load->view('admin/backup_codes', $data);
     }
-
-    /**
-     * AJAX method to verify 2FA code
-     */
     public function verify_two_factor_code()
     {
         if ($this->input->is_ajax_request()) {
@@ -1579,10 +1282,6 @@ class AdminController extends CI_Controller
             echo json_encode(['success' => $result]);
         }
     }
-
-    /**
-     * AJAX method to get 2FA status
-     */
     public function get_two_factor_status()
     {
         if ($this->input->is_ajax_request()) {
@@ -1592,21 +1291,21 @@ class AdminController extends CI_Controller
     }
 
     // ==================== TEACHER REVIEW APPROVAL ====================
- 
+
     public function teacher_review_approvals()
     {
         $data = $this->data;
         $data['pending_reviews'] = $this->TeacherModel->getPendingReviews();
         $this->load->view('admin/teacher_review_approvals', $data);
     }
-  
+
     public function approve_teacher_review($review_id)
     {
         $this->TeacherModel->approveReview($review_id);
         $this->session->set_flashdata('success', 'Review approved successfully.');
         redirect('AdminController/teacher_review_approvals');
     }
-   
+
     public function reject_teacher_review($review_id)
     {
         $this->TeacherModel->rejectReview($review_id);
@@ -1938,7 +1637,7 @@ class AdminController extends CI_Controller
 
             if ($order->status == '1') {
                 $platform_fee = 0.10 * $order->course_price;
-                $total_profit +=  $platform_fee;
+                $total_profit += $platform_fee;
             }
 
         }

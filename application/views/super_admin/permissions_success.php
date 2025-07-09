@@ -20,8 +20,8 @@ include "header.php";
                                 <p class="text-muted mb-4">The teacher permission settings have been successfully saved to the database.</p>
                                 
                                 <div class="hstack gap-2 justify-content-center">
-                                    <a href="<?= base_url('permissions_admin') ?>" class="btn btn-primary">Manage Permissions</a>
-                                    <a href="<?= base_url('admin') ?>" class="btn btn-soft-secondary">Return to Dashboard</a>
+                                    <a href="<?= base_url('permissions/'.$role_id) ?>" class="btn btn-primary">Manage Permissions</a>
+                                    <a href="<?= base_url('super_admin') ?>" class="btn btn-soft-secondary">Return to Dashboard</a>
                                 </div>
                             </div>
                         </div>

@@ -35,44 +35,33 @@ class RoleController extends CI_Controller
 
     public function create()
     {
-        // Set validation rules for add operation
-        $this->form_validation->set_rules('user_id', 'User ID', 'required|numeric');
-        $this->form_validation->set_rules('role_name', 'Role Name', 'required|trim');
-        $this->form_validation->set_rules('status', 'Status', 'required|trim');
+        $data = [
+            'role' => $this->input->post('role_name'),
+            'status' => $this->input->post('status')
+        ];
 
-        if ($this->form_validation->run() == FALSE) {
-            // Validation failed, set flashdata errors and redirect back to index
-            $this->session->set_flashdata('error', validation_errors());
+        $assignment_id = $this->RoleModel->add_role($data);
+
+        if ($assignment_id) {
+            $this->session->set_flashdata('success', 'Role assignment created successfully.');
         } else {
-            $data = [
-                'user_id' => $this->input->post('user_id'),
-                'role' => $this->input->post('role_name'),
-                'status' => $this->input->post('status')
-            ];
-
-            $assignment_id = $this->RoleModel->add_role($data);
-
-            if ($assignment_id) {
-                $this->session->set_flashdata('success', 'Role assignment created successfully.');
-            } else {
-                $this->session->set_flashdata('error', 'Failed to create role assignment. It might already exist for this user/role combination.');
-            }
+            $this->session->set_flashdata('error', 'Failed to create role. The role already exists');
         }
+
         redirect('roles'); // Always redirect to the list view after operation
     }
 
     public function update($id)
     {
-         $data = [
-                'user_id' => $this->input->post('user_id'),
-                'role' => $this->input->post('role_name'),
-                'status' => $this->input->post('status')
-            ];
+        $data = [
+            'role' => $this->input->post('role_name'),
+            'status' => $this->input->post('status')
+        ];
 
         if ($this->RoleModel->update_role($id, $data)) {
             $this->session->set_flashdata('success', 'Role assignment updated successfully.');
         } else {
-            $this->session->set_flashdata('error', 'Failed to update role assignment.');
+            $this->session->set_flashdata('error', 'Failed to update role .');
         }
         redirect('roles'); // Always redirect to the list view after operation
     }
@@ -107,4 +96,64 @@ class RoleController extends CI_Controller
         }
         redirect('roles');
     }
+
+    public function create_role_features()
+    {
+        $role_id = $this->input->post('role_id');
+        $selected_permissions = $this->input->post('permissions'); // array of feature IDs
+
+        if (!$role_id) {
+            $this->session->set_flashdata('error', 'Role ID is missing!');
+            redirect('roles');
+            return;
+        }
+
+        // Delete existing permissions first
+        $this->RoleModel->delete_role_features($role_id);
+
+        if (!empty($selected_permissions)) {
+            $features_string = implode(',', $selected_permissions);
+
+            // Insert new permissions as single string in 'features' column
+            $this->RoleModel->create_role_features([
+                'role_id' => $role_id,
+                'features' => $features_string
+            ]);
+        }
+
+        $this->session->set_flashdata('success', 'Permissions assigned successfully.');
+        redirect('permissions_successful/' . $role_id);
+    }
+
+    public function update_role_features()
+    {
+        $role_id = $this->input->post('role_id');
+        $selected_permissions = $this->input->post('permissions');
+
+        if (!$role_id) {
+            $this->session->set_flashdata('error', 'Role ID is missing!');
+            redirect('roles');
+            return;
+        }
+
+        if (!empty($selected_permissions)) {
+            $features_string = implode(',', $selected_permissions);
+
+            $updated = $this->RoleModel->update_role_features($role_id, [
+                'features' => $features_string
+            ]);
+
+            if ($updated) {
+                $this->session->set_flashdata('success', 'Permissions updated successfully.');
+            } else {
+                $this->session->set_flashdata('error', 'Failed to update permissions!');
+            }
+        } else {
+            $this->session->set_flashdata('error', 'No permissions selected for update!');
+        }
+
+        redirect('permissions_successful/' . $role_id);
+    }
+
+
 }

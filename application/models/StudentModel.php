@@ -133,4 +133,23 @@ class StudentModel extends CI_Model
     {
         return $this->second_db->count_all('students');
     }
+    // In your StudentModel.php
+
+public function count_students_by_ids($ids) {
+    if (empty($ids)) {
+        return 0;
+    }
+    $this->second_db->where_in('id', $ids); 
+    return $this->second_db->count_all_results('students'); // 'students' is your table name
+}
+
+public function get_students_by_ids_paginated($ids, $limit, $offset) {
+    if (empty($ids)) {
+        return [];
+    }
+    $this->second_db->where_in('id', $ids);
+    $this->second_db->limit($limit, $offset);
+    $query = $this->second_db->get('students'); 
+    return $query->result(); 
+}
 }

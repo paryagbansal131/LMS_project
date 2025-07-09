@@ -62,27 +62,53 @@
 <script src="<?= base_url() ?>assets/js/pages/ecommerce-product-checkout.init.js"></script>
 <!--Swiper slider js-->
 <script src="<?= base_url() ?>assets/libs/swiper/swiper-bundle.min.js"></script>
+
+<!-- jQuery (must be before Summernote) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- init js -->
+<script src="<?= base_url() ?>assets/js/pages/form-editor.init.js"></script>
+<script src="<?= base_url() ?>assets/libs/quill/quill.min.js"></script>
+<!-- Summernote -->
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+<script src="<?= base_url() ?>assets/js/pages/profile-setting.init.js"></script>
+<!-- rater-js plugin -->
+<script src="<?= base_url() ?>assets/libs/rater-js/index.js"></script>
+<!-- rating init -->
+<script src="<?= base_url() ?>assets/js/pages/rating.init.js"></script>
 <!-- glightbox js -->
 <script src="<?= base_url() ?>assets/libs/glightbox/js/glightbox.min.js"></script>
 <!-- fgEmojiPicker js -->
 <script src="<?= base_url() ?>assets/libs/fg-emoji-picker/fgEmojiPicker.js"></script>
-<!-- team init js -->
-<script src="<?= base_url() ?>assets/js/pages/team.init.js"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="<?= base_url() ?>assets/ckeditor/ckeditor.js"></script>
+
 <script src="<?= base_url() ?>assets/js/pages/job-candidate-lists.init.js"></script>
+
 <!-- ckeditor -->
-<script src="<?= base_url() ?>assets/libs/@ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script>
+<!-- <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script> -->
+<!-- <script src="<?= base_url() ?>assets/libs/@ckeditor/ckeditor5-build-classic/build/ckeditor.js"></script> -->
+
 <!-- dropzone js -->
 <script src="<?= base_url() ?>assets/libs/dropzone/dropzone-min.js"></script>
+<!-- <script src="< ?= base_url() ?> assets/libs/masonry-layout/masonry.pkgd.min.js"></script> -->
+
 <!-- project-create init -->
 <script src="<?= base_url() ?>assets/js/pages/project-create.init.js"></script>
 <!-- Dashboard init -->
 <script src="<?= base_url() ?>assets/js/pages/dashboard-ecommerce.init.js"></script>
 <script src="<?= base_url() ?>assets/js/pages/dashboard-crm.init.js"></script>
+<!-- materialdesign icon js-->
+<script src="<?= base_url() ?>assets//js/pages/remix-icons-listing.js"></script>
 <!-- App js -->
 <script src="<?= base_url() ?>assets/js/app.js"></script>
 <!-- list.js min js -->
 <script src="assets/libs/list.js/list.min.js"></script>
 <script src="assets/libs/list.pagination.js/list.pagination.min.js"></script>
+
 </body>
 
 </html>

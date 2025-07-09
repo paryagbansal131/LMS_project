@@ -34,6 +34,11 @@ class OrderModel extends CI_Model
         $this->db->where('id', $order_id);
         return $this->db->get($this->table)->row();
     }
+    public function get_order_by_course_id($course_id)
+    {
+        $this->db->where('course_id', $course_id);
+        return $this->db->get($this->table)->result();
+    }
     public function get_all_orders()
     {
         $this->db->where('status', '1');

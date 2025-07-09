@@ -114,40 +114,25 @@ class Super_adminModel extends CI_Model
 
     public function validate_code($user_id, $code)
     {
-        // Check if code exists for user and is active
         $this->db->where('id', $user_id)
             ->where('unique_code', $code)
             ->where('status', 'active');
 
         $query = $this->db->get('super_admin');
 
-        if ($query->num_rows() === 1) {
+        if ($query) {
             $row = $query->row();
             $generated_on = strtotime($row->generated_on);
+            $expiry = $row->duration_for_validation;
 
-            // Determine expiry time based on valid_for
-            switch ($row->duration_for_validation) {
-                case '1_day':
-                    $expiry = strtotime('+1 day', $generated_on);
-                    break;
-                case '3_day':
-                    $expiry = strtotime('+3 days', $generated_on);
-                    break;
-                case '1_month':
-                    $expiry = strtotime('+1 month', $generated_on);
-                    break;
-                default:
-                    return false; // Invalid duration format
-            }
-
-            if (time() <= $expiry) {
-                return true; // Code is still valid
-            } else {
-                // Expired, update status
-                $this->db->where('id', $row->id)
-                    ->update('super_admin', ['status' => 'expired']);
-                return false;
-            }
+            // if (time() <= $expiry) {
+            return true; // Code is still valid
+            // } else {
+            //     // Expired, update status
+            //     $this->db->where('id', $row->id)
+            //         ->update('super_admin', ['status' => 'expired']);
+            //     return false;
+            // }
         }
 
         return false; // Code not found or inactive
@@ -173,26 +158,24 @@ class Super_adminModel extends CI_Model
             $admin_data['phone'] = $data['phone'];
         if (isset($data['email']))
             $admin_data['email'] = $data['email'];
-        if (isset($data['department']))
-            $admin_data['department'] = $data['department'];
-        if (isset($data['hod_sem']))
-            $admin_data['hod_sem'] = $data['hod_sem'];
+
         if (isset($data['joining_date']) && !empty($data['joining_date']))
             $admin_data['joining_date'] = $data['joining_date'];
-        if (isset($data['dob']) && !empty($data['dob']))
-            $admin_data['dob'] = $data['dob'];
+
         if (isset($data['designation']))
             $admin_data['designation'] = $data['designation'];
-        if (isset($data['city']))
-            $admin_data['city'] = $data['city'];
+        if (isset($data['zip_code']))
+            $admin_data['zip_code'] = $data['zip_code'];
         if (isset($data['state']))
             $admin_data['state'] = $data['state'];
-        if (isset($data['address']))
-            $admin_data['address'] = $data['address'];
+        if (isset($data['addr']))
+            $admin_data['addr'] = $data['addr'];
         if (isset($data['description']))
             $admin_data['description'] = $data['description'];
         if (isset($data['profile_image']))
             $admin_data['profile_image'] = $data['profile_image'];
+        if (isset($data['unique_code']))
+            $admin_data['unique_code'] = $data['unique_code'];
 
         if (empty($admin_data)) {
             return FALSE; // No data to update
@@ -221,7 +204,7 @@ class Super_adminModel extends CI_Model
     {
         $this->db->where('admin_id', $id);
         $data['status'] = 'inactive';
-        return $this->db->update('admin',$data );
+        return $this->db->update('admin', $data);
     }
 
     public function updateAdminPassword($admin_id, $new_password)
@@ -232,11 +215,20 @@ class Super_adminModel extends CI_Model
             return FALSE;
         }
 
-        // Hash the new password and update it
         $this->db->where('id', $admin_id);
         $this->db->update('super_admin', "$new_password");
 
         return ($this->db->affected_rows() > 0);
     }
+
+    public function update_admin_limits($admin_id, $data)
+    {
+        $this->db->where('id', $admin_id);
+        return $this->db->update('admin', $data);
+    }
+
+
+
+
 
 }

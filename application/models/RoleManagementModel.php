@@ -1,22 +1,13 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-/**
- * RBAC_Model
- * Handles CRUD operations for Roles, Permissions, and User-Role assignments.
- * This model assumes a normalized database structure:
- * - 'users' table (your existing user login table)
- * - 'roles' table
- * - 'permissions' table
- * - 'role_permissions' pivot table (links roles to permissions)
- * - 'user_roles' pivot table (links users to roles)
- */
+
 class RoleManagementModel extends CI_Model {
 
     // Table names
     private $users_table = 'users';
     private $roles_table = 'roles';
-    private $permissions_table = 'permissions';
+    // private $permissions_table = 'permissions';
     private $role_permissions_table = 'role_permissions';
     private $user_roles_table = 'user_roles';
 
@@ -98,13 +89,7 @@ class RoleManagementModel extends CI_Model {
      */
     public function delete_role($role_id)
     {
-        // Optional: Implement checks here to prevent deleting roles assigned to users
-        // For example:
-        // $this->db->where('role_id', $role_id);
-        // if ($this->db->count_all_results($this->user_roles_table) > 0) {
-        //     // Role is assigned to users, perhaps return false or throw an error
-        //     return false;
-        // }
+        
 
         $this->db->where('id', $role_id);
         return $this->db->delete($this->roles_table); // ON DELETE CASCADE in DB handles related entries in role_permissions and user_roles
@@ -315,12 +300,6 @@ class RoleManagementModel extends CI_Model {
         return $this->db->insert($this->user_roles_table, ['user_id' => $user_id, 'role_id' => $role_id]);
     }
 
-    /**
-     * Remove a single role from a user.
-     * @param int $user_id The ID of the user.
-     * @param int $role_id The ID of the role.
-     * @return bool True on success, false on failure.
-     */
     public function remove_role_from_user($user_id, $role_id)
     {
         $this->db->where(['user_id' => $user_id, 'role_id' => $role_id]);

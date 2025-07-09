@@ -15,10 +15,10 @@ class AuthController extends CI_Controller
         $this->load->model('AdminModel');
         $this->load->model('TeacherModel');
         $this->load->model('StudentModel');
-        $this->data = array(
-            'name' => "Paryag",
-            'id' => "349"
-        );
+        // $this->data = array(
+        //     'name' => "Paryag",
+        //     'id' => "349"
+        // );
     }
     public function index()
     {
@@ -26,7 +26,7 @@ class AuthController extends CI_Controller
             try {
                 // Step 1: Get form inputs
                 $email = $this->input->post('email');
-                $password = $this->input->post('password');
+                $password = trim($this->input->post('password'));
 
                 // Step 2: Validate input
                 if (empty($email) || empty($password)) {
@@ -40,57 +40,19 @@ class AuthController extends CI_Controller
                 $user_data = null;
                 $user_id = 1;
 
-                // Check if email belongs to an admin
-                $admin = $this->AdminModel->getAdminByEmail($email);
-                if ($admin && isset($admin->id)) {
-                    $user_type = 'admin';
-                    $user_id = $admin->id;
-                    $user_data = $admin;
-                    redirect('Super_auth');
-                }
-                
                 $super_admin = $this->Super_adminModel->getAdminByEmail($email);
                 if ($super_admin && isset($super_admin->id)) {
                     $user_type = 'super_admin';
                     $user_id = $super_admin->id;
                     $user_data = $super_admin;
-                    redirect('Admin_auth');
                 }
 
-                if (!$user_type) {
-                    $teacher = $this->TeacherModel->getTeacherByEmail($email);
-                    if ($teacher && isset($teacher->id)) {
-                        $user_type = 'teacher';
-                        $user_id = $teacher->id;
-                        $user_data = $teacher;
-                        redirect('Teacher_auth');
-                    }
-                }
-                
-                if (!$user_type) {
-                    $student = $this->StudentModel->getStudentByEmail($email);
-                    if ($student && isset($student->id)) {
-                        $user_type = 'student';
-                        $user_id = $student->id;
-                        $user_data = $student;
-                        redirect('Student_auth');
-                    }
-                }
-                
-                // Password/code validation based on user type
-                $pass_valid = false;
-                if ($user_type === 'admin') {
-                    // Use password_verify for admin
-                    if (isset($user_data->password) && password_verify($password, $user_data->password)) {
-                        $pass_valid = true;
-                    }
-                } else if ($user_type === 'super_admin') {
-                    // Use code validation for super_admin
+                if ($user_type === 'super_admin') {
                     $pass_valid = $this->Super_adminModel->validate_code($user_id, $password);
                 }
 
                 $logged = $this->login_logs($user_id);
-                $pass_valid = $this->Super_adminModel->validate_code($user_id, $password);
+                // $pass_valid = $this->Super_adminModel->validate_code($user_id, $password);
 
                 if (!$user_type || !$user_data) {
                     $this->session->set_flashdata('error', 'This email is not registered with any account.');
@@ -104,23 +66,11 @@ class AuthController extends CI_Controller
                     return;
                 }
 
-
                 $this->session->set_userdata('temp_user_id', $user_id);
                 $this->session->set_userdata('temp_email', $email);
+                $this->session->set_userdata('temp_role', 'super_admin');
+                redirect('super_admin');
 
-                if ($user_type == 'admin') {
-                    $this->session->set_userdata('temp_role', 'admin');
-                    redirect('admin');
-                } else if ($user_type == 'super_admin') {
-                    $this->session->set_userdata('temp_role', 'super_admin');
-                    redirect('super_admin');
-                } else if ($user_type == 'teacher') {
-                    $this->session->set_userdata('temp_role', 'teacher');
-                    $this->load->view('instructor');
-                } else {
-                    $this->session->set_userdata('temp_role', 'student');
-                    $this->load->view('student');
-                }
 
             } catch (Exception $e) {
                 // Catch any unexpected errors
@@ -130,7 +80,7 @@ class AuthController extends CI_Controller
             }
         }
 
-        $this->load->view('index', $this->data);
+        $this->load->view('index');
     }
 
     private function login_logs($user_id)
