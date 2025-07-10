@@ -47,25 +47,25 @@
                                     <div class="row">
                                         <div class="col-md-4 mb-3">
                                             <label for="f_name" class="form-label">First Name <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" id="f_name" name="f_name" value="<?= htmlspecialchars($student->f_name) ?>" required>
+                                            <input type="text" class="form-control" id="f_name" name="f_name" value="<?= ($student->f_name) ?>" required>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="l_name" class="form-label">Last Name <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" id="l_name" name="l_name" value="<?= htmlspecialchars($student->l_name) ?>" required>
+                                            <input type="text" class="form-control" id="l_name" name="l_name" value="<?= ($student->l_name) ?>" required>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="std_id" class="form-label">Student ID</label>
-                                            <input type="text" class="form-control" id="std_id" name="std_id" value="<?= htmlspecialchars($student->std_id) ?>">
+                                            <input type="text" class="form-control" id="std_id" name="std_id" value="<?= ($student->std_id) ?>">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-4 mb-3">
                                             <label for="dob" class="form-label">Date of Birth</label>
-                                            <input type="date" class="form-control" id="dob" name="dob" value="<?= htmlspecialchars($student->dob) ?>">
+                                            <input type="date" class="form-control" id="dob" name="dob" value="<?= ($student->dob) ?>">
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" id="username" name="username" value="<?= htmlspecialchars($student->username) ?>" required>
+                                            <input type="text" class="form-control" id="username" name="username" value="<?= ($student->username) ?>" required>
                                         </div>
                                         <div class="col-md-4 mb-3">
                                             <label for="password" class="form-label">Password <small>(leave blank to keep unchanged)</small></label>
@@ -81,31 +81,31 @@
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                                            <input type="email" class="form-control" id="email" name="email" value="<?= htmlspecialchars($student->email) ?>" required>
+                                            <input type="email" class="form-control" id="email" name="email" value="<?= ($student->email) ?>" required>
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="phone" class="form-label">Phone</label>
-                                            <input type="text" class="form-control" id="phone" name="phone" value="<?= htmlspecialchars($student->phone) ?>">
+                                            <input type="text" class="form-control" id="phone" name="phone" value="<?= ($student->phone) ?>">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <label for="city" class="form-label">City</label>
-                                            <input type="text" class="form-control" id="city" name="city" value="<?= htmlspecialchars($student->city) ?>">
+                                            <input type="text" class="form-control" id="city" name="city" value="<?= ($student->city) ?>">
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="state" class="form-label">State</label>
-                                            <input type="text" class="form-control" id="state" name="state" value="<?= htmlspecialchars($student->state) ?>">
+                                            <input type="text" class="form-control" id="state" name="state" value="<?= ($student->state) ?>">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <label for="address" class="form-label">Address</label>
-                                            <input type="text" class="form-control" id="address" name="address" value="<?= htmlspecialchars($student->address) ?>">
+                                            <input type="text" class="form-control" id="address" name="address" value="<?= ($student->address) ?>">
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="pincode" class="form-label">Pincode</label>
-                                            <input type="text" class="form-control" id="pincode" name="pincode" value="<?= htmlspecialchars($student->pincode) ?>">
+                                            <input type="text" class="form-control" id="pincode" name="pincode" value="<?= ($student->pincode) ?>">
                                         </div>
                                     </div>
                                 </div>
@@ -117,7 +117,7 @@
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <label for="courses_in" class="form-label">Courses In</label>
-                                            <input type="text" class="form-control" id="courses_in" name="courses_in" value="<?= htmlspecialchars($student->courses_in) ?>">
+                                            <input type="text" class="form-control" id="courses_in" name="courses_in" value="<?= ($student->courses_in) ?>">
                                         </div>
                                        
                                     </div>
@@ -130,31 +130,31 @@
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <label for="facebook_link" class="form-label">Facebook</label>
-                                            <input type="text" class="form-control" id="facebook_link" name="facebook_link" value="<?= htmlspecialchars($student->facebook_link) ?>">
+                                            <input type="text" class="form-control" id="facebook_link" name="facebook_link" value="<?= ($student->facebook_link) ?>">
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="twitter_link" class="form-label">Twitter</label>
-                                            <input type="text" class="form-control" id="twitter_link" name="twitter_link" value="<?= htmlspecialchars($student->twitter_link) ?>">
+                                            <input type="text" class="form-control" id="twitter_link" name="twitter_link" value="<?= ($student->twitter_link) ?>">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <label for="linked_in_link" class="form-label">LinkedIn</label>
-                                            <input type="text" class="form-control" id="linked_in_link" name="linked_in_link" value="<?= htmlspecialchars($student->linked_in_link) ?>">
+                                            <input type="text" class="form-control" id="linked_in_link" name="linked_in_link" value="<?= ($student->linked_in_link) ?>">
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="insta_link" class="form-label">Instagram</label>
-                                            <input type="text" class="form-control" id="insta_link" name="insta_link" value="<?= htmlspecialchars($student->insta_link) ?>">
+                                            <input type="text" class="form-control" id="insta_link" name="insta_link" value="<?= ($student->insta_link) ?>">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <label for="website" class="form-label">Website</label>
-                                            <input type="text" class="form-control" id="website" name="website" value="<?= htmlspecialchars($student->website) ?>">
+                                            <input type="text" class="form-control" id="website" name="website" value="<?= ($student->website) ?>">
                                         </div>
                                         <div class="col-md-6 mb-3">
                                             <label for="github_link" class="form-label">Github</label>
-                                            <input type="text" class="form-control" id="github_link" name="github_link" value="<?= htmlspecialchars($student->github_link) ?>">
+                                            <input type="text" class="form-control" id="github_link" name="github_link" value="<?= ($student->github_link) ?>">
                                         </div>
                                     </div>
                                 </div>
@@ -164,7 +164,7 @@
                                         <i class="ri-file-info-line me-2 text-primary"></i>Description
                                     </h5>
                                     <div class="mb-3">
-                                        <textarea class="form-control" name="description" id="description" rows="4" placeholder="Brief description about the student, interests, etc."><?= htmlspecialchars($student->description) ?></textarea>
+                                        <textarea class="form-control" name="description" id="description" rows="4" placeholder="Brief description about the student, interests, etc."><?= ($student->description) ?></textarea>
                                     </div>
                                 </div>
                                 <!-- Submit Button -->

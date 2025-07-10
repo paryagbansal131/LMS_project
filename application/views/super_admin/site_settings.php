@@ -16,133 +16,88 @@ include "header.php";
                                 <div class="d-flex flex-column flex-sm-row mb-4 mb-sm-0">
                                     <div class="flex-grow-1">
                                         <h6 class="fs-14 mb-1">Two-factor Authentication</h6>
-                                        <p class="text-muted">Two-factor authentication is an enhanced security
-                                            meansur. Once enabled, you'll be required to give two types of
-                                            identification when you log into Google Authentication and SMS are
-                                            Supported.</p>
+                                        <p class="text-muted">Two-factor authentication adds an extra layer of security to your account. 
+                                        When enabled, you'll need to provide additional verification during login.</p>
+                                        <?php if (isset($two_factor_enabled) && $two_factor_enabled): ?>
+                                            <div class="alert alert-success mt-2">
+                                                <i class="ri-check-line me-2"></i>
+                                                Two-factor authentication is currently enabled for your account.
+                                            </div>
+                                        <?php else: ?>
+                                            <div class="alert alert-info mt-2">
+                                                <i class="ri-information-line me-2"></i>
+                                                Two-factor authentication is currently disabled. Enable it for enhanced security.
+                                            </div>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="flex-shrink-0 ms-sm-3">
-                                        <a href="#" class="btn btn-sm btn-primary">Enable
-                                            Two-facor Authentication</a>
+                                        <?php if (isset($two_factor_enabled) && $two_factor_enabled): ?>
+                                            <a href="<?= base_url('Super_adminController/disable_two_factor') ?>" 
+                                               class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Are you sure you want to disable two-factor authentication? This will reduce your account security.')">
+                                                <i class="ri-lock-unlock-line me-1"></i>
+                                                Disable 2FA
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="<?= base_url('Super_adminController/enable_two_factor') ?>" 
+                                               class="btn btn-sm btn-primary">
+                                                <i class="ri-lock-line me-1"></i>
+                                                Enable 2FA
+                                            </a>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
+                                
                                 <div class="d-flex flex-column flex-sm-row mb-4 mb-sm-0">
                                     <div class="flex-grow-1">
                                         <h6 class="fs-14 mb-1">SMTP Settings</h6>
-                                        <p class="text-muted">Smtp settings are very important as to set the things for the Mailing System.</p>
+                                        <p class="text-muted">SMTP settings are very important for setting up the mailing system. Configure your email server settings here.</p>
+                                        <?php if (isset($smtp_settings) && $smtp_settings && $smtp_settings->is_active): ?>
+                                            <div class="alert alert-success mt-2">
+                                                <i class="ri-check-line me-2"></i>
+                                                SMTP is currently active and configured.
+                                            </div>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="flex-shrink-0 ms-sm-3">
-                                        <a href="#" class="btn btn-sm btn-primary">SMTP Settings</a>
+                                        <a href="<?= base_url('Super_adminController/smtp_settings') ?>" class="btn btn-sm btn-primary">SMTP Settings</a>
                                     </div>
                                 </div>
-                                <div class="d-flex flex-column flex-sm-row mb-4 mb-sm-0 mt-2">
-                                    <div class="flex-grow-1">
-                                        <h6 class="fs-14 mb-1">Secondary Verification</h6>
-                                        <p class="text-muted">The first factor is a password and the second
-                                            commonly includes a text with a code sent to your smartphone, or
-                                            biometrics using your fingerprint, face, or retina.</p>
-                                    </div>
-                                    <div class="flex-shrink-0 ms-sm-3">
-                                        <a href="" class="btn btn-sm btn-primary">Set up
-                                            secondary method</a>
-                                    </div>
-                                </div>
+                                
                                 <div class="d-flex flex-column flex-sm-row mb-4 mb-sm-0 mt-2">
                                     <div class="flex-grow-1">
                                         <h6 class="fs-14 mb-1">Backup Codes</h6>
-                                        <p class="text-muted mb-sm-0">A backup code is automatically generated
-                                            for you when you turn on two-factor authentication through your iOS
-                                            or Android Twitter app. You can also generate a backup code on
-                                            twitter.com.</p>
+                                        <p class="text-muted mb-sm-0">Backup codes provide an alternative way to access your account 
+                                        if you lose access to your two-factor authentication method. Generate and save these codes securely.</p>
+                                        <?php if (isset($two_factor_enabled) && $two_factor_enabled): ?>
+                                            <div class="alert alert-info mt-2">
+                                                <i class="ri-information-line me-2"></i>
+                                                You can generate new backup codes anytime while 2FA is enabled.
+                                            </div>
+                                        <?php else: ?>
+                                            <div class="alert alert-warning mt-2">
+                                                <i class="ri-error-warning-line me-2"></i>
+                                                Two-factor authentication must be enabled first to generate backup codes.
+                                            </div>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="flex-shrink-0 ms-sm-3">
-                                        <a href="#" class="btn btn-sm btn-primary">Generate
-                                            backup codes</a>
+                                        <?php if (isset($two_factor_enabled) && $two_factor_enabled): ?>
+                                            <a href="<?= base_url('Super_adminController/generate_backup_codes') ?>" 
+                                               class="btn btn-sm btn-primary">
+                                                <i class="ri-key-line me-1"></i>
+                                                Generate Backup Codes
+                                            </a>
+                                        <?php else: ?>
+                                            <button class="btn btn-sm btn-secondary" disabled>
+                                                <i class="ri-key-line me-1"></i>
+                                                Generate Backup Codes
+                                            </button>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                             </div>
-                            <div class="mb-3">
-                                <h5 class="card-title text-decoration-underline mb-3">Application Notifications:
-                                </h5>
-                                <ul class="list-unstyled mb-0">
-                                    <li class="d-flex">
-                                        <div class="flex-grow-1">
-                                            <label for="directMessage" class="form-check-label fs-14">Direct
-                                                messages</label>
-                                            <p class="text-muted">Messages from people you follow</p>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <div class="form-check form-switch">
-                                                <input class="form-check-input" type="checkbox" role="switch"
-                                                    id="directMessage" checked />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li class="d-flex mt-2">
-                                        <div class="flex-grow-1">
-                                            <label class="form-check-label fs-14" for="desktopNotification">
-                                                Show desktop notifications
-                                            </label>
-                                            <p class="text-muted">Choose the option you want as your default
-                                                setting. Block a site: Next to "Not allowed to send
-                                                notifications," click Add.</p>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <div class="form-check form-switch">
-                                                <input class="form-check-input" type="checkbox" role="switch"
-                                                    id="desktopNotification"  />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li class="d-flex mt-2">
-                                        <div class="flex-grow-1">
-                                            <label class="form-check-label fs-14" for="emailNotification">
-                                                Show email notifications
-                                            </label>
-                                            <p class="text-muted"> Under Settings, choose Notifications. Under
-                                                Select an account, choose the account to enable notifications
-                                                for. </p>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <div class="form-check form-switch">
-                                                <input class="form-check-input" type="checkbox" role="switch"
-                                                    id="emailNotification"  checked />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li class="d-flex mt-2">
-                                        <div class="flex-grow-1">
-                                            <label class="form-check-label fs-14" for="chatNotification">
-                                                Show chat notifications
-                                            </label>
-                                            <p class="text-muted">To prevent duplicate mobile notifications from
-                                                the Gmail and Chat apps, in settings, turn off Chat
-                                                notifications.</p>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <div class="form-check form-switch">
-                                                <input class="form-check-input" type="checkbox" role="switch"
-                                                    id="chatNotification" />
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li class="d-flex mt-2">
-                                        <div class="flex-grow-1">
-                                            <label class="form-check-label fs-14" for="purchaesNotification">
-                                                Show purchase notifications
-                                            </label>
-                                            <p class="text-muted">Get real-time purchase alerts to protect
-                                                yourself from fraudulent charges.</p>
-                                        </div>
-                                        <div class="flex-shrink-0">
-                                            <div class="form-check form-switch">
-                                                <input class="form-check-input" type="checkbox" role="switch"
-                                                    id="purchaesNotification" />
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
+                           
                             <div>
                                 <h5 class="card-title text-decoration-underline mb-3">Delete This Account:</h5>
                                 <p class="text-muted">Go to the Data & Privacy section of your profile Account.

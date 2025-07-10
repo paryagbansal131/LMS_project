@@ -30,8 +30,7 @@
                                         <div>
                                             <button type="button" class="btn btn-info add-btn" data-bs-toggle="modal"
                                                 id="create-feature-btn" data-bs-target="#showFeatureModal"><i
-                                                    class="ri-add-line align-bottom me-1"></i> Add
-                                                Feature</button>
+                                                    class="ri-add-line"></i></button>
                                         </div>
                                         </div>
                                 </div>
@@ -62,14 +61,14 @@
                                                                         data-bs-toggle="modal"
                                                                         data-bs-target="#showFeatureModal"
                                                                         data-feature-id="<?= $feature->id; ?>"
-                                                                        data-feature-name="<?= htmlspecialchars($feature->feature_name); ?>"
-                                                                        data-feature-status="<?= htmlspecialchars($feature->status); ?>">Edit</button>
+                                                                        data-feature-name="<?= ($feature->feature_name); ?>"
+                                                                        data-feature-status="<?= ($feature->status); ?>"><i class="ri-edit-2-line" ></i></button>
                                                                 </div>
                                                                 <div class="remove">
                                                                     <button class="btn btn-sm btn-danger remove-item-btn"
                                                                         data-bs-toggle="modal"
                                                                         data-bs-target="#deleteFeatureModal"
-                                                                        data-feature-id="<?= $feature->id; ?>">Delete</button>
+                                                                        data-feature-id="<?= $feature->id; ?>"><i class=" ri-indeterminate-circle-line" ></i></button>
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -105,7 +104,7 @@
                         <div class="mb-3">
                             <label for="feature_name" class="form-label">Feature Name</label>
                             <input type="text" id="feature_name" name="feature_name" class="form-control"
-                                placeholder="Enter Feature Name" required />
+                                placeholder="Enter Feature Name" required autofocus />
                         </div>
 
                         <div class="mb-3">

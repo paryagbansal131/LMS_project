@@ -30,7 +30,7 @@
                                         <div>
                                             <button type="button" class="btn btn-info add-btn" data-bs-toggle="modal"
                                                 id="create-access-code-btn" data-bs-target="#showAccessCodeModal"><i
-                                                    class="ri-add-line align-bottom me-1"></i> Add Access Code</button>
+                                                    class="ri-add-line"></i></button>
                                         </div>
                                     </div>
                                 </div>
@@ -71,13 +71,15 @@
                                                                         data-admin-name="<?= ($code->admin_name); ?>"
                                                                         data-admin-status="<?= ($code->admin_status); ?>"
                                                                         data-access-code="<?= ($code->access_code); ?>"
-                                                                        data-expiry="<?= ($code->expiry); ?>">Edit</button>
+                                                                        data-expiry="<?= ($code->expiry); ?>"><i
+                                                        class="ri-edit-2-line"></i></button>
                                                                 </div>
                                                                 <div class="remove">
                                                                     <button class="btn btn-sm btn-danger remove-item-btn"
                                                                         data-bs-toggle="modal"
                                                                         data-bs-target="#deleteAccessCodeModal"
-                                                                        data-code-id="<?= $code->id; ?>">Delete</button>
+                                                                        data-code-id="<?= $code->id; ?>"><i
+                                                        class=" ri-indeterminate-circle-line"></i></button>
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -124,14 +126,15 @@
                         </div>
                         <div class="mb-3">
                             <label for="admin_status" class="form-label">Admin Status</label>
-                            <input type="text" id="admin_status" name="admin_status" class="form-control"
-                                placeholder="Enter Admin Status" />
+                           
+                                <select class="form-select" id="admin_status" name="admin_status" required>
+                                <option value="">Select Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
                         </div>
-                        <div class="mb-3">
-                            <label for="access_code" class="form-label">Access Code</label>
-                            <input type="text" id="access_code" name="access_code" class="form-control"
-                                placeholder="Enter Access Code" required />
-                        </div>
+                        
                         <div class="mb-3">
                             <label for="expiry" class="form-label">Expiry (YYYY-MM-DD HH:MM:SS)</label>
                             <input type="datetime-local" id="expiry" name="expiry" class="form-control" />
@@ -183,7 +186,7 @@
             const adminIdInput = document.getElementById('admin_id');
             const adminNameInput = document.getElementById('admin_name');
             const adminStatusInput = document.getElementById('admin_status');
-            const accessCodeInput = document.getElementById('access_code');
+            // const accessCodeInput = document.getElementById('access_code');
             const expiryInput = document.getElementById('expiry');
             const accessCodeModalLabel = document.getElementById('accessCodeModalLabel');
             const accessCodeSubmitBtn = document.getElementById('access_code_submit_btn');
@@ -196,7 +199,7 @@
                 adminIdInput.value = '';
                 adminNameInput.value = '';
                 adminStatusInput.value = '';
-                accessCodeInput.value = '';
+                // accessCodeInput.value = '';
                 expiryInput.value = '';
                 accessCodeSubmitBtn.textContent = 'Add Access Code';
             });
@@ -209,7 +212,7 @@
                     const adminId = this.getAttribute('data-admin-id');
                     const adminName = this.getAttribute('data-admin-name');
                     const adminStatus = this.getAttribute('data-admin-status');
-                    const code = this.getAttribute('data-access-code');
+                    // const code = this.getAttribute('data-access-code');
                     const expiry = this.getAttribute('data-expiry');
 
                     accessCodeForm.action = '<?= base_url('Access_codesController/update/') ?>' + codeId; 
@@ -217,7 +220,7 @@
                     adminIdInput.value = adminId;
                     adminNameInput.value = adminName;
                     adminStatusInput.value = adminStatus;
-                    accessCodeInput.value = code;
+                    // accessCodeInput.value = code;
                     // Format expiry for datetime-local input (YYYY-MM-DDTHH:MM)
                     if (expiry) {
                         expiryInput.value = expiry.substring(0, 10) + 'T' + expiry.substring(11, 16);

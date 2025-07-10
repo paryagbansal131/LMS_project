@@ -1,14 +1,11 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
-/**
- * RoleModel
- * Manages CRUD operations for the 'roles' table as depicted in image_4c678e.png.
- * This table is interpreted as a user-role assignment table.
- */
-class RoleModel extends CI_Model { // Renamed from Role_Assignment_Model
+class RoleModel extends CI_Model
+{ // Renamed from Role_Assignment_Model
 
-    private $table = 'roles'; // The table from image_4c678e.png
+    private $table = 'roles';
+    private $table1 = 'role_permissions';
 
     public function __construct()
     {
@@ -21,7 +18,7 @@ class RoleModel extends CI_Model { // Renamed from Role_Assignment_Model
      * @param array $filters An associative array of filters (e.g., ['user_id' => 1, 'role' => 'admin']).
      * @return array An array of role assignment objects.
      */
-    public function get_all_roles($filters = []) // Renamed from get_all_role_assignments
+    public function get_all_roles($filters = [])
     {
         if (!empty($filters)) {
             $this->db->where($filters);
@@ -30,12 +27,7 @@ class RoleModel extends CI_Model { // Renamed from Role_Assignment_Model
         return $query->result();
     }
 
-    /**
-     * Get a single role assignment by its ID.
-     * @param int $id The ID of the role assignment.
-     * @return object|null The role assignment object or null if not found.
-     */
-    public function get_role_by_id($id) // Renamed from get_role_assignment_by_id
+    public function get_role_by_id($id)
     {
         $query = $this->db->get_where($this->table, ['id' => $id]);
         return $query->row();
@@ -46,13 +38,12 @@ class RoleModel extends CI_Model { // Renamed from Role_Assignment_Model
      * @param array $data Associative array with 'user_id', 'role' (role name), 'status' (optional).
      * @return int|bool The ID of the new assignment on success, false on failure (e.g., if already assigned).
      */
-    public function add_role($data) // Renamed from add_role_assignment
+    public function add_role($data)
     {
-        // Prevent duplicate assignment for the same user and role
-        $this->db->where(['user_id' => $data['user_id'], 'role' => $data['role']]);
+        $this->db->where(['role' => $data['role']]);
         if ($this->db->count_all_results($this->table) > 0) {
             log_message('info', 'Role "' . $data['role'] . '" already assigned to user ID ' . $data['user_id']);
-            return false; // Already assigned
+            return false;
         }
 
         $data['created_at'] = date('Y-m-d H:i:s');
@@ -98,4 +89,52 @@ class RoleModel extends CI_Model { // Renamed from Role_Assignment_Model
         $query = $this->db->get($this->table);
         return array_column($query->result_array(), 'role');
     }
+
+    public function create_role_features($data)
+    {
+        $this->db->insert($this->table1, $data);
+        return $this->db->insert_id();
+    }
+    public function update_role_features($role_id, $data)
+    {
+        $this->db->where('role_id', $role_id);
+        $this->db->update($this->table1, $data);
+        return ($this->db->affected_rows() > 0);
+    }
+    public function delete_role_features($role_id)
+    {
+        $this->db->where('role_id', $role_id);
+        $this->db->delete($this->table1);
+        return ($this->db->affected_rows() > 0);
+    }
+    public function get_role_features()
+    {
+        $query = $this->db->get($this->table1);
+        return $query->result();
+    }
+    public function get_features_by_roleid($role_id)
+    {
+        $this->db->select('features');
+        $this->db->where('role_id', $role_id);
+        $query = $this->db->get($this->table1);
+        $row = $query->row();
+
+        if ($row && !empty($row->features)) {
+            // Convert "1,2,3" -> [1,2,3]
+            return explode(',', $row->features);
+        }
+        return [];
+    }
+    public function check_role_assigned($role_id)
+    {
+        $this->db->where('role_id', $role_id);
+        $query = $this->db->get($this->table1);
+        return $query->row();
+    }
+
+
+
+
+
+
 }

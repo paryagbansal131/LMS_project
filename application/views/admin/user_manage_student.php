@@ -53,11 +53,11 @@ include "header.php";
                                         <div class="mb-1 text-muted">Email: <?= htmlspecialchars($student->email) ?></div>
                                         <div class="mb-1 text-muted">Phone: <?= htmlspecialchars($student->phone) ?></div>
                                         <div class="d-flex gap-2 mt-2">
-                                            <a href="<?= base_url('admin/student_overview_admin/' . $student->id) ?>"
+                                            <a href="<?= base_url('student_overview_admin/' . $student->id) ?>"
                                                 class="btn btn-sm btn-outline-primary">View Details</a>
                                             <a href="<?= base_url('edit_student_admin/' . $student->id) ?>"
                                                 class="btn btn-sm btn-outline-info">Edit</a>
-                                            <a href="<?= base_url('admin/block_student/' . $student->id) ?>"
+                                            <a href="<?= base_url('block_student/' . $student->id) ?>"
                                                 class="btn btn-sm btn-outline-warning"
                                                 onclick="return confirm('Are you sure you want to toggle this student\'s status?')">
                                                 <?= $student->status == 'active' ? 'Block' : 'Activate' ?>

@@ -1,0 +1,980 @@
+<?php include "header.php"; ?>
+<?php $teacher_name = strtoupper(($teacher->f_name . " " . $teacher->l_name)) ?>
+<!-- ============================================================== -->
+<!-- Start right Content here -->
+<!-- ============================================================== -->
+<div class="main-content">
+
+    <div class="page-content">
+        <div class="container-fluid">
+
+            <div class="profile-foreground position-relative mx-n4 mt-n4">
+                <div class="profile-wid-bg">
+                    <img src="<?= base_url() ?>assets/images/profile-bg.jpg" alt="" class="profile-wid-img" />
+                </div>
+            </div>
+            <div class="pt-4 mb-4 mb-lg-3 pb-lg-4 profile-wrapper">
+                <div class="row g-4">
+                    <div class="col-auto">
+                        <div class="avatar-lg">
+                            <?php if (!empty($teacher->profile_pic) && file_exists($teacher->profile_pic)): ?>
+                                <img src="<?= base_url($teacher->profile_pic) ?>" alt="" class="img-fluid rounded-circle">
+                            <?php else: ?>
+                                <img src="<?= base_url('assets/images/users/avatar-8.jpg') ?>" alt="Default image"
+                                    class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                    <!--end col-->
+                    <div class="col">
+                        <div class="p-2">
+                            <h3 class="text-white mb-1"><?= $teacher->f_name ? $teacher_name : $teacher->f_name ?></h3>
+                            <p class="text-white text-opacity-75">
+                                <?= $teacher->designation ? $teacher->designation : $designation ?>
+                            </p>
+                            <div class="hstack text-white-50 gap-1">
+                                <div class="me-2"><i
+                                        class="ri-map-pin-user-line me-1 text-white text-opacity-75 fs-16 align-middle"></i><?= $teacher->current_addr ? $teacher->current_addr : $current_addr ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end col-->
+                    <div class="col-12 col-lg-auto order-last order-lg-0">
+                        <div class="row text text-white-50 text-center">
+                            <div class="col-lg-6 col-4">
+                                <div class="p-2">
+                                    <h4 class="text-white mb-1"><?= $course_count ?></h4>
+                                    <p class="fs-14 mb-0">Courses</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-4">
+                                <div class="p-2">
+                                    <h4 class="text-white mb-1"><?= $total_students = 45 ?></h4>
+                                    <p class="fs-14 mb-0">Students</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end col-->
+
+                </div>
+                <!--end row-->
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div>
+                        <div class="d-flex profile-wrapper">
+                            <!-- Nav tabs -->
+                            <ul class="nav nav-pills animation-nav profile-nav gap-2 gap-lg-3 flex-grow-1"
+                                role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link fs-14<?php if (empty($active_tab) || $active_tab === 'overview-tab')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#overview-tab" role="tab">
+                                        <i class="ri-profile-line d-inline-block d-md-none"></i> <span
+                                            class="d-none d-md-inline-block">Overview</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'courses')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#courses" role="tab">
+                                        <i class="ri-price-tag-line d-inline-block d-md-none"></i> <span
+                                            class="d-none d-md-inline-block">Courses</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'documents')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#documents" role="tab">
+                                        <i class="ri-folder-4-line d-inline-block d-md-none"></i> <span
+                                            class="d-none d-md-inline-block">Documents</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'skills')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#skills" role="tab">
+                                        <i class=" ri-medal-line d-inline-block d-md-none"></i> <span
+                                            class="d-none d-md-inline-block">Skills</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fs-14<?php if ($active_tab === 'qualifications')
+                                        echo ' active'; ?>" data-bs-toggle="tab" href="#qualifications" role="tab">
+                                        <i class="ri-pencil-line d-inline-block d-md-none"></i> <span
+                                            class="d-none d-md-inline-block">Qualifications</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fs-14"
+                                        href="<?= base_url() ?>instructor_experience_admin/<?= $teacher->id ?>"
+                                        role="tab">
+                                        <i class=" ri-medal-2-fill d-inline-block d-md-none"></i> <span
+                                            class="d-none d-md-inline-block">Experience</span>
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </div>
+                        <?php if ($this->session->flashdata('success')): ?>
+                            <div class="alert alert-success mt-4 mb-4">
+                                <?php echo $this->session->flashdata('success'); ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if ($this->session->flashdata('error')): ?>
+                            <div class="alert alert-danger mt-4 mb-4">
+                                <?php echo $this->session->flashdata('error'); ?>
+                            </div>
+                        <?php endif; ?>
+                        <!-- Tab panes -->
+                        <div class="tab-content pt-4 text-muted">
+                            <div class="tab-pane active" id="overview-tab" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-xxl-3">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-5">Complete Your Profile</h5>
+                                                <div class="progress animated-progress custom-progress progress-label">
+                                                    <div class="progress-bar bg-info" role="progressbar"
+                                                        style="width: <?= $profile_completion ?>%;"
+                                                        aria-valuenow="<?= $profile_completion ?>" aria-valuemin="0"
+                                                        aria-valuemax="100">
+                                                        <div class="label"><?= $profile_completion ?>%</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-3">Info</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-borderless mb-0">
+                                                        <tbody>
+                                                            <tr>
+                                                                <th class="ps-0" scope="row">Full Name :</th>
+
+                                                                <td class="text-muted">
+                                                                    <?= $teacher->f_name ? $teacher_name : $teacher->f_name ?>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="ps-0" scope="row">Mobile :</th>
+                                                                <td class="text-muted">
+                                                                    <?= $teacher->phone ? $teacher->phone : $phone ?>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="ps-0" scope="row">E-mail :</th>
+                                                                <td class="text-muted">
+                                                                    <?= $teacher->email ? $teacher->email : $email ?>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="ps-0" scope="row">Current Address:</th>
+                                                                <td class="text-muted">
+                                                                    <?= $teacher->current_addr ? $teacher->current_addr : $current_addr ?>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="ps-0" scope="row">Date of birth:</th>
+                                                                <td class="text-muted">
+                                                                    <?= $teacher->dob ? $teacher->dob : $dob ?>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div><!-- end card body -->
+                                        </div><!-- end card -->
+
+                                    </div>
+                                    <!--end col-->
+                                    <div class="col-xxl-9">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="mb-4 me-3">Teacher Id:
+                                                    <?= $teacher->teacher_id ? $teacher->teacher_id : $teacher_id ?>
+                                                </h4>
+                                                <h5 class="card-title mb-1">About</h5>
+                                                <p><?= $teacher->description ? $teacher->description : $description ?>
+                                                </p>
+
+                                                <div class="col-6 col-md-4 mt-4">
+                                                    <div class="d-flex mt-4">
+                                                        <h4 class="mb-4 me-3">Speciality</h4>
+                                                        <div class="d-flex flex-wrap gap-2 fs-15">
+                                                            <?php
+                                                            if (!empty($teacher->subject_specialization)) {
+                                                                // Handle multiple possible separators (comma, semicolon, pipe)
+                                                                $specializations = preg_split('/[,;|]+/', $teacher->subject_specialization);
+
+                                                                foreach ($specializations as $specialization) {
+                                                                    $specialization = trim($specialization);
+                                                                    if (!empty($specialization)) {
+                                                                        echo '<a href="javascript:void(0);" class="badge bg-primary-subtle text-primary">' .
+                                                                            htmlspecialchars($specialization) . '</a>' . "\n";
+                                                                    }
+                                                                }
+                                                            } else {
+                                                                echo '<span class="text-muted">No specializations listed</span>';
+                                                            }
+                                                            ?>
+                                                        </div>
+                                                    </div><!-- end card body -->
+                                                </div>
+                                                <!--end card -->
+
+                                                <div class="row">
+                                                    <div class="col-6 col-md-4">
+                                                        <div class="d-flex mt-4">
+                                                            <div class="flex-shrink-0 avatar-xs align-self-center me-3">
+                                                                <div
+                                                                    class="avatar-title bg-light rounded-circle fs-16 text-primary">
+                                                                    <i class="ri-user-2-fill"></i>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex-grow-1 overflow-hidden">
+                                                                <p class="mb-1">Designation :</p>
+                                                                <h6 class="text-truncate mb-0">
+                                                                    <?= $teacher->designation ? $teacher->designation : $designation ?>
+                                                                </h6>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6 col-md-4">
+                                                        <div class="d-flex mt-4">
+                                                            <div class="flex-grow-1 overflow-hidden">
+                                                                <h6 class="mb-1 text-warning">
+                                                                    <?= number_format($teacher->rating, 1) ?>
+                                                                    <i class="ri-star-fill fs-12"></i>
+                                                                </h6>
+                                                                <p class="text-muted mb-0 fs-13">Rating</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+
+                                                    <div class="col-6 col-md-4">
+                                                        <div class="d-flex mt-4">
+                                                            <div class="flex-shrink-0 avatar-xs align-self-center me-3">
+                                                                <div
+                                                                    class="avatar-title bg-light rounded-circle fs-16 text-primary">
+                                                                    <i class="ri-global-line"></i>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="flex-grow-1 overflow-hidden">
+                                                                <p class="mb-1">Linked In :</p>
+                                                                <a href="<?= $teacher->linked_in_link ?>"
+                                                                    class="fw-semibold"><?= $teacher->linked_in_link ? $teacher->linked_in_link : "" ?></a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!--end col-->
+                                                </div>
+                                                <!--end row-->
+                                            </div>
+                                            <!--end card-body-->
+                                        </div><!-- end card -->
+                                    </div>
+                                    <!--end col-->
+                                </div>
+                                <!--end row-->
+                            </div>
+                            <div class="tab-pane fade" id="courses" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <?php if (!empty($courses_teacher)): ?>
+                                                <?php foreach ($courses_teacher as $crs): ?>
+                                                    <?php
+                                                    $status = $crs->status;
+                                                    $created_at = $crs->created_at;
+                                                    $title = $crs->title;
+                                                    $id = $crs->id;
+                                                    $thumbnail_img = $crs->thumbnail_img;
+                                                    $rating = $crs->rating;
+                                                    $selling_price = $crs->selling_price;
+                                                    $actual_price = $crs->actual_price;
+                                                    $thumbnailUrl = !empty($thumbnail_img) ? base_url('uploads/thumbnails/' . $thumbnail_img) : base_url('assets/images/default-course.jpg');
+                                                    ?>
+
+                                                    <!-- Course Card -->
+                                                    <div class="col-xxl-3 col-sm-6">
+                                                        <div
+                                                            class="card profile-project-card shadow-none profile-project-success">
+                                                            <div class="card-body p-4">
+                                                                <!-- Course Thumbnail -->
+                                                                <div class="mb-3">
+                                                                    <img src="<?= $thumbnailUrl ?>"
+                                                                        alt="<?= htmlspecialchars($title) ?>"
+                                                                        class="img-fluid rounded"
+                                                                        style="width: 100%; height: 120px; object-fit: cover;">
+                                                                </div>
+
+                                                                <!-- Course Header -->
+                                                                <div class="d-flex">
+                                                                    <div class="flex-grow-1 text-muted overflow-hidden">
+                                                                        <h5 class="fs-14 text-truncate">
+                                                                            <a href="<?= base_url('CourseController/course_overview/' . $id) ?>"
+                                                                                class="text-body">
+                                                                                <?= htmlspecialchars($title) ?>
+                                                                            </a>
+                                                                        </h5>
+                                                                        <p class="text-muted text-truncate mb-0">
+                                                                            Created: <span
+                                                                                class="fw-semibold text-body"><?= $created_at ?></span>
+                                                                        </p>
+                                                                    </div>
+                                                                    <div class="flex-shrink-0 ms-2">
+                                                                        <div class="badge bg-info fs-10">
+                                                                            <?= ucfirst($status) ?>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <!-- Course Details -->
+                                                                <div class="mt-3">
+                                                                    <!-- Rating -->
+                                                                    <?php if (!empty($rating) && $rating > 0): ?>
+                                                                        <div class="d-flex align-items-center mb-2">
+                                                                            <div class="rating-stars">
+                                                                                <?= $rating ?>
+                                                                            </div>
+                                                                        </div>
+                                                                    <?php endif; ?>
+
+                                                                    <!-- Price -->
+                                                                    <div
+                                                                        class="d-flex align-items-center justify-content-between">
+                                                                        <div class="price-section">
+                                                                            <?php if (!empty($selling_price)): ?>
+                                                                                <h6 class="text-primary mb-0 fw-bold">
+                                                                                    ₹<?= number_format($selling_price, 2) ?>
+                                                                                </h6>
+                                                                                <?php if (!empty($actual_price) && $actual_price > $selling_price): ?>
+                                                                                    <small
+                                                                                        class="text-muted text-decoration-line-through">
+                                                                                        ₹<?= number_format($actual_price, 2) ?>
+                                                                                    </small>
+                                                                                <?php endif; ?>
+                                                                            <?php else: ?>
+                                                                                <h6 class="text-success mb-0 fw-bold">Free</h6>
+                                                                            <?php endif; ?>
+                                                                        </div>
+
+                                                                        <!-- Action Button -->
+                                                                        <div>
+                                                                            <a href="<?= base_url('CourseController/course_overview/' . $id) ?>"
+                                                                                class="btn btn-sm btn-primary">
+                                                                                View Course
+                                                                            </a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end card body -->
+                                                        </div>
+                                                        <!-- end card -->
+                                                    </div>
+                                                    <!--end col-->
+
+                                                <?php endforeach; ?>
+                                            <?php else: ?>
+                                                <!-- No Courses Found -->
+                                                <div class="col-12">
+                                                    <div class="card">
+                                                        <div class="card-body text-center py-5">
+                                                            <div class="mb-3">
+                                                                <i class="ri-book-line display-4 text-muted"></i>
+                                                            </div>
+                                                            <h5 class="text-muted">No Courses Found</h5>
+                                                            <p class="text-muted mb-0">There are no courses available at the
+                                                                moment.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+
+                                        <!-- Additional CSS for better styling -->
+                                        <style>
+                                            .rating-stars {
+                                                font-size: 0.875rem;
+                                            }
+
+                                            .rating-stars i {
+                                                margin-right: 1px;
+                                            }
+
+                                            .card:hover {
+                                                transform: translateY(-2px);
+                                                transition: all 0.3s ease;
+                                                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+                                            }
+
+                                            .price-section {
+                                                display: flex;
+                                                flex-direction: column;
+                                                gap: 2px;
+                                            }
+
+                                            @media (max-width: 576px) {
+                                                .col-xxl-3 {
+                                                    margin-bottom: 1rem;
+                                                }
+                                            }
+                                        </style>
+                                        <!--end row-->
+                                    </div>
+                                    <!--end card-body-->
+                                </div>
+                                <!--end card-->
+                            </div>
+                            <div class="tab-pane fade" id="skills" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="d-flex align-items-center mb-4">
+                                                <h5 class="card-title flex-grow-1 mb-0">Skills</h5>
+                                                <div class="flex-shrink-0">
+                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                        data-bs-target="#SkillEditModel">
+                                                        Add Skills
+                                                    </button>
+
+                                                </div>
+                                                <!-- courses -->
+                                            </div>
+                                            <?php if (!empty($skills)): ?>
+                                                <?php foreach ($skills as $skl): ?>
+                                                    <div class="col-xxl-3 col-sm-6">
+                                                        <div
+                                                            class="card profile-project-card shadow-none profile-project-warning">
+                                                            <div class="card-body p-4">
+                                                                <div class="d-flex">
+                                                                    <div class="flex-grow-1 text-muted overflow-hidden">
+                                                                        <h5 class="fs-14 text-truncate">
+                                                                            <a href="#"
+                                                                                class="text-body"><?= htmlspecialchars($skl->skill) ?></a>
+                                                                        </h5>
+                                                                        <p class="text-muted text-truncate mb-0">Done From :
+                                                                            <span class="fw-semibold text-body">
+                                                                                <?= $skl->done_at ?>
+                                                                            </span>
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+
+                                                                <!-- Optional: Action buttons -->
+                                                                <div class="d-flex mt-3 gap-2">
+                                                                    <a href="<?= base_url('Super_adminController/delete_skill/' . $skl->id) ?>"
+                                                                        class="btn btn-sm btn-outline-danger"
+                                                                        onclick="return confirm('Are you sure you want to delete this skill?')">Delete</a>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end card body -->
+                                                        </div>
+                                                        <!-- end card -->
+                                                    </div>
+                                                <?php endforeach; ?>
+
+                                                <!-- If no skills found -->
+                                            <?php else: ?>
+                                                <div class="col-12">
+                                                    <div class="text-center py-5">
+                                                        <h5 class="text-muted">No skills found</h5>
+                                                        <p class="text-muted mb-3">Start by adding some skills for your
+                                                            teachers.</p>
+
+                                                    </div>
+                                                </div>
+                                            <?php endif; ?>
+
+
+                                            <!--end col-->
+                                            <!-- <div class="col-lg-12">
+                                                <div class="mt-4">
+                                                    <ul
+                                                        class="pagination pagination-separated justify-content-center mb-0">
+                                                        <li class="page-item disabled">
+                                                            <a href="javascript:void(0);" class="page-link"><i
+                                                                    class="mdi mdi-chevron-left"></i></a>
+                                                        </li>
+                                                        <li class="page-item active">
+                                                            <a href="javascript:void(0);" class="page-link">1</a>
+                                                        </li>
+                                                        <li class="page-item">
+                                                            <a href="javascript:void(0);" class="page-link">2</a>
+                                                        </li>
+                                                        <li class="page-item">
+                                                            <a href="javascript:void(0);" class="page-link">3</a>
+                                                        </li>
+                                                        <li class="page-item">
+                                                            <a href="javascript:void(0);" class="page-link">4</a>
+                                                        </li>
+                                                        <li class="page-item">
+                                                            <a href="javascript:void(0);" class="page-link">5</a>
+                                                        </li>
+                                                        <li class="page-item">
+                                                            <a href="javascript:void(0);" class="page-link"><i
+                                                                    class="mdi mdi-chevron-right"></i></a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div> -->
+                                        </div>
+                                        <!--end row-->
+                                    </div>
+                                    <!--end card-body-->
+                                </div>
+                                <!--end card-->
+                            </div>
+                            <!--end tab-pane-->
+                            <div class="tab-pane fade" id="qualifications" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-4">
+                                            <h5 class="card-title flex-grow-1 mb-0">Qualifications</h5>
+                                            <div class="flex-shrink-0">
+                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                    data-bs-target="#signupModals">Add Your Qualification</button>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <?php if (!empty($qualifications)): ?>
+                                                            <div class="table-responsive">
+                                                                <table class="table table-borderless align-middle mb-0">
+                                                                    <thead class="table-light">
+                                                                        <tr>
+                                                                            <th scope="col">Degree</th>
+                                                                            <th scope="col">Field of Study</th>
+                                                                            <th scope="col">School/College</th>
+                                                                            <th scope="col">Duration</th>
+                                                                            <th scope="col">Grade</th>
+                                                                            <th scope="col">Action</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <?php foreach ($qualifications as $qualification): ?>
+                                                                            <tr>
+                                                                                <td>
+                                                                                    <div class="d-flex align-items-center">
+                                                                                        <div class="avatar-sm">
+                                                                                            <div
+                                                                                                class="avatar-title bg-primary-subtle text-primary rounded fs-20">
+                                                                                                <i
+                                                                                                    class="ri-graduation-cap-line"></i>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="ms-3 flex-grow-1">
+                                                                                            <h6 class="fs-15 mb-0">
+                                                                                                <span
+                                                                                                    class="text-body"><?= htmlspecialchars($qualification->degree) ?></span>
+                                                                                            </h6>
+                                                                                            <?php if (!empty($qualification->description)): ?>
+                                                                                                <small
+                                                                                                    class="text-muted"><?= htmlspecialchars(substr($qualification->description, 0, 50)) ?>...</small>
+                                                                                            <?php endif; ?>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <span
+                                                                                        class="badge bg-info-subtle text-info">
+                                                                                        <?= htmlspecialchars($qualification->field_of_study) ?>
+                                                                                    </span>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div>
+                                                                                        <h6 class="fs-14 mb-0">
+                                                                                            <?= htmlspecialchars($qualification->school) ?>
+                                                                                        </h6>
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div>
+                                                                                        <span class=" fs-13">
+                                                                                            <?= date('M Y', strtotime($qualification->start_date)) ?>
+                                                                                            -
+                                                                                            <?= !empty($qualification->end_date) ? date('M Y', strtotime($qualification->end_date)) : 'Present' ?>
+                                                                                        </span>
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <?php if (!empty($qualification->grade)): ?>
+                                                                                        <span
+                                                                                            class="badge bg-success-subtle text-success">
+                                                                                            <?= htmlspecialchars($qualification->grade) ?>
+                                                                                        </span>
+                                                                                    <?php else: ?>
+                                                                                        <span class="text-muted">-</span>
+                                                                                    <?php endif; ?>
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div class="dropdown">
+                                                                                        <a class="dropdown-item text-danger"
+                                                                                            href="<?= base_url('Super_adminController/delete_qualification_teacher/' . $qualification->id) ?>"
+                                                                                            onclick="return confirm('Are you sure you want to delete this qualification?')">
+                                                                                            <i
+                                                                                                class="ri-delete-bin-5-line me-2 align-middle"></i>Delete
+                                                                                        </a>
+
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        <?php endforeach; ?>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+
+                                                        <?php else: ?>
+                                                            <div class="text-center py-5">
+                                                                <div class="avatar-lg mx-auto mb-4">
+                                                                    <div
+                                                                        class="avatar-title bg-light text-muted rounded-circle fs-40">
+                                                                        <i class="ri-graduation-cap-line"></i>
+                                                                    </div>
+                                                                </div>
+                                                                <h5 class="mb-3">No Qualifications Found</h5>
+                                                                <p class="text-muted mb-4">Start by adding your educational
+                                                                    qualifications to build your profile.</p>
+                                                                <!-- <button type="button" class="btn btn-primary"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#addQualificationModal">
+                                                                    <i class="ri-add-line me-1"></i>Add First Qualification
+                                                                </button> -->
+                                                            </div>
+                                                        <?php endif; ?>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="documents" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-4">
+                                            <h5 class="card-title flex-grow-1 mb-0">Documents</h5>
+                                            <div class="flex-shrink-0">
+                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                                    data-bs-target="#documentUploadModal">
+                                                    <i class="ri-upload-2-fill me-1 align-bottom"></i> Upload File
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="table-responsive">
+                                                    <table class="table table-borderless align-middle mb-0">
+                                                        <thead class="table-light">
+                                                            <tr>
+                                                                <th scope="col">Document Name</th>
+                                                                <th scope="col">Type</th>
+                                                                <th scope="col">Description</th>
+                                                                <th scope="col">File/Link</th>
+                                                                <th scope="col">Upload Date</th>
+                                                                <th scope="col">Action</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <?php if (!empty($documents)): ?>
+                                                                <?php foreach ($documents as $doc): ?>
+                                                                    <tr>
+                                                                        <td><?= htmlspecialchars($doc->document_name) ?></td>
+                                                                        <td><?= htmlspecialchars(ucwords(str_replace('_', ' ', $doc->document_type))) ?>
+                                                                        </td>
+                                                                        <td><?= htmlspecialchars($doc->description) ?></td>
+                                                                        <td>
+                                                                            <?php if ($doc->document_type === 'certification' && $doc->certification_link): ?>
+                                                                                <a href="<?= htmlspecialchars($doc->certification_link) ?>"
+                                                                                    target="_blank">Certification Link</a>
+                                                                            <?php elseif ($doc->file_path): ?>
+                                                                                <a href="<?= base_url($doc->file_path) ?>"
+                                                                                    target="_blank">Download</a>
+                                                                            <?php else: ?>
+                                                                                -
+                                                                            <?php endif; ?>
+                                                                        </td>
+                                                                        <td><?= date('d M Y', strtotime($doc->uploaded_at)) ?>
+                                                                        </td>
+                                                                        <td>
+                                                                            <?php if ($doc->file_path): ?>
+                                                                                <a href="<?= base_url($doc->file_path) ?>"
+                                                                                    class="btn btn-sm btn-info"
+                                                                                    target="_blank">View</a>
+                                                                            <?php endif; ?>
+                                                                            <a href="<?= site_url('Super_adminController/delete_document/' . $doc->id . '/' . $teacher->id) ?>"
+                                                                                class="btn btn-sm btn-danger"
+                                                                                onclick="return confirm('Are you sure you want to delete this document?')">Delete</a>
+                                                                        </td>
+                                                                    </tr>
+                                                                <?php endforeach; ?>
+                                                            <?php else: ?>
+                                                                <tr>
+                                                                    <td colspan="6" class="text-center">No documents found.
+                                                                    </td>
+                                                                </tr>
+                                                            <?php endif; ?>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <!--end tab-content-->
+                    </div>
+                </div>
+                <!--end col-->
+            </div>
+            <!--end row-->
+
+        </div><!-- container-fluid -->
+    </div><!-- End Page-content -->
+
+
+    <div class="modal fade" id="SkillEditModel" tabindex="-1" aria-labelledby="SkillEditModelLabel" aria-modal="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="SkillEditModelLabel">Add Skills</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="<?= base_url() ?>Super_adminController/create_skill" method="POST">
+                        <div class="row g-3">
+                            <input type="hidden" name="teacher_id" value="<?= $teacher->teacher_id; ?>">
+                            <input type="hidden" name="table_teacher_id" value="<?= $teacher->id; ?>">
+                            <div class="col-lg-12">
+                                <label for="skillsInput1" class="form-label">Skills</label>
+
+                                <input type="text" class="form-control"
+                                    placeholder="Skills: PHP, HTML, CSS, JavaScript, Python" name="skill"
+                                    id="skillsInput1" required>
+                            </div><!--end col-->
+                            <div class="col-lg-12">
+                                <label for="DoneAt" class="form-label">Certified At</label>
+                                <input type="text" class="form-control" placeholder="From where you have studied"
+                                    name="done_at" id="done_at">
+                            </div><!--end col-->
+
+                            <div class="col-lg-12">
+                                <div class="hstack gap-2 justify-content-end">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" name="add_skill" value="1"
+                                        class="btn btn-primary">Submit</button>
+                                </div>
+                            </div><!--end col-->
+                        </div><!--end row-->
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Qualification Model -->
+    <div id="signupModals" class="modal fade" tabindex="-1" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 overflow-hidden">
+                <div class="modal-header p-3">
+                    <h4 class="card-title mb-0">Qualifications</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <!-- <div class="alert alert-success  rounded-0 mb-0">
+                    <p class="mb-0">Up to <span class="fw-semibold">50% OFF</span>, Hurry up before the stock ends</p>
+                </div> -->
+                <div class="modal-body">
+                    <form method="POST" action="<?= base_url() ?>Super_adminController/create_qualification_teacher">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="school" class="form-label">School</label>
+                                    <input type="text" class="form-control" placeholder="Enter your School/College"
+                                        name="school" id="school">
+                                    <input type="hidden" name="teacher_id" value="<?php echo $teacher->teacher_id; ?>">
+                                </div>
+                            </div><!--end col-->
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="degree" class="form-label">Degree</label>
+                                    <input type="text" class="form-control" placeholder="Enter the Degree" name="degree"
+                                        id="degree">
+                                </div>
+                            </div><!--end col-->
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="field_of_study" class="form-label">Field of Study</label>
+                                    <input type="text" class="form-control" placeholder="Enter field of study"
+                                        name="field_of_study" id="field_of_study">
+                                </div>
+                            </div><!--end col-->
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <label for="grade" class="form-label">Grade</label>
+                                    <input type="text" class="form-control" placeholder="Enter your grades" name="grade"
+                                        id="grade">
+                                </div>
+                            </div><!--end col-->
+
+                            <div class="col-6">
+                                <div class="mb-3">
+
+                                    <label class="form-label" for="start_date">Start
+                                        Date</label>
+                                    <input type="date" class="form-control" id="start_date" name="start_date"
+                                        data-provider="flatpickr" data-date-format="Y-m-d"
+                                        data-default-date="2001-12-25">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mb-3">
+
+                                    <label class="form-label" for="end_date">Ending
+                                        Date</label>
+                                    <input type="date" class="form-control" id="end_date" name="end_date"
+                                        data-provider="flatpickr" data-date-format="Y-m-d"
+                                        data-default-date="2001-12-25">
+                                </div>
+                            </div>
+                            <div class="col-12">
+
+                                <div class="mb-3">
+                                    <label for="message-text" class="form-label col-form-label">Description:</label>
+                                    <textarea class="form-control" name="description" id="message-text"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12">
+                                <div class="text-end">
+                                    <button type="submit" name="add_qualification" value="1"
+                                        class="btn btn-primary">Submit</button>
+                                </div>
+                            </div><!--end col-->
+                        </div><!--end row-->
+                    </form>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <!-- Document Upload Modal -->
+    <div class="modal fade" id="documentUploadModal" tabindex="-1" aria-labelledby="documentUploadModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="documentUploadModalLabel">Upload Document
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="<?= site_url('Super_adminController/upload_document') ?>" method="POST"
+                    enctype="multipart/form-data" id="documentUploadForm">
+                    <div class="modal-body">
+                        <input type="hidden" name="teacher_id" value="<?= $teacher->teacher_id ?>">
+                        <input type="hidden" name="table_teacher_id" value="<?= $teacher->id ?>">
+                        <div class="mb-3">
+                            <label for="document_name" class="form-label">Document
+                                Name</label>
+                            <input type="text" class="form-control" name="document_name" id="document_name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="document_type" class="form-label">Document
+                                Type</label>
+                            <select class="form-select" name="document_type" id="document_type" required
+                                onchange="toggleCertificationFields()">
+                                <option value="">Select Type</option>
+                                <option value="identification">Identification</option>
+                                <option value="passport">Passport</option>
+                                <option value="national_document">National Document</option>
+                                <option value="driving_licence">Driving Licence</option>
+                                <option value="resume">Resume</option>
+                                <option value="tax_identification_document">Tax
+                                    Identification Document</option>
+                                <option value="certification">Certification</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" name="description" id="description"></textarea>
+                        </div>
+                        <div class="mb-3" id="certificationFields" style="display:none;">
+                            <label class="form-label">Certification Upload or Link</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="cert_option" id="cert_upload"
+                                    value="upload" checked onclick="toggleCertOption('upload')">
+                                <label class="form-check-label" for="cert_upload">Upload
+                                    File</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="cert_option" id="cert_link"
+                                    value="link" onclick="toggleCertOption('link')">
+                                <label class="form-check-label" for="cert_link">Enter
+                                    Link</label>
+                            </div>
+                            <div class="mt-2" id="certUploadField">
+                                <input type="file" class="form-control" name="document_file"
+                                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.svg,.webp,.gif,.bmp,.tiff,.txt,.xls,.xlsx,.ppt,.pptx">
+                            </div>
+                            <div class="mt-2" id="certLinkField" style="display:none;">
+                                <input type="url" class="form-control" name="certification_link"
+                                    placeholder="Certification Link">
+                            </div>
+                        </div>
+                        <div class="mb-3" id="normalUploadField">
+                            <label for="document_file" class="form-label">Upload
+                                Document</label>
+                            <input type="file" class="form-control" name="document_file" id="document_file"
+                                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.svg,.webp,.gif,.bmp,.tiff,.txt,.xls,.xlsx,.ppt,.pptx">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<!-- end Model -->
+
+
+    <?php include "footer.php"; ?>
+
+    <script>
+        function toggleCertificationFields() {
+            var type = document.getElementById('document_type').value;
+            var certFields = document.getElementById('certificationFields');
+            var normalUpload = document.getElementById('normalUploadField');
+            if (type === 'certification') {
+                certFields.style.display = '';
+                normalUpload.style.display = 'none';
+            } else {
+                certFields.style.display = 'none';
+                normalUpload.style.display = '';
+            }
+        }
+        function toggleCertOption(option) {
+            var uploadField = document.getElementById('certUploadField');
+            var linkField = document.getElementById('certLinkField');
+            if (option === 'upload') {
+                uploadField.style.display = '';
+                linkField.style.display = 'none';
+            } else {
+                uploadField.style.display = 'none';
+                linkField.style.display = '';
+            }
+        }
+    </script>

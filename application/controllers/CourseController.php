@@ -10,6 +10,33 @@ class CourseController extends CI_Controller
         parent::__construct();
         $this->load->model('CourseModel');
         $this->load->model('CategoryModel');
+        $this->load->model('Super_adminModel');
+
+        // $this->user_id = $this->session->userdata('temp_user_id');
+        $this->user_id = 1;
+        $this->role = $this->session->userdata('temp_role');
+        $this->email = $this->session->userdata('temp_email');
+
+        // if (!$this->user_id || !$this->role) {
+        //     redirect('login');
+        // }
+
+        // Load user data based on role
+        // if ($this->role === 'super_admin') {
+            $user = $this->Super_adminModel->getAdminByAdminId($this->user_id);
+        // }
+
+
+        // Unified data array for all views
+        $this->data = [
+            'user' => $user,
+            'role' => 'super_admin',
+            'username' => $user->username ?? ($user->f_name . ' ' . $user->l_name),
+            'email' => $user->email,
+            'f_name' => $user->f_name ?? '',
+            'l_name' => $user->l_name ?? '',
+            'phone' => $user->phone ?? ''
+        ];
 
     }
     private function generate_filename_from_title($title, $extension)
@@ -33,6 +60,7 @@ class CourseController extends CI_Controller
     // CREATE
     public function index()
     {
+        $data = $this->data;
         if (isset($_POST['add_course'])) {
             $thumbnail = '';
             if (!empty($_FILES['thumbnail_img']['name'])) {
@@ -49,7 +77,7 @@ class CourseController extends CI_Controller
                     $thumbnail = $uploadData['file_name'];
                 } else {
                     $this->session->set_flashdata('error', $this->upload->display_errors());
-                    redirect('create_courses_admin');
+                    redirect('create_courses_s_admin');
                 }
             }
 
@@ -145,17 +173,18 @@ class CourseController extends CI_Controller
                 $this->session->set_flashdata('error', 'Failed to add course.');
             }
 
-            redirect('create_courses_admin');
+            redirect('create_courses_s_admin');
         }
 
         $data['all_categories'] = $this->CategoryModel->getAllCategories();
 
-        $this->load->view('admin/create_courses', $data);
+        $this->load->view('super_admin/create_courses', $data);
     }
 
     public function get_categories_ajax()
 {
     $this->load->model('Category_model');
+    $data = $this->data;
     $categories = $this->CategoryModel->getAllCategories();
 
     // Return only category_name field
@@ -171,6 +200,7 @@ class CourseController extends CI_Controller
     // READ - Only show active courses
     public function list()
     {
+        $data = $this->data;
         $this->load->model('CourseModel');
         $limit = 12;
         $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
@@ -182,12 +212,13 @@ class CourseController extends CI_Controller
         $data['current_page'] = $page;
         $data['total_pages'] = $total_pages;
         $data['total_courses'] = $total_courses;
-        $this->load->view('admin/courses', $data);
+        $this->load->view('super_admin/courses', $data);
     }
 
     // READ - Show all courses including inactive (for admin panel)
     public function list_all()
     {
+        $data = $this->data;
         $this->load->model('CourseModel');
         $limit = 12;
         $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
@@ -200,12 +231,13 @@ class CourseController extends CI_Controller
         $data['total_pages'] = $total_pages;
         $data['total_courses'] = $total_courses;
         
-        $this->load->view('admin/courses', $data);
+        $this->load->view('super_admin/courses', $data);
     }
 
     // READ - Show only inactive courses (for admin panel)
     public function list_inactive()
     {
+        $data = $this->data;
         $this->load->model('CourseModel');
         $limit = 12;
         $page = $this->input->get('page') ? (int)$this->input->get('page') : 1;
@@ -217,12 +249,13 @@ class CourseController extends CI_Controller
         $data['current_page'] = $page;
         $data['total_pages'] = $total_pages;
         $data['total_courses'] = $total_courses;
-        $this->load->view('admin/courses', $data);
+        $this->load->view('super_admin/courses', $data);
     }
 
     public function course_overview($course_id = null)
     {
 
+        $data = $this->data;
         // Validate course ID
         if (empty($course_id) || !is_numeric($course_id)) {
             show_error('Invalid course ID provided', 404);
@@ -270,13 +303,14 @@ class CourseController extends CI_Controller
             'page_title' => 'Course Overview - ' . $course_data->title
         );
 
-        $this->load->view('admin/course_overview', $data);
+        $this->load->view('super_admin/course_overview', $data);
     }
 
     public function edit($id)
     {
         // Load required libraries
         $this->load->library('upload');
+        $data = $this->data;
 
         // Get course data
         $data['course'] = $this->CourseModel->get_course_by_id($id);
@@ -294,7 +328,7 @@ class CourseController extends CI_Controller
         // Check if course exists
         if (!$data['course']) {
             $this->session->set_flashdata('error', 'Course not found.');
-            redirect('courses_admin');
+            redirect('courses_s_admin');
             return;
         }
 
@@ -335,7 +369,7 @@ class CourseController extends CI_Controller
                     $thumbnail = $new_thumbnail;
                 } else {
                     $this->session->set_flashdata('error', $this->upload->display_errors());
-                    $this->load->view('edit_courses_admin', $data);
+                    $this->load->view('edit_courses_s_admin', $data);
                     return;
                 }
             }
@@ -399,10 +433,10 @@ class CourseController extends CI_Controller
                 redirect("edit_course/$id");
             } else {
                 $this->session->set_flashdata('error', 'Failed to update course.');
-                $this->load->view('edit_courses_admin', $data);
+                $this->load->view('edit_courses_s_admin', $data);
             }
         } else {
-            $this->load->view('admin/course_edit', $data);
+            $this->load->view('super_admin/course_edit', $data);
         }
     }
 
@@ -440,7 +474,7 @@ class CourseController extends CI_Controller
 
         $this->CourseModel->update_course($id, $update_data);
         $this->session->set_flashdata('success', 'Course deleted successfully.');
-        redirect('courses_admin');
+        redirect('courses_s_admin');
     }
 
     // RESTORE - Change status back to active
@@ -453,7 +487,7 @@ class CourseController extends CI_Controller
 
         $this->CourseModel->update_course($id, $update_data);
         $this->session->set_flashdata('success', 'Course restored successfully.');
-        redirect('courses_admin');
+        redirect('courses_s_admin');
     }
 
     // HARD DELETE - Permanently delete course and its files
@@ -469,7 +503,7 @@ class CourseController extends CI_Controller
 
         $this->CourseModel->delete_course($id);
         $this->session->set_flashdata('success', 'Course permanently deleted.');
-        redirect('courses_admin');
+        redirect('courses_s_admin');
     }
 
     // Debug method to check posted data
@@ -496,6 +530,7 @@ class CourseController extends CI_Controller
 
     public function add_topic($course_id = null)
     {
+        $data = $this->data;
         $data['course'] = $this->CourseModel->get_course_by_id($course_id);
         $data['topics'] = $this->CourseModel->get_topics_by_course_id($course_id);
 
@@ -521,13 +556,13 @@ class CourseController extends CI_Controller
             }
         }
 
-        $this->load->view('admin/add_topics', $data);
+        $this->load->view('super_admin/add_topics', $data);
     }
     public function delete_topic($topic_id = null)
     {
         if (!$this->CourseModel->topic_exists($topic_id)) {
             $this->session->set_flashdata('error', 'Topic not found.');
-            redirect(base_url() . 'add_topic_admin');
+            redirect(base_url() . 'add_topic_s_admin');
         }
 
         $topic = $this->CourseModel->get_topic_by_id($topic_id);
@@ -544,15 +579,17 @@ class CourseController extends CI_Controller
     }
     public function book_material($course_id = NULL)
     {
+        $data = $this->data;
         $data['course'] = $this->CourseModel->get_course_by_id($course_id);
         $data['topics'] = $this->CourseModel->get_topics_by_course_id($course_id);
 
         // echo $course_data;
-        $this->load->view('admin/book_material', $data);
+        $this->load->view('super_admin/book_material', $data);
     }
 
     public function add_material($course_id = null)
     {
+        $data = $this->data;
         $data['course'] = $this->CourseModel->get_course_by_id($course_id);
         $data['topic'] = $this->CourseModel->get_topic_by_id($course_id); // Assuming this gets a single topic
 
@@ -595,10 +632,11 @@ class CourseController extends CI_Controller
             }
             redirect(base_url("list_chapters/$topic_id"));
         }
-        $this->load->view('admin/add_material', $data);
+        $this->load->view('super_admin/add_material', $data);
     }
     public function list_chapters($topic_id)
     {
+        $data = $this->data;
         // Get all chapters for the given topic, ordered for listing
         $data['chapters'] = $this->CourseModel->get_chapters_for_listing($topic_id);
         $data['topic_id'] = $topic_id; // Still useful to pass the topic ID
@@ -622,12 +660,12 @@ class CourseController extends CI_Controller
         }
 
         // Load the view with all the prepared data
-        $this->load->view('admin/book_material', $data);
+        $this->load->view('super_admin/book_material', $data);
     }
     public function edit_chapter($id)
     {
         $data['chapter'] = $this->CourseModel->get_chapter_by_id($id);
-
+$data = $this->data;
         if (isset($_POST['update_material'])) {
             $update_data = [
                 'name_chapter' => $this->input->post('book_name'),
@@ -643,7 +681,7 @@ class CourseController extends CI_Controller
             redirect('list_chapters/' . $data['chapter']->topic_id);
         }
 
-        $this->load->view('admin/edit_material', $data); // Can reuse the add view for editing
+        $this->load->view('super_admin/edit_material', $data); // Can reuse the add view for editing
     }
     public function delete_chapter($id)
     {
@@ -669,9 +707,10 @@ class CourseController extends CI_Controller
 
     public function course_approval()
     {
+        $data = $this->data;
         $this->load->model('CourseModel');
         $data['pending_courses'] = $this->CourseModel->get_courses_by_status('PendingApproval');
-        $this->load->view('admin/course_approval', $data);
+        $this->load->view('super_admin/course_approval', $data);
     }
     public function approve_course($id)
     {
@@ -688,6 +727,7 @@ class CourseController extends CI_Controller
     public function course_overview_pending_approval($course_id)
     {
         $this->load->model('CourseModel');
+        $data = $this->data;
         $course_data = $this->CourseModel->get_course_by_id($course_id);
         if (empty($course_data)) {
             show_error('Course not found', 404);
@@ -697,7 +737,7 @@ class CourseController extends CI_Controller
             'course_data' => $course_data,
             'page_title' => 'Pending Approval Course Overview - ' . $course_data->title
         );
-        $this->load->view('admin/course_overview_pending_approval', $data);
+        $this->load->view('super_admin/course_overview_pending_approval', $data);
     }
 
 }
